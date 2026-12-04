@@ -1,0 +1,17 @@
+{
+ "run": "sha\\mvit_s_grid1e-4\\s0",
+ "steps": 1000,
+ "lr": 1e-05,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": false,
+ "completed_steps": 1000,
+ "val_mae_before": 106.88049704233805,
+ "test_mae_before": 97.75853052244082,
+ "val_mae": 103.47970046997071,
+ "test_mae": 96.03448771382426,
+ "test_bias": 10.429745852292239,
+ "final_loss": 37.21501501083374,
+ "seconds": 57.40146207809448
+}

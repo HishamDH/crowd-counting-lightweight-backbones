@@ -1,0 +1,17 @@
+{
+ "run": "sha\\mnv3_grid3e-5\\s0",
+ "steps": 1000,
+ "lr": 3e-06,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": false,
+ "completed_steps": 1000,
+ "val_mae_before": 77.17696374257406,
+ "test_mae_before": 78.22128451001514,
+ "val_mae": 78.84835166931153,
+ "test_mae": 78.31614496419718,
+ "test_bias": -18.433514563591924,
+ "final_loss": 51.54499059677124,
+ "seconds": 25.261168956756592
+}

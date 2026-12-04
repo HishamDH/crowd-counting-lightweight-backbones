@@ -1,0 +1,17 @@
+{
+ "run": "sha\\mnv4\\s0",
+ "steps": 1000,
+ "lr": 2.9999999999999997e-05,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": true,
+ "completed_steps": 1000,
+ "val_mae_before": 77.93110071818033,
+ "test_mae_before": 71.80896140716888,
+ "val_mae": 78.64907760620117,
+ "test_mae": 71.49026088924198,
+ "test_bias": -6.457183188134497,
+ "final_loss": 38.2806191444397,
+ "seconds": 19.6770441532135
+}

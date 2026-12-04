@@ -15,8 +15,7 @@ def related_work(p):
           'and CSRNet give the reason, that most people in a very dense crowd are occluded {cite:mcnn,csrnet}; and Idrees *et al.* '
           'add that, with severe occlusion and few pixels for the people far from the camera, detecting every person is not '
           'feasible in images that hold up to 12,865 people {cite:qnrf}. These statements were made between 2016 and 2018 about the '
-          'detectors of that time; we do not extend them to current detectors. Dense scenes have since been counted by regressing '
-          'a density map whose integral is the number of people {cite:survey2018,khan2023}.')
+          'detectors of that time; we do not extend them to current detectors.')
     p.par('Zhang *et al.* introduced the multi-column network and the ShanghaiTech dataset {cite:mcnn}. CSRNet replaced the columns '
           'by a VGG-16 front end with dilated convolutions {cite:csrnet}. Later work changed the training objective more than the '
           'network: the Bayesian loss supervises the expected count at each annotated head and removes the choice of a density '
@@ -30,15 +29,15 @@ def related_work(p):
           'students for edge boards {cite:khan2025,shen2025}. Purpose-built compact networks include Lw-Count {cite:lwcount}, '
           'PDDNet {cite:pddnet}, LCDnet {cite:lcdnet}, TinyCount {cite:tinycount}, and the stem-encoder-decoder model of Zhao '
           '*et al.*, which reports 71.9 frames per second on a Jetson TX1 {cite:zhao2025}; others target edge '
-          'computers {cite:wang2021} or aerial images {cite:constantinou2025}. Three recent methods place a standard pretrained '
-          'mobile backbone under a new head. ASFNet pairs MobileNetV3 and MobileViT with one fusion decoder {cite:asfnet}. '
+          'computers {cite:wang2021} or aerial images {cite:constantinou2025}. Among the methods that place a standard pretrained '
+          'mobile backbone under a new head, ASFNet pairs MobileNetV3 and MobileViT with one fusion decoder {cite:asfnet}. '
           'FFNet shows that a backbone with a plain multi-scale fusion is enough, and replaces the backbones of FFNet, CCTrans '
-          'and PET by MobileNetV3, ConvNeXt-Tiny and Swin-Small, fine-tuned on ShanghaiTech Part A {cite:ffnet}. ZIP '
+          '{cite:cctrans} and PET {cite:pet} by MobileNetV3, ConvNeXt-Tiny and Swin-Small, fine-tuned on ShanghaiTech Part A {cite:ffnet}. ZIP '
           'instantiates one zero-inflated Poisson head on five backbones from MobileNetV4-Small to CLIP-ConvNeXt-Base {cite:zip}.')
     p.par('These papers establish that a compact counter can be accurate. Three things limit what they tell a practitioner who has '
-          'to pick a standard backbone. First, among the papers cited above, two vary the backbone under one recipe, ASFNet on two '
-          'backbones and FFNet on three {cite:asfnet,ffnet}, and ZIP varies the size of the backbone {cite:zip}. Second, speed is reported on different '
-          'hardware in each paper, for example an Nvidia 1080 GPU {cite:skt}, a GTX 1080Ti and a Jetson TX1 {cite:zhao2025}, or '
+          'to pick a standard backbone. First, among the papers cited above only two vary the backbone under one recipe, ASFNet on '
+          'two backbones and FFNet on three {cite:asfnet,ffnet}, and ZIP varies only the size of the backbone {cite:zip}. Second, speed is reported on different '
+          'hardware in each paper, for example an NVIDIA GTX 1080 GPU {cite:skt}, a GTX 1080Ti and a Jetson TX1 {cite:zhao2025}, or '
           'an A100 and a Jetson Orin NX {cite:crowdcc}, so the latencies cannot be compared across papers. Third, the two '
           'benchmarks used here, ShanghaiTech and UCF-QNRF {cite:qnrf}, have no validation split. The documentation of the '
           'public C^{3} Framework code states that its "validation is directly on the test set" and that its results are therefore '
@@ -61,10 +60,10 @@ def related_work(p):
     p.h2('Normalization and Evaluation Practice')
     p.par('Batch normalization normalizes each layer with the statistics of the mini-batch during training and with stored running '
           'statistics at test time {cite:ioffe2015}. Its error grows when the batch is small, because the batch statistics are then '
-          'estimated inaccurately {cite:wu2018gn}, and the difference between its behaviour in training and in testing causes caveats '
-          'that can lower the accuracy of a model in subtle ways {cite:wu2021batch}. Replacing the stored statistics with those of the '
+          'estimated inaccurately {cite:wu2018gn}, and the difference between its behavior in training and in testing can lower the '
+          'accuracy of a model {cite:wu2021batch}. Replacing the stored statistics with those of the '
           'test images improves robustness to image corruptions {cite:schneider2020}. On the evaluation side, a re-examination of metric '
-          'learning under one protocol found the reported progress of several years to be marginal {cite:musgrave2020}; outside crowd '
+          'learning under one protocol found the reported progress to be marginal {cite:musgrave2020}; outside crowd '
           'counting, the value of comparing pretrained backbones under one protocol {cite:bob} and of reporting the variance over seeds '
           '{cite:bouthillier2021,picard2021} is documented as well.')
     p.h2('Crowd Analysis for Hajj and Umrah')

@@ -1,0 +1,17 @@
+{
+ "run": "shb\\fastvit_grid3e-5\\s0",
+ "steps": 1000,
+ "lr": 3e-06,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": false,
+ "completed_steps": 1000,
+ "val_mae_before": 34.17714047431946,
+ "test_mae_before": 29.29072342643255,
+ "val_mae": 23.007405042648315,
+ "test_mae": 18.302433726153797,
+ "test_bias": -17.474933087071285,
+ "final_loss": 5.478069818019867,
+ "seconds": 32.31390833854675
+}

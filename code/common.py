@@ -36,7 +36,7 @@ MODELS = {
     'mvit_s': dict(tag='mobilevit_s.cvnets_in1k', name='MobileViT-S', family='Hybrid', year=2022, role='core'),
     'evit_b1': dict(tag='efficientvit_b1.r224_in1k', name='EfficientViT-B1', family='Hybrid', year=2023, role='core'),
     'fastvit': dict(tag='fastvit_t8.apple_in1k', name='FastViT-T8', family='Hybrid', year=2023, role='core'),
-    'vgg19': dict(tag='vgg19.tv_in1k', name='VGG-19', family='CNN', year=2014, role='reference'),      # arXiv 2014 (cited version)
+    'vgg19': dict(tag='vgg19.tv_in1k', name='VGG-19', family='CNN', year=2015, role='reference'),      # ICLR 2015 (cited version since review round 3; arXiv 2014)
 }
 CORE = [k for k, v in MODELS.items() if v['role'] == 'core']
 

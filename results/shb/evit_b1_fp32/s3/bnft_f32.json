@@ -1,0 +1,17 @@
+{
+ "run": "shb\\evit_b1_fp32\\s3",
+ "steps": 1000,
+ "lr": 1e-05,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": false,
+ "completed_steps": 1000,
+ "val_mae_before": 14.969426774978638,
+ "test_mae_before": 16.515608543082127,
+ "val_mae": 27.56813883781433,
+ "test_mae": 22.524094128910498,
+ "test_bias": -22.48093985907639,
+ "final_loss": 3.5288487908244135,
+ "seconds": 52.35018587112427
+}

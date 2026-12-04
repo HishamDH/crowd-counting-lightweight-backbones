@@ -61,6 +61,16 @@
   "problems": [],
   "notes": []
  },
+ "cctrans": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "pet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
  "clipebc": {
   "source": "Crossref",
   "problems": [],
@@ -117,11 +127,9 @@
   "notes": []
  },
  "zhao2025": {
-  "source": "arXiv + OpenAlex",
+  "source": "Crossref",
   "problems": [],
-  "notes": [
-   "cites the published version, DOI found by title search"
-  ]
+  "notes": []
  },
  "khan2025": {
   "source": "Crossref",
@@ -188,14 +196,18 @@
   "notes": []
  },
  "bouthillier2021": {
-  "source": "arXiv",
+  "source": "proceedings page",
   "problems": [],
-  "notes": []
+  "notes": [
+   "cites the proceedings version (Proceedings of Machine Learning and Systems)"
+  ]
  },
  "ioffe2015": {
-  "source": "arXiv",
+  "source": "proceedings page",
   "problems": [],
-  "notes": []
+  "notes": [
+   "cites the proceedings version (Proceedings of the 32nd International Conference on Machine Learning, PMLR)"
+  ]
  },
  "wu2018gn": {
   "source": "Crossref",
@@ -208,9 +220,11 @@
   "notes": []
  },
  "schneider2020": {
-  "source": "arXiv",
+  "source": "proceedings page",
   "problems": [],
-  "notes": []
+  "notes": [
+   "cites the proceedings version (Advances in Neural Information Processing Systems)"
+  ]
  },
  "musgrave2020": {
   "source": "Crossref",
@@ -286,9 +300,11 @@
   "notes": []
  },
  "vgg": {
-  "source": "arXiv",
+  "source": "proceedings page",
   "problems": [],
-  "notes": []
+  "notes": [
+   "cites the proceedings version (ICLR 2015 (main conference, oral))"
+  ]
  },
  "imagenet": {
   "source": "Crossref",

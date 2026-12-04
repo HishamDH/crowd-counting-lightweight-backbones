@@ -88,6 +88,13 @@
    "publisher": "Springer International Publishing",
    "event": null,
    "event_location": null
+  },
+  "lncs": {
+   "series": "Lecture Notes in Computer Science",
+   "volume": "11206",
+   "publisher": "Springer, Cham",
+   "source": "https://link.springer.com/chapter/10.1007/978-3-030-01216-8_33",
+   "fetched": "2026-12-04"
   }
  },
  "bl": {
@@ -509,6 +516,13 @@
    "publisher": "Springer International Publishing",
    "event": null,
    "event_location": null
+  },
+  "lncs": {
+   "series": "Lecture Notes in Computer Science",
+   "volume": "11209",
+   "publisher": "Springer, Cham",
+   "source": "https://link.springer.com/chapter/10.1007/978-3-030-01228-1_45",
+   "fetched": "2026-12-04"
   }
  },
  "lwcount": {
@@ -796,62 +810,34 @@
  },
  "zhao2025": {
   "wanted_title": "Real-time crowd counting for embedded systems with lightweight architecture",
-  "fetched": "2026-11-15",
-  "crossref_search": [
-   {
-    "score": 1.0,
-    "title": "Real-time crowd counting for embedded systems with lightweight architecture",
-    "years": {
-     "published-online": 2025,
-     "published": 2025,
-     "issued": 2025
-    },
-    "authors": [
-     "Zhiyuan Zhao",
-     "Yubin Wen",
-     "Siyu Yang",
-     "Lichen Ning",
-     "Yuandong Liu",
-     "Junyu Gao"
-    ],
-    "container": "Vicinagearth",
-    "volume": "2",
-    "issue": "1",
-    "page": null,
-    "article_number": "13",
-    "doi": "10.1007/s44336-025-00025-w",
-    "type": "journal-article",
-    "publisher": "Springer Science and Business Media LLC",
-    "event": null,
-    "event_location": null
+  "fetched": "2026-12-04",
+  "crossref": {
+   "score": 1.0,
+   "title": "Real-time crowd counting for embedded systems with lightweight architecture",
+   "years": {
+    "published-online": 2025,
+    "published": 2025,
+    "issued": 2025
    },
-   {
-    "score": 0.79,
-    "title": "Real-time barcode detection for embedded IoT systems using lightweight YOLO architecture",
-    "years": {
-     "published-print": 2026,
-     "published-online": 2026,
-     "published": 2026,
-     "issued": 2026
-    },
-    "authors": [
-     "Jiazhen Zhu",
-     "Yufan Ye",
-     "Changcai Lai",
-     "Jie Jiang"
-    ],
-    "container": "Journal of Real-Time Image Processing",
-    "volume": "23",
-    "issue": "2",
-    "page": null,
-    "article_number": "78",
-    "doi": "10.1007/s11554-026-01875-3",
-    "type": "journal-article",
-    "publisher": "Springer Science and Business Media LLC",
-    "event": null,
-    "event_location": null
-   }
-  ],
+   "authors": [
+    "Zhiyuan Zhao",
+    "Yubin Wen",
+    "Siyu Yang",
+    "Lichen Ning",
+    "Yuandong Liu",
+    "Junyu Gao"
+   ],
+   "container": "Vicinagearth",
+   "volume": "2",
+   "issue": "1",
+   "page": null,
+   "article_number": "13",
+   "doi": "10.1007/s44336-025-00025-w",
+   "type": "journal-article",
+   "publisher": "Springer Science and Business Media LLC",
+   "event": null,
+   "event_location": null
+  },
   "arxiv": {
    "id": "2510.13250",
    "title": "Real-Time Crowd Counting for Embedded Systems with Lightweight Architecture",
@@ -1484,6 +1470,35 @@
    "journal_ref": "",
    "comment": "Submitted to MLSys2021",
    "score": 1.0
+  },
+  "proceedings": {
+   "venue": "Proceedings of Machine Learning and Systems",
+   "year": 2021,
+   "volume": "3",
+   "first_page": "747",
+   "last_page": "769",
+   "authors": [
+    "Xavier Bouthillier",
+    "Pierre Delaunay",
+    "Mirko Bronzi",
+    "Assya Trofimov",
+    "Brennan Nichyporuk",
+    "Justin Szeto",
+    "Nazanin Mohammadi Sepahvand",
+    "Edward Raff",
+    "Kanika Madan",
+    "Vikram Voleti",
+    "Samira Ebrahimi Kahou",
+    "Vincent Michalski",
+    "Tal Arbel",
+    "Chris Pal",
+    "Gael Varoquaux",
+    "Pascal Vincent"
+   ],
+   "title": "Accounting for Variance in Machine Learning Benchmarks",
+   "url": "https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
+   "source": "https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
+   "fetched": "2026-12-04"
   }
  },
  "picard2021": {
@@ -1613,6 +1628,24 @@
    "publisher": "IEEE",
    "event": "2019 IEEE/CVF International Conference on Computer Vision (ICCV)",
    "event_location": "Seoul, Korea (South)"
+  },
+  "author_order": {
+   "authors": [
+    "Andrew Howard",
+    "Mark Sandler",
+    "Grace Chu",
+    "Liang-Chieh Chen",
+    "Bo Chen",
+    "Mingxing Tan",
+    "Weijun Wang",
+    "Yukun Zhu",
+    "Ruoming Pang",
+    "Vijay Vasudevan",
+    "Quoc V. Le",
+    "Hartwig Adam"
+   ],
+   "source": "https://openaccess.thecvf.com/content_ICCV_2019/html/Howard_Searching_for_MobileNetV3_ICCV_2019_paper.html",
+   "fetched": "2026-12-04"
   }
  },
  "effnet": {
@@ -1724,6 +1757,13 @@
    "publisher": "Springer Nature Switzerland",
    "event": null,
    "event_location": null
+  },
+  "lncs": {
+   "series": "Lecture Notes in Computer Science",
+   "volume": "15098",
+   "publisher": "Springer, Cham",
+   "source": "https://link.springer.com/chapter/10.1007/978-3-031-73661-2_5",
+   "fetched": "2026-12-04"
   }
  },
  "mobilevit": {
@@ -2029,6 +2069,21 @@
    "journal_ref": "",
    "comment": "",
    "score": 1.0
+  },
+  "proceedings": {
+   "venue": "ICLR 2015 (main conference, oral)",
+   "year": 2015,
+   "volume": null,
+   "first_page": null,
+   "last_page": null,
+   "authors": [
+    "Karen Simonyan",
+    "Andrew Zisserman"
+   ],
+   "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+   "url": "https://arxiv.org/abs/1409.1556",
+   "source": "https://iclr.cc/archive/www/doku.php%3Fid=iclr2015:accepted-main.html",
+   "fetched": "2026-12-04"
   }
  },
  "imagenet": {
@@ -2599,6 +2654,13 @@
    "publisher": "Springer International Publishing",
    "event": null,
    "event_location": null
+  },
+  "lncs": {
+   "series": "Lecture Notes in Computer Science",
+   "volume": "9117",
+   "publisher": "Springer, Cham",
+   "source": "https://link.springer.com/chapter/10.1007/978-3-319-19390-8_48",
+   "fetched": "2026-12-04"
   }
  },
  "ioffe2015": {
@@ -2664,6 +2726,21 @@
    "journal_ref": "",
    "comment": "",
    "score": 1.0
+  },
+  "proceedings": {
+   "venue": "Proceedings of the 32nd International Conference on Machine Learning, PMLR",
+   "year": 2015,
+   "volume": "37",
+   "first_page": "448",
+   "last_page": "456",
+   "authors": [
+    "Sergey Ioffe",
+    "Christian Szegedy"
+   ],
+   "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+   "url": "https://proceedings.mlr.press/v37/ioffe15.html",
+   "source": "https://proceedings.mlr.press/v37/ioffe15.html",
+   "fetched": "2026-12-04"
   }
  },
  "wu2018gn": {
@@ -2705,6 +2782,13 @@
    "journal_ref": "",
    "comment": "v3: Update trained-from-scratch results in COCO to 41.0AP. Code and models at https://github.com/facebookresearch/Detectron/blob/master/projects/GN",
    "score": 1.0
+  },
+  "lncs": {
+   "series": "Lecture Notes in Computer Science",
+   "volume": "11217",
+   "publisher": "Springer, Cham",
+   "source": "https://link.springer.com/chapter/10.1007/978-3-030-01261-8_1",
+   "fetched": "2026-12-04"
   }
  },
  "wu2021batch": {
@@ -2845,6 +2929,25 @@
    "journal_ref": "",
    "comment": "Accepted at the Thirty-fourth Conference on Neural Information Processing Systems. Web: https://domainadaptation.org/batchnorm/",
    "score": 1.0
+  },
+  "proceedings": {
+   "venue": "Advances in Neural Information Processing Systems",
+   "year": 2020,
+   "volume": "33",
+   "first_page": "11539",
+   "last_page": "11551",
+   "authors": [
+    "Steffen Schneider",
+    "Evgenia Rusak",
+    "Luisa Eck",
+    "Oliver Bringmann",
+    "Wieland Brendel",
+    "Matthias Bethge"
+   ],
+   "title": "Improving robustness against common corruptions by covariate shift adaptation",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/85690f81aadc1749175c187784afc9ee-Abstract.html",
+   "source": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/85690f81aadc1749175c187784afc9ee-Abstract.html",
+   "fetched": "2026-12-04"
   }
  },
  "musgrave2020": {
@@ -2888,6 +2991,13 @@
    "journal_ref": "",
    "comment": "Visit https://www.github.com/KevinMusgrave/powerful-benchmarker for supplementary material, including the source code, configuration files, log files, and interactive bayesian optimization plots",
    "score": 1.0
+  },
+  "lncs": {
+   "series": "Lecture Notes in Computer Science",
+   "volume": "12370",
+   "publisher": "Springer, Cham",
+   "source": "https://link.springer.com/chapter/10.1007/978-3-030-58595-2_41",
+   "fetched": "2026-12-04"
   }
  },
  "nagel2019": {
@@ -2994,6 +3104,103 @@
    "journal_ref": "",
    "comment": "37 pages",
    "score": 1.0
+  }
+ },
+ "cctrans": {
+  "wanted_title": "CCTrans: Simplifying and improving crowd counting with transformer",
+  "fetched": "2026-12-04",
+  "crossref_search": [
+   {
+    "score": 0.62,
+    "title": "Crowdtrans: Learning Top-Down Visual Perception for Crowd Counting by Transformer",
+    "years": {
+     "published": 2024,
+     "issued": 2024
+    },
+    "authors": [
+     "Weiyu Guo",
+     "Shaopeng Yang",
+     "Yuheng Ren",
+     "Yongzhen Huang"
+    ],
+    "container": "",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "doi": "10.2139/ssrn.4706202",
+    "type": "posted-content",
+    "publisher": "Elsevier BV",
+    "event": null,
+    "event_location": null
+   },
+   {
+    "score": 0.62,
+    "title": "Crowdtrans: Learning Top-Down Visual Perception for Crowd Counting by Transformer",
+    "years": {
+     "published": 2023,
+     "issued": 2023
+    },
+    "authors": [
+     "Weiyu Guo",
+     "Shaopeng Yang",
+     "Yuheng Ren",
+     "Yongzhen Huang"
+    ],
+    "container": "",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "doi": "10.2139/ssrn.4419853",
+    "type": "posted-content",
+    "publisher": "Elsevier BV",
+    "event": null,
+    "event_location": null
+   }
+  ],
+  "arxiv": {
+   "id": "2109.14483",
+   "title": "CCTrans: Simplifying and Improving Crowd Counting with Transformer",
+   "year": "2021",
+   "updated": "2021-09-29",
+   "authors": [
+    "Ye Tian",
+    "Xiangxiang Chu",
+    "Hongpeng Wang"
+   ],
+   "journal_ref": "",
+   "comment": "",
+   "score": 1.0
+  }
+ },
+ "pet": {
+  "wanted_title": "Point-query quadtree for crowd counting, localization, and more",
+  "fetched": "2026-12-04",
+  "crossref": {
+   "score": 1.0,
+   "title": "Point-Query Quadtree for Crowd Counting, Localization, and More",
+   "years": {
+    "published-print": 2023,
+    "published": 2023,
+    "issued": 2023
+   },
+   "authors": [
+    "Chengxin Liu",
+    "Hao Lu",
+    "Zhiguo Cao",
+    "Tongliang Liu"
+   ],
+   "container": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "volume": null,
+   "issue": null,
+   "page": "1676-1685",
+   "article_number": null,
+   "doi": "10.1109/iccv51070.2023.00161",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "event_location": "Paris, France"
   }
  }
 }

@@ -52,15 +52,16 @@ def title_page():
         ('Ethics approval', 'Not applicable. The study uses only public image datasets released by their authors for research, under '
                             'their terms of use; no new images of people were collected and no person is identified.'),
         ('Consent to participate and to publish', 'Not applicable.'),
-        ('Data availability', 'All datasets analysed in this study are public: ShanghaiTech Parts A and B, UCF-QNRF, JHU-CROWD++, '
+        ('Data availability', 'All datasets analyzed in this study are public: ShanghaiTech Parts A and B, UCF-QNRF, JHU-CROWD++, '
                               'UCF_CC_50, the Mall dataset and the HAJJv2 videos with the per-second totals published by AlYabis et al.; '
                               'the corresponding references are given in the manuscript.'),
         ('Code availability', 'The code, the dated protocol, the per-image predictions of every run and the verification script are '
-                              'available from the corresponding author on request.'),
+                              'available at https://github.com/HishamDH/crowd-counting-lightweight-backbones.'),
         ('Author contributions', '[To be completed by the authors, e.g. with the CRediT taxonomy: Conceptualization; Methodology; '
                                  'Software; Formal analysis; Writing – original draft; Writing – review and editing; Supervision.]'),
         ('Use of AI tools', 'An AI assistant (Claude, Anthropic) helped to write the experiment code, the analysis scripts and the first '
-                            'draft of the text under the direction of the authors; this is documented in the Methods section of the '
+                            'draft of the text under the direction of the authors; it also proposed changes to the protocol, which the '
+                            'authors approved, and separate instances of it reviewed drafts. This is documented in Section 3.10 of the '
                             'manuscript. The authors take full responsibility for the content.'),
     ]
     for head, text in items:
@@ -85,19 +86,22 @@ def cover_letter():
     para(d, 'Dear Editor,', after=10)
     body = [
         'We submit the manuscript "%s" for consideration as an original research article in %s.' % (TITLE, JOURNAL),
-        'Lightweight pretrained backbones are now the usual way to make crowd counters cheap enough for deployment, yet published '
+        'Compact crowd counters are often built by placing a standard lightweight pretrained backbone under a new head, yet published '
         'comparisons change the backbone together with the head, the training recipe and the hardware, and are made on benchmarks '
         'without a validation split. Our study holds the decoder, the loss and the budget fixed and varies only the backbone and its '
         'learning rate: eight pretrained lightweight backbones, five seeds each, on both parts of ShanghaiTech, with the learning rate '
-        'chosen on held-out training images, no choice made on the test set, statistical tests that resample both images and trained '
-        'models, and further tests on five other datasets, nine image corruptions and a CPU after export and 8-bit quantization.',
+        'chosen on held-out training images, no checkpoint or learning rate chosen on the test set, paired tests on the same images and a '
+        'bootstrap that resamples both images and trained models, and further tests on the other part and five other datasets, on nine '
+        'image corruptions and, for the first-seed models, on a CPU after export and 8-bit quantization.',
         'Beyond the comparison itself, the manuscript reports a failure mode that standard reporting hides: 4 of the 40 runs on '
-        'ShanghaiTech Part B finish training with a normal loss but give test errors 2 to 27 times the median of their sibling seeds. '
-        'Re-scored with per-image normalization statistics in the backbone, these runs perform like their sibling seeds under the same '
-        'treatment, while re-estimated batch-normalization statistics repair only two of them; their validation error flags all four '
-        'before any test, and a fine-tuning of 1,000 steps with the normalization layers in test mode repairs all four without '
-        'retraining, which turns the finding into a practical check and remedy for anyone who deploys such a counter. We also measure how '
-        'much the learning rate and a checkpoint chosen on the test set move the reported error.',
+        'ShanghaiTech Part B finish training with a normal loss but give test errors 2.0 to 27.5 times the median over the five seeds of '
+        'their backbone. Re-scored with per-image normalization statistics in the backbone, these runs score within or below the range of '
+        'the other seeds of their backbone under the same treatment, while re-estimated batch-normalization statistics bring only two of '
+        'them below the failure threshold. Their validation error flags all four before any test, and 1,000 further training steps with '
+        'the normalization layers in test mode bring all four below the threshold, whereas the same steps in training mode repair one; '
+        'applied unchanged, the same phase also repairs the four failures of this kind among 91 runs it was not tuned on. This gives anyone '
+        'who deploys such a counter a practical check and repair. We also measure how much the learning rate and a checkpoint chosen on '
+        'the test set move the reported error.',
         'We consider Pattern Analysis and Applications a suitable venue because the contribution is methodological: how far an '
         'empirical comparison of pattern-recognition models can be trusted, and which practices make it trustworthy. The closest recent '
         'work, the CrowdCC benchmark, evaluates published counters trained with their own recipes; our study holds everything but the '

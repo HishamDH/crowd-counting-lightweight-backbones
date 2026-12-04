@@ -1,0 +1,17 @@
+{
+ "run": "shb\\effb0_grid3e-5\\s0",
+ "steps": 1000,
+ "lr": 3e-06,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": false,
+ "completed_steps": 1000,
+ "val_mae_before": 50.00576066970825,
+ "test_mae_before": 44.90161296385753,
+ "val_mae": 40.45931262969971,
+ "test_mae": 34.4064897917494,
+ "test_bias": -34.39430784575547,
+ "final_loss": 5.061424372196197,
+ "seconds": 43.87875199317932
+}

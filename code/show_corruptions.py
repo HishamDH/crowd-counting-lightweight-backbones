@@ -52,14 +52,15 @@ for i, t in enumerate(tiles):
     sheet.paste(t, (400 * ((i + 1) % 6), 300 * ((i + 1) // 6)))
 sheet.save(os.path.join(C.LOGS, 'corruptions_%s.jpg' % name), quality=90)
 
-plt.rcParams.update({'font.family': 'Times New Roman', 'font.size': 7})
-fig, ax = plt.subplots(2, 5, figsize=(7.16, 2.35))
+# drawn at its printed width (6.2 in, the full text width), so the 8.5 pt sans-serif titles print at 8.5 pt as Springer asks
+plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'], 'font.size': 8.5})
+fig, ax = plt.subplots(2, 5, figsize=(6.2, 2.16))
 items = [('Clean', np.asarray(clean))] + [(NAMES[k], np.asarray(Image.fromarray(apply(k, 2)).crop(box))) for k in C.CORRUPTIONS]
 for a, (title, im) in zip(ax.ravel(), items):
     a.imshow(im)
-    a.set_title(title, fontsize=7, pad=2)
+    a.set_title(title, fontsize=8.5, pad=2.5)
     a.axis('off')
-fig.subplots_adjust(left=0.005, right=0.995, top=0.93, bottom=0.005, wspace=0.03, hspace=0.14)
+fig.subplots_adjust(left=0.004, right=0.996, top=0.918, bottom=0.004, wspace=0.03, hspace=0.2)
 os.makedirs(os.path.join(C.ROOT, 'figures'), exist_ok=True)
 fig.savefig(os.path.join(C.ROOT, 'figures', 'fig_corruptions.png'), dpi=400)
 print('written; image', rec['id'], 'count', rec['n'])

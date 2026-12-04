@@ -1,0 +1,17 @@
+{
+ "run": "sha\\mvit_xs\\s3",
+ "steps": 1000,
+ "lr": 0.00030000000000000003,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": true,
+ "completed_steps": 1000,
+ "val_mae_before": 92.34792200724284,
+ "test_mae_before": 70.84676706921924,
+ "val_mae": 89.2964469909668,
+ "test_mae": 70.72417592478322,
+ "test_bias": 2.2195806817694024,
+ "final_loss": 33.672683525085446,
+ "seconds": 51.34409284591675
+}

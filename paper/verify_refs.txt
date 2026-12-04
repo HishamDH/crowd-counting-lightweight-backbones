@@ -10,6 +10,8 @@ PASS nwpu               Crossref
 PASS mall               Crossref         
 PASS cc50               Crossref         
 PASS p2pnet             Crossref         
+PASS cctrans            arXiv            
+PASS pet                Crossref         
 PASS clipebc            Crossref         
 PASS mobilecount        Crossref         
 PASS skt                Crossref         
@@ -21,7 +23,7 @@ PASS tinycount          Crossref
 PASS ffnet              Crossref         
 PASS zip                arXiv            
 PASS asfnet             arXiv            
-PASS zhao2025           arXiv + OpenAlex cites the published version, DOI found by title search
+PASS zhao2025           Crossref         
 PASS khan2025           Crossref         
 PASS wang2021           Crossref         
 PASS constantinou2025   Crossref         
@@ -34,11 +36,11 @@ PASS mpcount            arXiv + OpenAlex cites the published version, DOI found 
 PASS awcc               Crossref         
 PASS hendrycks2019      arXiv            not in record: venue ICLR 2019 is taken from the arXiv comment
 PASS shivapuja2022      arXiv            
-PASS bouthillier2021    arXiv            
-PASS ioffe2015          arXiv            
+PASS bouthillier2021    proceedings page cites the proceedings version (Proceedings of Machine Learning and Systems)
+PASS ioffe2015          proceedings page cites the proceedings version (Proceedings of the 32nd International Conference on Machine Learning, PMLR)
 PASS wu2018gn           Crossref         
 PASS wu2021batch        arXiv            
-PASS schneider2020      arXiv            
+PASS schneider2020      proceedings page cites the proceedings version (Advances in Neural Information Processing Systems)
 PASS musgrave2020       Crossref         
 PASS nagel2019          Crossref         
 PASS krishnamoorthi2018 arXiv            
@@ -52,7 +54,7 @@ PASS efficientvit       Crossref
 PASS fastvit            Crossref         
 PASS efficientformer    arXiv + OpenAlex cites the published version, DOI found by title search
 PASS efficientformerv2  Crossref         
-PASS vgg                arXiv            
+PASS vgg                proceedings page cites the proceedings version (ICLR 2015 (main conference, oral))
 PASS imagenet           Crossref         
 PASS fpn                Crossref         
 PASS adamw              arXiv + OpenAlex not in record: venue ICLR 2019 is taken from the arXiv comment
@@ -69,4 +71,4 @@ PASS hajjv2             Crossref
 PASS hajjcount          arXiv            
 PASS game               Crossref         
 PASS shah2024           Crossref         
-RESULT: 71 references, 0 with a mismatch, 9 with a detail that is not in a fetched record
+RESULT: 73 references, 0 with a mismatch, 9 with a detail that is not in a fetched record

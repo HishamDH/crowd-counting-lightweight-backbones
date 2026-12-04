@@ -7,7 +7,8 @@ including the scale and shift of the normalization layers, keep learning. The we
 test uses. Same loss, crops and arithmetic as the main runs; the learning rate starts at a fraction of the run's rate and decays to
 zero with a cosine. Scores the validation and test images and writes <run>/bnft[_<tag>].json and the weights bnft[_<tag>].pt.
 
-Usage: python bn_finetune.py --run results/shb/mnv4/s1 [--steps 1000] [--lr-factor 0.1] [--tag x]
+Usage: python bn_finetune.py --run results/shb/mnv4/s1 [--steps 1000] [--lr-factor 0.1] [--tag x] [--fp32] [--bn-train]
+--bn-train is the control added 2026-12-04 after review: the same phase with the normalization layers in training mode.
 """
 import argparse
 import json
@@ -39,6 +40,7 @@ def main():
     ap.add_argument('--tag', default='')
     ap.add_argument('--fp32', action='store_true', help='32-bit arithmetic instead of 16-bit with loss scaling')
     ap.add_argument('--reestimate', action='store_true', help='first re-estimate the running statistics on 40 batches of training crops')
+    ap.add_argument('--bn-train', action='store_true', help='control: identical phase, but the normalization layers stay in training mode')
     args = ap.parse_args()
     run = args.run if os.path.isabs(args.run) else os.path.join(C.ROOT, args.run)
     name = 'bnft' + ('_' + args.tag if args.tag else '')
@@ -57,6 +59,9 @@ def main():
     val, test = C.items(data, 'val'), C.items(data, 'test')
     gv = np.array([r['n'] for r in val], float)
     gt = np.array([len(C.load_points(data, r)) for r in test], float)
+    test_mae_before = None
+    if not os.path.exists(os.path.join(run, 'pred_%s.npz' % data)):
+        test_mae_before = float(np.abs(predict_counts(model, data, test, dev) - gt).mean())
     if args.reestimate:
         from bn_recal import reestimate
         from bn_gap import crops
@@ -67,7 +72,10 @@ def main():
     scaler = torch.amp.GradScaler('cuda', enabled=amp)
     bayes = C.BayesianLoss(device=dev)
     order, pos, t0, losses = rng.permutation(len(ts)), 0, time.time(), []
-    bn_test_mode(model)
+    if args.bn_train:
+        model.train()
+    else:
+        bn_test_mode(model)
     for step in range(1, args.steps + 1):
         xs, ps, ws = [], [], []
         for _ in range(8):
@@ -92,10 +100,11 @@ def main():
         losses.append(loss.item())
     model.eval()
     pv, pt = predict_counts(model, data, val, dev), predict_counts(model, data, test, dev)
-    z = np.load(os.path.join(run, 'pred_%s.npz' % data))
-    res = {'run': os.path.relpath(run, C.RESULTS), 'steps': args.steps, 'lr': lr, 'lr_factor': args.lr_factor, 'reestimate': args.reestimate, 'fp32': args.fp32,
+    pred_file = os.path.join(run, 'pred_%s.npz' % data)
+    before = float(np.abs(np.load(pred_file)['pred'] - gt).mean()) if os.path.exists(pred_file) else test_mae_before
+    res = {'run': os.path.relpath(run, C.RESULTS), 'steps': args.steps, 'lr': lr, 'lr_factor': args.lr_factor, 'reestimate': args.reestimate, 'fp32': args.fp32, 'bn_train': args.bn_train,
            'completed_steps': len(losses),
-           'val_mae_before': float(info['final_val_mae']), 'test_mae_before': float(np.abs(z['pred'] - z['gt']).mean()),
+           'val_mae_before': float(info['final_val_mae']), 'test_mae_before': before,
            'val_mae': float(np.abs(pv - gv).mean()), 'test_mae': float(np.abs(pt - gt).mean()), 'test_bias': float((pt - gt).mean()),
            'final_loss': float(np.mean(losses[-100:])) if losses else None, 'seconds': time.time() - t0}
     torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()}, os.path.join(run, name + '.pt'))

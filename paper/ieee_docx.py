@@ -32,7 +32,7 @@ else:
     GUTTER = 360                                  # 0.25 in between columns
     TEXT_W = PAGE_W - 2 * M_SIDE                  # 7.25 in
     COL_W = (TEXT_W - GUTTER) // 2                # 3.5 in
-    ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV']
+    ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX']
 ROMAN_NUM = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6, 'VII': 7, 'VIII': 8}
 LINE = 276 if SPRINGER else 233
 

@@ -467,3 +467,42 @@ code) read the complete paper. Their main points and what is done about them (no
   the laptop is used as a low-power platform (its CPU and its 4 GB GPU), measured with a self-contained script that he runs, and
   the paper calls it a laptop, not an embedded board.
 - *Code repository.* Created private on the researcher's GitHub account at his instruction; it becomes public at submission.
+
+## 2026-12-04 19:35 — Review round 3 (independent reviewers of the final manuscript): control and held-out test of the remedy, fixed before running
+
+- *Why.* The methods reviewer pointed out that the remedy's settings were chosen on the test errors of a pilot that contained all
+  four failures, so "repairs all four" is in-sample, and that the phase changes four things at once (normalization layers in
+  test mode, a restarted low rate, 32-bit arithmetic, 1,000 more steps), so the mechanism is not separated.
+- *Control (tag ctrl, `bn_finetune.py --fp32 --bn-train --tag ctrl`).* The identical phase (same weights, seed, crops, rate x 0.1
+  with cosine decay, 32-bit, 1,000 steps) with the normalization layers in training mode, on all 80 main runs. Reading fixed now:
+  if the control also brings the four failed runs below the failure threshold (2 x the median of the five main seeds of the
+  backbone, last-step values), the paper attributes the repair to a short low-rate 32-bit phase, not to test-mode statistics; if it
+  leaves them failed while the test-mode phase repairs them, the paper may say that the test mode is what repairs them in this sample.
+- *Held-out test (tag f32, the recipe unchanged).* Every other run with saved last-step weights that the pilot never saw: on Part B
+  the 48 grid runs, the 3 repetitions in 16-bit (rerun), the 3 in 32-bit (fp32) and the 3 of 30,000 steps; on Part A the 48 grid
+  runs and the 3 of 30,000 steps. Excluded: frozen-statistics runs (other training), VGG-19 (no batch normalization), the
+  2,000-step pilots (lr*) and the decoder-width runs (w64). Reading fixed now: a held-out run counts as failed if its last-step test
+  MAE exceeds 2 x the median of the main seeds of its backbone on the same part; it counts as repaired if the phase brings it
+  below that threshold. All held-out runs are reported, failed or not; for grid runs at a poor rate a high error may be
+  under-training rather than a silent failure, and this is said where it applies. Nothing is changed after seeing the results.
+- *Counts (from `code/run_review3.py` before any run).* Held-out runs with saved weights: Part B 50 (39 grid runs, the 8
+  repetitions, 3 runs of 30,000 steps), Part A 41 (38 grid runs, 3 of 30,000 steps). Grid runs at the chosen rate are excluded
+  because their seed-1 run was copied to the main run; grid runs that diverged saved no weights. Order: Part B held-out, control
+  on Part B, control on Part A, Part A held-out.
+- *Manuscript changes from review round 3 (three independent reviewers: numbers, methods, prose; reports in
+  `review_round3/`).* Every change is wording, disclosure or presentation; no reported number of the main runs changes.
+  Numbers: the abstract ratio now names the five-seed median; Table 1 sizes of UCF-QNRF and JHU-CROWD++ to be computed on
+  the test images; the failed runs "also fail on other datasets" replaced by the datasets where they do (computed); "every
+  trained model" passes test 4 corrected to the first-seed models of Part B; fine-tuning time 20 to 62 s; median of the
+  Part A change computed as a true median (-0.50); decoder size names VGG-19 separately. Methods: no causal claim about the
+  stored statistics in the abstract; the pilot of the fine-tuning disclosed as chosen on test errors, and the control and
+  held-out test above added; "the test set takes no part in any choice" replaced; the pre-specified Wilcoxon test reported
+  next to the later bootstrap in the abstract and conclusion; edge claims limited to x86 CPUs; transfer rank correlations
+  reported on means and medians with Holm correction over the 12 targets; the validation rule's flags outside the main runs
+  and the independence assumption of the failure-rate interval stated; the repetitions no longer claimed to clear 16-bit
+  arithmetic; an appendix table with versions, timm identifiers, seeds, loss constants, corruption parameters and the
+  latency protocol; the code is cited at its repository (public at submission). Prose: duplicates removed, names unified
+  ("silently failed runs", MobileNetV3-L/V4-S defined), vague quantifiers replaced, CCTrans and PET cited, Springer
+  "Statements and Declarations" section in the manuscript; references in Springer style with the peer-reviewed versions;
+  figures in Arial at 8.5 pt or more, Fig. 4 stacked, label overlaps removed; title ends "Silent Failures Linked to Batch
+  Normalization".

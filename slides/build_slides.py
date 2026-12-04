@@ -36,6 +36,20 @@ def word(n):
     return ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] if n < 10 else str(n)
 
 
+def remedy_line(S, bad):
+    """Result 7: the repair, its control and the held-out runs, from the summary (review round 3)."""
+    CL, BF, BC, HO = S['collapse'], S.get('bnft', {}), S.get('bnft_ctrl', {}), S.get('bnft_heldout', [])
+    thr = lambda tr, k: 2 * CL[tr][k]['median']
+    rep = sum(1 for tr, k, i in bad if BF[tr][k][str(i)]['test_mae'] <= thr(tr, k))
+    txt = '**Repair: 1,000 steps with BN in test mode bring %s of %s below the threshold' % (word(rep), word(len(bad)))
+    if all(str(i) in BC.get(tr, {}).get(k, {}) for tr, k, i in bad):
+        txt += '; in training mode: %s' % word(sum(1 for tr, k, i in bad if BC[tr][k][str(i)]['test_mae'] <= thr(tr, k)))
+    fb = [e for e in HO if e['failed_before'] and not e['near_zero'] and e['kind'] != 'grid' + S['lr_rates'][0]]
+    if fb:
+        txt += '; held-out failures: %s of %s' % (word(sum(1 for e in fb if not e['failed_after'])), word(len(fb)))
+    return txt + '**'
+
+
 def main():
     S = json.load(open(os.environ.get('CROWD_DRY_SUMMARY') or os.path.join(RES, 'summary.json')))
     M, X, CO, SEL, G, CH = S['main'], S['cross'], S['corruption'], S['selection'], S.get('lr_grid', {}), S.get('lr_choice', {})
@@ -141,8 +155,10 @@ def main():
         line = '%s: best %s (%s); the eight means span %.1f people' % (PART[tr], nm[best[tr]], pm(E[best[tr]]['mae']), max(v) - min(v))
         msg.append(line)
         hv = S.get('tests_hier', {}).get(tr, {}).get('vs_best', {})
-        msg.append('- separated from the best: %s of seven (per-image test), %s (bootstrap over seeds and images)'
-                   % (word(7 - nsep), word(sum(1 for k in hv if hv[k]['ci_low'] > 0))))
+        ps = sorted(hv[k]['p_two_sided'] for k in hv)
+        nh = next((i for i, pv in enumerate(ps) if pv * (len(ps) - i) >= 0.05), len(ps))
+        msg.append('- separated from the best after Holm correction: %s of seven (Wilcoxon, pre-specified), %s (bootstrap over seeds and images)'
+                   % (word(7 - nsep), word(nh)))
         ncol = sum(len(CL.get(tr, {}).get(k, {}).get('collapsed_seeds', [])) for k in CORE)
         if ncol:
             msg.append('- %s of %d runs failed silently and inflate some means (Result 7)' % (word(ncol).capitalize(), sum(len(CL[tr][k]['per_seed']) for k in CORE)))
@@ -248,7 +264,7 @@ def main():
         d.bullets(s, ['DRAFT: the deployment measurements are not available yet'])
 
     # ---------------------------------------------------------------- silently failed runs
-    s = d.new('Result 7: silent failures, their cause and a remedy', notes='Training loss looks normal; the validation error and per-image statistics expose the failure.')
+    s = d.new('Result 7: silent failures, where they sit and a repair', notes='Training loss looks normal; the validation error and per-image statistics expose the failure.')
     BM, RC, V = S.get('bn_modes', {}), S.get('bn_recal', {}), S.get('variants', {})
     SN = S.get('collapse_sensitivity', {})
     bad = [(tr, k, i) for tr in TRAIN for k in CORE for i in CL.get(tr, {}).get(k, {}).get('collapsed_seeds', [])]
@@ -271,7 +287,7 @@ def main():
             'Image statistics in the backbone: like the other seeds treated alike',
             'Re-estimated population statistics: repair only %s of %s' % (word(sum(1 for tr, k, i in bad if RC[tr][k][str(i)]['crops']['test_mae'] < 2 * CL[tr][k]['median'])), word(len(bad))),
             'Repeated with the same seed: %s of %d repetitions fail' % (word(rep_fail), n_rep) if n_rep else 'Repetitions pending',
-            '**Remedy: 1,000 steps with BN in test mode repair all %s; other runs nearly unchanged**' % word(len(bad)),
+            remedy_line(S, bad),
         ], x=8.7, w=4.3, size=14)
         d.note(s, 'Image stats: each test image normalized with its own statistics in the backbone. Other seeds: same score for the seeds that did not fail. Nothing retrained.', y=6.35, size=11)
     else:
@@ -282,9 +298,9 @@ def main():
         'One decoder, one loss, one budget, 16-bit arithmetic: the ranking and the failures may change under another recipe',
         'Errors are above those of the best published lightweight counters; the study is about the comparison',
         'Validation sets of %d and %d images: the choice of the rate is itself noisy (a second GPU chose other rates)' % (D['sha']['images']['val'], D['shb']['images']['val']),
-        'Seeds 4 and 5 and the failure rule came after the first two silent failures; every rule change is dated in the protocol',
-        'The failures are located, not prevented; tests concern these trained models (5 seeds, 8 backbones)',
-        'Synthetic corruptions; a desktop and a laptop CPU stand in for an edge computer; no embedded board',
+        'Seeds 4 and 5 and the failure rule came after the first two silent failures; the repair settings and the extra 8-bit recipes after test errors were seen; every change is dated in the protocol',
+        'The failures are repaired after training, not prevented; tests concern these trained models (5 seeds, 8 backbones)',
+        'Synthetic corruptions; latency on a desktop and a laptop x86 CPU only; no embedded board',
         'HAJJv2: count-level test on %s frames, licence of the videos to be confirmed' % num(D['hajj']['images']['test']) if 'hajj' in D else '',
     ], size=18)
 
@@ -295,15 +311,17 @@ def main():
         rmax = 0.0
         for k in CORE:
             ok = [G['sha'][k][r]['test_mae'] for r in S['lr_rates'] if not G['sha'][k][r]['diverged'] and not G['sha'][k][r].get('collapsed')]
-            rmax = max(rmax, max(ok) - min(ok))
+            rmax = max(rmax, max(ok) - G['sha'][k][CH['sha'][k]['lr']]['test_mae'])
+        nsig = sum(1 for tr in TRAIN for key, r in S['ranks'][tr].items() if key.startswith('cross_') and r['p'] < 0.05 and r['rho'] > 0)
+        ntg = sum(1 for tr in TRAIN for key in S['ranks'][tr] if key.startswith('cross_'))
         n_b = sum(len(CL['shb'][k]['collapsed_seeds']) for k in CORE)
         d.bullets(s, [
-            'On Part A the eight backbones span %.1f people; a rate far from the tuned one costs a single backbone up to %.1f' % (span, rmax),
-            'Away from the training data the choice matters more, and the home ranking predicts it only in part',
-            '**Practice 1:** choose the rate per backbone and per dataset on held-out training images',
+            'On Part A the eight backbones span %.1f people; a poor rate costs a single backbone up to %.1f over its tuned rate' % (span, rmax),
+            'Away from the training data, the rank correlation with the home ranking is significant for %s of %d targets (before correction)' % (word(nsig), ntg),
+            '**Practice 1:** choose the rate per backbone and per part on held-out training images',
             '**Practice 2:** fix the checkpoint rule in advance; never choose on the test set',
-            '**Practice 3:** several seeds; report the median and the failures next to the mean',
-            '**Practice 4:** check the validation error of the final weights; if it betrays a failure, fine-tune briefly with BN in test mode (%s of %d Part B runs failed)'
+            '**Practice 3:** at least five seeds; report the median and the failures next to the mean',
+            '**Practice 4:** check the validation error of the final weights; if it betrays a failure, consider a short phase with BN in test mode (%s of %d Part B runs failed)'
             % (word(n_b), sum(len(CL['shb'][k]['per_seed']) for k in CORE)),
         ], size=18)
     else:

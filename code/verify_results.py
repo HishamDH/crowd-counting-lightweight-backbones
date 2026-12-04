@@ -236,5 +236,33 @@ if 'fbn_pilot' in S:
     check('frozen-statistics pilot: number of runs and of diverged runs', len(q) == len(runs) and sum(r['diverged'] for r in q) == div,
           '%d runs, %d diverged' % (len(runs), div))
 
+# review round 3: the fine-tuning on held-out runs, recomputed from its stored predictions and the main-seed medians
+if S.get('bnft_heldout'):
+    ok, n, nfb, nfa = True, 0, 0, 0
+    for e in S['bnft_heldout']:
+        d = glob.glob(os.path.join(C.RESULTS, e['data'], e['model'] + '_' + e['kind'], 's%d' % e['seed'], 'pred_%s_bnft_f32.npz' % e['data']))
+        if len(d) != 1:
+            ok = False
+            continue
+        z = np.load(d[0])
+        after = float(np.abs(z['pred'] - z['gt']).mean())
+        main = [float(np.abs(np.load(os.path.join(C.RESULTS, e['data'], e['model'], 's%d' % i, 'pred_%s.npz' % e['data']))['pred']
+                             - np.load(os.path.join(C.RESULTS, e['data'], e['model'], 's%d' % i, 'pred_%s.npz' % e['data']))['gt']).mean()) for i in range(5)]
+        thr = 2 * float(np.median(main))
+        ok &= close(after, e['after'], 1e-6) and close(thr, e['threshold'], 1e-6) and (after > thr) == e['failed_after'] and (e['before'] > thr) == e['failed_before']
+        n += 1
+        nfb += e['failed_before']
+        nfa += e['failed_after']
+    check('fine-tuning of the held-out runs: test MAE after, thresholds and failure flags recomputed', ok, '%d runs, %d failed before, %d after' % (n, nfb, nfa))
+if S.get('bnft_ctrl'):
+    ok, n = True, 0
+    for tr, ms_ in S['bnft_ctrl'].items():
+        for m, seeds in ms_.items():
+            for sd, r in seeds.items():
+                z = np.load(os.path.join(C.RESULTS, tr, m, 's%s' % sd, 'pred_%s_bnft_ctrl.npz' % tr))
+                ok &= close(float(np.abs(z['pred'] - z['gt']).mean()), r['test_mae'], 1e-6)
+                n += 1
+    check('control of the fine-tuning: test MAE recomputed from the stored predictions', ok, '%d runs' % n)
+
 print('RESULT:', 'ALL CHECKS PASSED' if fails == 0 else '%d CHECK(S) FAILED' % fails)
 sys.exit(1 if fails else 0)

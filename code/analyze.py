@@ -144,6 +144,8 @@ def dataset_stats():
         na = np.array([r['n'] for r in recs])
         d['count_all'] = {'min': int(na.min()), 'mean': float(na.mean()), 'max': int(na.max())}
         d['mean_size'] = [float(np.mean([r['h'] for r in recs])), float(np.mean([r['w'] for r in recs]))]      # stored images, height x width
+        te = [r for r in recs if r['split'] == 'test']
+        d['mean_size_test'] = [float(np.mean([r['h'] for r in te])), float(np.mean([r['w'] for r in te]))] if te else None
         d['min_side'] = int(min(min(r['w'], r['h']) for r in recs))
         d['max_side'] = int(max(max(r['w'], r['h']) for r in recs))
         d['smaller_than_crop'] = int(sum(min(r['w'], r['h']) < C.CROP for r in recs))
@@ -539,6 +541,31 @@ def main():
                     vals.append(r['test_mae'])
             if len(vals) == 5:
                 S['bnft'][train][m]['_after'] = ms(vals)
+    # review round 3 (PROTOCOL.md 2026-12-04 19:35): the control (normalization layers in training mode, tag ctrl) on every main
+    # run, and the unchanged recipe (tag f32) on every held-out run that the pilot never saw; failed = test MAE above twice the
+    # median of the five main seeds of the backbone on the same part
+    S['bnft_ctrl'], S['bnft_heldout'] = {}, []
+    for train in ('sha', 'shb'):
+        for m in C.CORE:
+            for i in range(5):
+                f = os.path.join(C.RESULTS, train, m, 's%d' % i, 'bnft_ctrl.json')
+                if os.path.exists(f):
+                    S['bnft_ctrl'].setdefault(train, {}).setdefault(m, {})[str(i)] = json.load(open(f))
+        for name in sorted(os.listdir(os.path.join(C.RESULTS, train))):
+            m = next((c for c in sorted(C.CORE, key=len, reverse=True) if name.startswith(c + '_')), None)
+            kind = name[len(m) + 1:] if m else ''
+            if not kind.startswith(('grid', 'rerun', 'fp32', 'long30k')):
+                continue
+            for sd in sorted(os.listdir(os.path.join(C.RESULTS, train, name))):
+                f = os.path.join(C.RESULTS, train, name, sd, 'bnft_f32.json')
+                if os.path.exists(f):
+                    r = json.load(open(f))
+                    thr = 2 * S['collapse'][train][m]['median']
+                    S['bnft_heldout'].append({'data': train, 'model': m, 'kind': kind, 'seed': int(sd[1:]), 'before': r['test_mae_before'],
+                                              'after': r['test_mae'], 'val_before': r['val_mae_before'], 'val_after': r['val_mae'],
+                                              'threshold': thr, 'failed_before': r['test_mae_before'] > thr, 'failed_after': r['test_mae'] > thr,
+                                              'completed_steps': r['completed_steps'], 'bias_after': r['test_bias'],
+                                              'near_zero': bool(kind.startswith('grid') and S['lr_grid'].get(train, {}).get(m, {}).get(kind[4:], {}).get('collapsed'))})
     # latency on the old laptop (EDGE_BENCH_FOR_LAPTOP/edge_bench.py, run by the researcher; copied to results/edge_laptop.json)
     f = os.path.join(C.RESULTS, 'edge_laptop.json')
     if os.path.exists(f):

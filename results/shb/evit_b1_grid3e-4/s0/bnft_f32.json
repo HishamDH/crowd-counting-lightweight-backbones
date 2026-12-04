@@ -1,0 +1,17 @@
+{
+ "run": "shb\\evit_b1_grid3e-4\\s0",
+ "steps": 1000,
+ "lr": 2.9999999999999997e-05,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "bn_train": false,
+ "completed_steps": 1000,
+ "val_mae_before": 30.943382024765015,
+ "test_mae_before": 24.15994039064721,
+ "val_mae": 23.97621531486511,
+ "test_mae": 19.204391708856896,
+ "test_bias": -18.667940634715407,
+ "final_loss": 3.4535309445858,
+ "seconds": 51.970293283462524
+}

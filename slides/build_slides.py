@@ -237,7 +237,13 @@ def main():
         d.table(s, ['Backbone', 'FP32 (ms)', 'INT8 (ms)', 'MAE, FP32', 'MAE, INT8'], rows, 0.5, 1.35, 7.0, col_w=[2.2, 1.1, 1.1, 1.2, 1.2], size=14, row_h=0.42)
         if os.path.exists(fig('fig_tradeoff.png')):
             d.picture_fit(s, fig('fig_tradeoff.png'), 7.8, 1.4, 5.1, 4.4)
-        d.note(s, 'One 768 × 1024 frame, four threads, ONNX Runtime; MAE on the test frames of Part B.', y=6.35, size=12)
+        EL = S.get('edge_laptop', {}).get('models', {})
+        if EL:
+            fk = min((k for k in CORE if 'cpu_fp32_4t' in EL.get(k, {})), key=lambda k: EL[k]['cpu_fp32_4t']['median_ms'])
+            d.note(s, 'One 768 × 1024 frame, four threads, ONNX Runtime; MAE on the test frames of Part B. On a laptop CPU (i7-12650H) the '
+                      'fastest model, %s, takes %.0f ms.' % (nm[fk], EL[fk]['cpu_fp32_4t']['median_ms']), y=6.35, size=12)
+        else:
+            d.note(s, 'One 768 × 1024 frame, four threads, ONNX Runtime; MAE on the test frames of Part B.', y=6.35, size=12)
     else:
         d.bullets(s, ['DRAFT: the deployment measurements are not available yet'])
 
@@ -278,7 +284,7 @@ def main():
         'Validation sets of %d and %d images: the choice of the rate is itself noisy (a second GPU chose other rates)' % (D['sha']['images']['val'], D['shb']['images']['val']),
         'Seeds 4 and 5 and the failure rule came after the first two silent failures; every rule change is dated in the protocol',
         'The failures are located, not prevented; tests concern these trained models (5 seeds, 8 backbones)',
-        'Synthetic corruptions; a desktop CPU stands in for an edge computer; no embedded board',
+        'Synthetic corruptions; a desktop and a laptop CPU stand in for an edge computer; no embedded board',
         'HAJJv2: count-level test on %s frames, licence of the videos to be confirmed' % num(D['hajj']['images']['test']) if 'hajj' in D else '',
     ], size=18)
 

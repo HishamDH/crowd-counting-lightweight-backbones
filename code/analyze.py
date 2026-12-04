@@ -539,6 +539,10 @@ def main():
                     vals.append(r['test_mae'])
             if len(vals) == 5:
                 S['bnft'][train][m]['_after'] = ms(vals)
+    # latency on the old laptop (EDGE_BENCH_FOR_LAPTOP/edge_bench.py, run by the researcher; copied to results/edge_laptop.json)
+    f = os.path.join(C.RESULTS, 'edge_laptop.json')
+    if os.path.exists(f):
+        S['edge_laptop'] = json.load(open(f))
     # two further 8-bit recipes (int8_variants.py, added after the internal review)
     f = os.path.join(C.RESULTS, 'int8_variants.json')
     if os.path.exists(f):

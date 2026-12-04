@@ -753,6 +753,32 @@ def deployment(p, S, H):
                                                                               % (I64[k]['percentile']['mae'], I64[k]['percentile_fp_ends']['mae'], nm(S, k),
                                                                                  IV[k]['percentile']['mae'], IV[k]['percentile_fp_ends']['mae']) for k in k64)))
         p.par(txt)
+    EL = S.get('edge_laptop')
+    H.need(bool(EL), 'latency on the low-power laptop')
+    if EL:
+        mc, ML = EL['machine'], EL['models']
+        ks = [k for k in H.CORE if 'cpu_fp32_4t' in ML.get(k, {})]
+        t4 = {k: ML[k]['cpu_fp32_4t']['median_ms'] for k in ks}
+        fast, slow = min(t4, key=t4.get), max(t4, key=t4.get)
+        ratio = {k: t4[k] / eff[k]['cpu_fp32_4t']['median_ms'] for k in ks if 'cpu_fp32_4t' in eff.get(k, {})}
+        i8 = {k: ML[k]['cpu_int8_4t']['median_ms'] for k in ks if 'cpu_int8_4t' in ML[k]}
+        gpu = {k: ML[k]['gpu_fp32']['median_ms'] for k in ks if 'gpu_fp32' in ML[k]}
+        txt = ('The same exported files were also timed on the CPU of a laptop (%s, %s physical cores, %s GB of memory%s; on mains power, '
+               'Windows balanced power plan), a mobile processor with a smaller power budget than the desktop; it is not an embedded board. '
+               'With four threads in floating point, the fastest '
+               'backbone is %s (%.0f ms per frame, %.1f frames per second) and the slowest %s (%.0f ms); the laptop takes %.1f to %.1f times '
+               'as long as the desktop.' % (' '.join(mc.get('cpu_name', 'unknown CPU').replace('(R)', '').replace('(TM)', '').split()), mc.get('physical_cores', '?'), mc.get('memory_gb', '?'),
+                                          '', nm(S, fast), t4[fast], 1000 / t4[fast],
+                                          nm(S, slow), t4[slow], min(ratio.values()), max(ratio.values())))
+        if i8:
+            kf = min(i8, key=i8.get)
+            txt += (' After 8-bit quantization the fastest is %s (%.0f ms), although only the models that keep their accuracy after '
+                    'quantization (Section IV-%s) are of use.' % (nm(S, kf), i8[kf], SEC['cpu']))
+        if gpu:
+            kg = min(gpu, key=gpu.get)
+            txt += (' On the laptop GPU the frame takes between %.0f ms (%s) and %.0f ms (%s).'
+                    % (gpu[kg], nm(S, kg), max(gpu.values()), nm(S, max(gpu, key=gpu.get))))
+        p.par(txt)
     fig = os.path.join(H.FIG, 'fig_tradeoff.png')
     if os.path.exists(fig):
         f = p.n_fig + 1
@@ -1103,7 +1129,8 @@ def closing(p, S, H):
         '*A repair, not a prevention.* The fine-tuning repairs the failed runs after training; it does not stop them from occurring, '
         'its settings were fixed on a pilot of eight runs that included the four failures, and it was tested on two datasets. Group '
         'normalization {cite:wu2018gn} or a larger batch, which might prevent the failures, are untested here.',
-        '*Hardware and data.* A desktop CPU stands in for an edge computer, and no embedded board was measured. The corruptions are '
+        '*Hardware and data.* A desktop CPU and a laptop CPU stand in for an edge computer; no embedded board and no laptop GPU were '
+        'measured. The corruptions are '
         'synthetic. The HAJJv2 frames carry totals only and were extracted by us, so the comparison with the published Hajj benchmark '
         'is not like-for-like. No model is trained on UCF-QNRF or JHU-CROWD++.',
     ])

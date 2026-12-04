@@ -1,0 +1,21 @@
+== trained on sha
+  MobileNetV2      seeds 5  MAE   65.72 +-  0.96  RMSE  110.84 | shb   26.14 | qnrf  152.40 | jhu  100.97 | mall   22.55 | cc50  332.20 | hajj  149.90 | corrupted  158.38 (RD +141%) | val-selected   82.70, test-selected   65.07
+  MobileNetV3-L    seeds 5  MAE   74.14 +-  1.65  RMSE  120.81 | shb   20.98 | qnrf  140.76 | jhu  103.64 | mall   16.97 | cc50  364.71 | hajj  151.09 | corrupted  166.71 (RD +125%) | val-selected   75.24, test-selected   67.87
+  EfficientNet-B0  seeds 5  MAE   70.41 +-  0.65  RMSE  116.65 | shb   20.47 | qnrf  133.81 | jhu   96.77 | mall   14.48 | cc50  330.93 | hajj  170.63 | corrupted  145.98 (RD +107%) | val-selected   76.01, test-selected   67.71
+  MobileNetV4-S    seeds 5  MAE   72.93 +-  1.56  RMSE  119.82 | shb   24.42 | qnrf  151.95 | jhu   97.96 | mall   22.48 | cc50  340.05 | hajj  187.12 | corrupted  159.34 (RD +119%) | val-selected   77.92, test-selected   71.65
+  MobileViT-XS     seeds 5  MAE   69.62 +-  1.95  RMSE  116.88 | shb   28.78 | qnrf  159.11 | jhu  100.97 | mall   15.74 | cc50  348.21 | hajj  126.37 | corrupted  158.37 (RD +127%) | val-selected   74.82, test-selected   67.79
+  MobileViT-S      seeds 5  MAE   83.02 +-  1.53  RMSE  140.78 | shb   24.43 | qnrf  144.58 | jhu  104.37 | mall    7.46 | cc50  378.75 | hajj  124.22 | corrupted  152.01 (RD +83%) | val-selected   98.44, test-selected   77.00
+  EfficientViT-B1  seeds 5  MAE   71.98 +-  2.24  RMSE  119.92 | shb   25.71 | qnrf  152.45 | jhu   93.62 | mall   13.19 | cc50  333.09 | hajj  146.42 | corrupted  142.93 (RD +99%) | val-selected   73.53, test-selected   69.86
+  FastViT-T8       seeds 5  MAE   68.82 +-  0.92  RMSE  115.56 | shb   24.28 | qnrf  153.06 | jhu   95.38 | mall   17.87 | cc50  352.58 | hajj  164.75 | corrupted  152.14 (RD +121%) | val-selected   73.22, test-selected   67.40
+  VGG-19           seeds 5  MAE   68.28 +-  3.02  RMSE  107.53 | shb   23.24 | qnrf  161.35 | jhu   94.25 | mall   12.50 | cc50  394.53 | hajj  137.06 | corrupted  176.69 (RD +159%) | val-selected   68.79, test-selected   64.85
+== trained on shb
+  MobileNetV2      seeds 5  MAE   12.87 +-  1.53  RMSE   18.30 | sha  179.89 | qnrf  239.84 | jhu  150.16 | mall   14.44 | cc50  840.15 | hajj  134.40 | corrupted   60.36 (RD +373%) | val-selected   11.59, test-selected   10.76
+  MobileNetV3-L    seeds 5  MAE   57.63 +- 64.48  RMSE  329.10 | sha  256.63 | qnrf  821.71 | jhu  599.58 | mall   15.27 | cc50 1143.27 | hajj 2221.18 | corrupted  410.33 (RD +303%) | val-selected   21.66, test-selected   20.87
+  EfficientNet-B0  seeds 5  MAE   18.18 +-  2.17  RMSE   26.79 | sha  177.60 | qnrf  251.72 | jhu  158.97 | mall   15.94 | cc50  817.13 | hajj  130.05 | corrupted   55.49 (RD +209%) | val-selected   14.73, test-selected   14.47
+  MobileNetV4-S    seeds 5  MAE  111.59 +- 211.69  RMSE  317.09 | sha  187.45 | qnrf  951.66 | jhu  610.77 | mall   24.33 | cc50  787.87 | hajj  213.36 | corrupted  147.94 (RD +219%) | val-selected   16.83, test-selected   16.16
+  MobileViT-XS     seeds 5  MAE   18.27 +-  2.68  RMSE   27.24 | sha  175.28 | qnrf  258.09 | jhu  161.82 | mall    5.37 | cc50  891.38 | hajj  203.70 | corrupted   51.69 (RD +188%) | val-selected   17.84, test-selected   17.14
+  MobileViT-S      seeds 5  MAE   15.37 +-  1.46  RMSE   21.30 | sha  162.46 | qnrf  248.44 | jhu  160.18 | mall    9.33 | cc50  823.55 | hajj  177.79 | corrupted   54.55 (RD +256%) | val-selected   13.31, test-selected   12.49
+  EfficientViT-B1  seeds 5  MAE   35.33 +- 25.61  RMSE   82.85 | sha  249.81 | qnrf  343.98 | jhu  191.52 | mall   10.45 | cc50 1107.61 | hajj  288.37 | corrupted   54.35 (RD +113%) | val-selected   15.57, test-selected   14.27
+  FastViT-T8       seeds 5  MAE   13.98 +-  1.74  RMSE   24.89 | sha  173.73 | qnrf  263.61 | jhu  139.79 | mall   15.27 | cc50 1157.60 | hajj  239.61 | corrupted   57.05 (RD +309%) | val-selected   12.88, test-selected   12.64
+  VGG-19           seeds 5  MAE   14.80 +-  4.01  RMSE   22.18 | sha  158.17 | qnrf  286.74 | jhu  148.91 | mall   14.16 | cc50  981.59 | hajj  184.56 | val-selected   13.40, test-selected   12.37
+summary written

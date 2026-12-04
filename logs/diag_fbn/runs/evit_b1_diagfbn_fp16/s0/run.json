@@ -1,0 +1,48 @@
+{
+ "data": "shb",
+ "model": "evit_b1",
+ "tag": "diagfbn_fp16",
+ "seed": 0,
+ "args": {
+  "data": "shb",
+  "model": "evit_b1",
+  "seed": 0,
+  "lr": 0.0001,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 10000,
+  "warmup": 300,
+  "val_every": 500,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "freeze_bn": true,
+  "precision": "fp16",
+  "tag": "diagfbn_fp16",
+  "no_ckpt": true,
+  "trace_test": false,
+  "cpu": false
+ },
+ "diverged": true,
+ "diverged_at_step": 1162,
+ "history": [
+  {
+   "step": 500,
+   "train_loss": 55.84212334060669,
+   "val_mae": 33.95274839401245,
+   "val_rmse": 42.05826128885405,
+   "seconds": 69.94789481163025
+  },
+  {
+   "step": 1000,
+   "train_loss": 14.966963985443115,
+   "val_mae": 84.21693046092987,
+   "val_rmse": 113.98347141441506,
+   "seconds": 137.99499583244324
+  }
+ ],
+ "best_val_mae": NaN,
+ "final_val_mae": NaN,
+ "train_seconds": 159.69485783576965
+}

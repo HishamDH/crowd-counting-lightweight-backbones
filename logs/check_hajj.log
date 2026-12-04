@@ -1,0 +1,8 @@
+dataset hajj: 383 images
+  test           383 images    122389 heads  count min 56 median 112 mean 319.6 max 1800
+  distinct sizes 4; most common [((1440, 1080), 267), ((720, 576), 45), ((1920, 1080), 44), ((1920, 1088), 27)]
+  min side 576, max side 1920; images with a side below 384: 0; resized 0
+  colour modes {'RGB': 383}
+  partition: {'test': 167, 'train': 216}
+  video: {'Testing_10': 18, 'Testing_11': 19, 'Testing_12': 19, 'Testing_2': 19, 'Testing_3': 19, 'Testing_5': 19, 'Testing_7': 18, 'Testing_8': 18, 'Testing_9': 18, 'Training_10': 26, 'Training_11': 8, 'Training_12': 26, 'Training_2': 26, 'Training_3': 26, 'Training_5': 26, 'Training_7': 26, 'Training_8': 26, 'Training_9': 26}
+exit 0 

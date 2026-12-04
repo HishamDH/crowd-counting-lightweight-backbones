@@ -1,0 +1,112 @@
+
+>> efficiency.py
+W1203 10:15:32.292000 53752 <coursework folder>\Crowd_Density_Paper\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+<project>\code\efficiency.py:151: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(dep, x_cpu, f32, input_names=['image'], output_names=['density'], opset_version=17, dynamo=False)
+mnv2 {"name": "MobileNetV2", "family": "CNN", "parameters": 1942145, "parameters_training": 1942145, "backbone_parameters": 1811712, "errors": {}, "gmacs": 5.201, "counter_units_per_mac": 2.0, "gpu_peak_mb": 181.624, "mae_torch": 11.73, "onnx_fp32_mb": 7.389, "mae_onnx_fp32": 11.719, "onnx_int8_mb": 2.237, "mae_onnx_int8": 11.491}
+   gpu_torch         4.1 ms
+   cpu_fp32_1t      64.5 ms
+   cpu_fp32_4t      27.9 ms
+   cpu_int8_1t      33.6 ms
+   cpu_int8_4t      10.4 ms
+mnv3 {"name": "MobileNetV3-L", "family": "CNN", "parameters": 3187377, "parameters_training": 3187377, "backbone_parameters": 2971952, "errors": {}, "gmacs": 4.236, "counter_units_per_mac": 2.0, "gpu_peak_mb": 139.175, "mae_torch": 23.831, "onnx_fp32_mb": 12.151, "mae_onnx_fp32": 23.826, "onnx_int8_mb": 3.544, "mae_onnx_int8": 76.549}
+   gpu_torch         4.5 ms
+   cpu_fp32_1t      50.0 ms
+   cpu_fp32_4t      20.4 ms
+   cpu_int8_1t      47.4 ms
+   cpu_int8_4t      17.5 ms
+effb0 {"name": "EfficientNet-B0", "family": "CNN", "parameters": 3728893, "parameters_training": 3728893, "backbone_parameters": 3595388, "errors": {}, "gmacs": 6.544, "counter_units_per_mac": 2.0, "gpu_peak_mb": 188.468, "mae_torch": 17.257, "onnx_fp32_mb": 14.214, "mae_onnx_fp32": 17.26, "onnx_int8_mb": 4.378, "mae_onnx_int8": 420.383}
+   gpu_torch         6.1 ms
+   cpu_fp32_1t     100.8 ms
+   cpu_fp32_4t      52.9 ms
+   cpu_int8_1t      96.5 ms
+   cpu_int8_4t      38.9 ms
+mnv4 {"name": "MobileNetV4-S", "family": "CNN", "parameters": 1478113, "parameters_training": 1478113, "backbone_parameters": 1261664, "errors": {}, "gmacs": 3.811, "counter_units_per_mac": 2.0, "gpu_peak_mb": 71.79, "mae_torch": 18.794, "onnx_fp32_mb": 5.62, "mae_onnx_fp32": 18.811, "onnx_int8_mb": 1.717, "mae_onnx_int8": 21.509}
+   gpu_torch         3.0 ms
+   cpu_fp32_1t      27.9 ms
+   cpu_fp32_4t       8.3 ms
+   cpu_int8_1t      20.0 ms
+   cpu_int8_4t       6.7 ms
+<project>\_env\venv\Lib\site-packages\timm\models\mobilevit.py:248: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  new_h, new_w = math.ceil(H / patch_h) * patch_h, math.ceil(W / patch_w) * patch_w
+<project>\_env\venv\Lib\site-packages\timm\models\mobilevit.py:252: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if new_h != H or new_w != W:
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.3.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.3.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.norm.weight' with rank 1
+mvit_xs {"name": "MobileViT-XS", "family": "Hybrid", "parameters": 2073521, "parameters_training": 2073521, "backbone_parameters": 1932848, "errors": {}, "gmacs": 11.771, "counter_units_per_mac": 2.0, "gpu_peak_mb": 274.019, "mae_torch": 17.205, "onnx_fp32_mb": 8.052, "mae_onnx_fp32": 17.231, "onnx_int8_mb": 2.862, "mae_onnx_int8": 97.092}
+   gpu_torch        11.8 ms
+   cpu_fp32_1t     434.8 ms
+   cpu_fp32_4t     267.3 ms
+   cpu_int8_1t     793.9 ms
+   cpu_int8_4t     280.9 ms
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.3.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.3.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.norm.weight' with rank 1
+mvit_s {"name": "MobileViT-S", "family": "Hybrid", "parameters": 5121313, "parameters_training": 5121313, "backbone_parameters": 4937632, "errors": {}, "gmacs": 22.837, "counter_units_per_mac": 2.0, "gpu_peak_mb": 285.649, "mae_torch": 13.534, "onnx_fp32_mb": 19.672, "mae_onnx_fp32": 13.52, "onnx_int8_mb": 5.873, "mae_onnx_int8": 339.041}
+   gpu_torch        13.8 ms
+   cpu_fp32_1t     599.8 ms
+   cpu_fp32_4t     332.6 ms
+   cpu_int8_1t    1119.0 ms
+   cpu_int8_4t     459.0 ms
+<project>\_env\venv\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\jit_utils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\constant_fold.cpp:180.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+<project>\_env\venv\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\utils.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\constant_fold.cpp:180.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+<project>\_env\venv\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\utils.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\constant_fold.cpp:180.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+evit_b1 {"name": "EfficientViT-B1", "family": "Hybrid", "parameters": 4774369, "parameters_training": 4774369, "backbone_parameters": 4643936, "errors": {}, "gmacs": 8.65, "counter_units_per_mac": 2.0, "gpu_peak_mb": 176.3, "mae_torch": 16.837, "onnx_fp32_mb": 18.392, "mae_onnx_fp32": 16.696, "onnx_int8_mb": 5.408, "mae_onnx_int8": 71.237}
+   gpu_torch        13.3 ms
+   cpu_fp32_1t     123.7 ms
+   cpu_fp32_4t      72.8 ms
+   cpu_int8_1t     136.2 ms
+   cpu_int8_4t      85.4 ms
+fastvit {"name": "FastViT-T8", "family": "Hybrid", "parameters": 3303921, "parameters_training": 3331041, "backbone_parameters": 3144816, "errors": {}, "gmacs": 9.173, "counter_units_per_mac": 2.0, "gpu_peak_mb": 143.662, "mae_torch": 14.072, "onnx_fp32_mb": 12.652, "mae_onnx_fp32": 14.087, "onnx_int8_mb": 3.612, "mae_onnx_int8": 103.702}
+   gpu_torch         3.6 ms
+   cpu_fp32_1t     104.0 ms
+   cpu_fp32_4t      53.4 ms
+   cpu_int8_1t     374.7 ms
+   cpu_int8_4t     151.0 ms
+vgg19 {"name": "VGG-19", "family": "CNN", "parameters": 20294081, "parameters_training": 20294081, "backbone_parameters": 20024384, "errors": {}, "gmacs": 307.524, "counter_units_per_mac": 2.0, "gpu_peak_mb": 895.575, "mae_torch": 12.241, "onnx_fp32_mb": 77.426, "mae_onnx_fp32": 12.238, "onnx_int8_mb": 19.52, "mae_onnx_int8": 122.024}
+   gpu_torch        19.5 ms
+   cpu_fp32_1t    1824.8 ms
+   cpu_fp32_4t     507.3 ms
+   cpu_int8_1t     509.2 ms
+   cpu_int8_4t     145.9 ms
+EFFICIENCY DONE

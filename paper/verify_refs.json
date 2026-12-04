@@ -1,0 +1,369 @@
+{
+ "mcnn": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "csrnet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "qnrf": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "bl": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "dmcount": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": []
+ },
+ "survey2018": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "khan2023": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "jhu": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": [
+   "not in record: page range 2594-2609 and \"May 2022\" (Crossref shows the early-access record with pages 1-1; OpenAlex confirms vol. 44, no. 5; the sibling session confirmed the pages from PubMed, PMID 33147141, on 2026-11-15)"
+  ]
+ },
+ "nwpu": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "mall": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "cc50": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "p2pnet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "clipebc": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "mobilecount": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "skt": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "sanet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "lwcount": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "pddnet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "lcdnet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "tinycount": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "ffnet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "zip": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "asfnet": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "zhao2025": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": [
+   "cites the published version, DOI found by title search"
+  ]
+ },
+ "khan2025": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "wang2021": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "constantinou2025": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "shen2025": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "crowdcc": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "c3": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "bob": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "dccus": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "mpcount": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": [
+   "cites the published version, DOI found by title search"
+  ]
+ },
+ "awcc": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "hendrycks2019": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": [
+   "not in record: venue ICLR 2019 is taken from the arXiv comment"
+  ]
+ },
+ "shivapuja2022": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "bouthillier2021": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "ioffe2015": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "wu2018gn": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "wu2021batch": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "schneider2020": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "musgrave2020": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "nagel2019": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "krishnamoorthi2018": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "picard2021": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "mnv2": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "mnv3": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "effnet": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": [
+   "not in record: venue ICML 2019 is taken from the arXiv journal reference; no page range is cited"
+  ]
+ },
+ "mnv4": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": [
+   "year in the entry is not the print year {'published-print': 2025, 'published-online': 2024, 'published': 2024, 'issued': 2024}"
+  ]
+ },
+ "mobilevit": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": [
+   "not in record: venue ICLR 2022 is taken from the arXiv comment"
+  ]
+ },
+ "efficientvit": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "fastvit": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "efficientformer": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": [
+   "cites the published version, DOI found by title search"
+  ]
+ },
+ "efficientformerv2": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "vgg": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "imagenet": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "fpn": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "adamw": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": [
+   "not in record: venue ICLR 2019 is taken from the arXiv comment"
+  ]
+ },
+ "pytorch": {
+  "source": "arXiv + OpenAlex",
+  "problems": [],
+  "notes": []
+ },
+ "jacob2018": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "shi2016": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "wilcoxon1945": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": [
+   "not in record: last page 83 (Crossref gives the first page, 80, only)"
+  ]
+ },
+ "efron1979": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "holm1979": {
+  "source": "OpenAlex",
+  "problems": [],
+  "notes": [
+   "not in record: issue number 2 (OpenAlex gives vol. 6, pp. 65-70; the journal record has no DOI in Crossref, JSTOR 4615733)"
+  ]
+ },
+ "bhuiyan2022": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "hajjv2": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "hajjcount": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "game": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "shah2024": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ }
+}

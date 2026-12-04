@@ -1,0 +1,81 @@
+PASS sha   ids are unique 482 images
+PASS sha   official split sizes and head total (300, 182, 241677)
+PASS sha   validation images are the documented random draw 30 of 300
+PASS sha   test ids come from the official test folder only 
+PASS sha   stored points match the manifest (spot check) 
+PASS shb   ids are unique 716 images
+PASS shb   official split sizes and head total (400, 316, 88488)
+PASS shb   validation images are the documented random draw 40 of 400
+PASS shb   test ids come from the official test folder only 
+PASS shb   stored points match the manifest (spot check) 
+PASS qnrf  ids are unique 1535 images
+PASS qnrf  official split sizes and head total (1201, 334, 1251642)
+PASS qnrf  validation images are the documented random draw 120 of 1201
+PASS qnrf  test ids come from the official test folder only 
+PASS qnrf  stored points match the manifest (spot check) 
+PASS jhu   ids are unique 4372 images
+PASS jhu   validation images are the documented random draw 227 of 2272
+PASS jhu   test ids come from the official test folder only 
+PASS jhu   stored points match the manifest (spot check) 
+PASS mall  ids are unique 2000 images
+PASS mall  stored points match the manifest (spot check) 
+PASS cc50  ids are unique 50 images
+PASS cc50  official split sizes and head total (0, 50, 63974)
+PASS cc50  stored points match the manifest (spot check) 
+PASS hajj  ids are unique 383 images
+PASS hajj  stored points match the manifest (spot check) 
+INFO byte-identical images, sha train/val vs sha test: 1 [('train_IMG_121', 'test_IMG_98')]
+INFO byte-identical images, sha train/val vs shb test: 0 []
+INFO byte-identical images, sha train/val vs qnrf test: 0 []
+INFO byte-identical images, sha train/val vs jhu test: 0 []
+INFO byte-identical images, sha train/val vs mall test: 0 []
+INFO byte-identical images, sha train/val vs cc50 test: 0 []
+INFO byte-identical images, sha train/val vs hajj test: 0 []
+INFO byte-identical images, shb train/val vs sha test: 0 []
+INFO byte-identical images, shb train/val vs shb test: 0 []
+INFO byte-identical images, shb train/val vs qnrf test: 0 []
+INFO byte-identical images, shb train/val vs jhu test: 0 []
+INFO byte-identical images, shb train/val vs mall test: 0 []
+INFO byte-identical images, shb train/val vs cc50 test: 0 []
+INFO byte-identical images, shb train/val vs hajj test: 0 []
+INFO byte-identical images, qnrf train/val vs sha test: 0 []
+INFO byte-identical images, qnrf train/val vs shb test: 0 []
+INFO byte-identical images, qnrf train/val vs qnrf test: 0 []
+INFO byte-identical images, qnrf train/val vs jhu test: 2 [('train_img_1122', 'test_0591'), ('train_img_1185', 'test_1779')]
+INFO byte-identical images, qnrf train/val vs mall test: 0 []
+INFO byte-identical images, qnrf train/val vs cc50 test: 0 []
+INFO byte-identical images, qnrf train/val vs hajj test: 0 []
+INFO byte-identical images, jhu train/val vs sha test: 0 []
+INFO byte-identical images, jhu train/val vs shb test: 0 []
+INFO byte-identical images, jhu train/val vs qnrf test: 0 []
+INFO byte-identical images, jhu train/val vs jhu test: 0 []
+INFO byte-identical images, jhu train/val vs mall test: 0 []
+INFO byte-identical images, jhu train/val vs cc50 test: 0 []
+INFO byte-identical images, jhu train/val vs hajj test: 0 []
+PASS run sha\effb0\s0                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\fastvit\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv3\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_s\s0                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_xs\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS summary sha   effb0              MAE 71.63 +- 0.00 over 1 seeds; corrupted 148.16; validation-selected checkpoint 74.99; lowest test MAE over checkpoints 69.76
+PASS summary sha   evit_b1            MAE 72.05 +- 0.00 over 1 seeds; corrupted 140.48; validation-selected checkpoint 70.71; lowest test MAE over checkpoints 70.53
+PASS summary sha   fastvit            MAE 72.12 +- 0.00 over 1 seeds; corrupted 149.30; validation-selected checkpoint 75.67; lowest test MAE over checkpoints 71.32
+PASS summary sha   mnv2               MAE 71.71 +- 0.00 over 1 seeds; corrupted 172.70; validation-selected checkpoint 84.34; lowest test MAE over checkpoints 70.79
+PASS summary sha   mnv3               MAE 72.44 +- 0.00 over 1 seeds; corrupted 147.82; validation-selected checkpoint 73.18; lowest test MAE over checkpoints 70.96
+PASS summary sha   mnv4               MAE 72.35 +- 0.00 over 1 seeds; corrupted 160.32; validation-selected checkpoint 115.69; lowest test MAE over checkpoints 69.53
+PASS summary sha   mvit_s             MAE 104.34 +- 0.00 over 1 seeds; corrupted 193.82; validation-selected checkpoint 105.78; lowest test MAE over checkpoints 102.50
+PASS summary sha   mvit_xs            MAE 86.90 +- 0.00 over 1 seeds; corrupted 177.13; validation-selected checkpoint 85.78; lowest test MAE over checkpoints 83.30
+PASS learning rate of mnv2     follows the validation error at the end of the short runs 3e-4 {'3e-5': 142.9, '1e-4': 94.1, '3e-4': 76.6, '1e-3': 82.1}
+PASS learning rate of mnv3     follows the validation error at the end of the short runs 3e-4 {'3e-5': 118.5, '1e-4': 89.5, '3e-4': 80.9, '1e-3': 86.2}
+PASS learning rate of effb0    follows the validation error at the end of the short runs 1e-3 {'3e-5': 147.5, '1e-4': 111.5, '3e-4': 97.2, '1e-3': 85.2}
+PASS learning rate of mnv4     follows the validation error at the end of the short runs 3e-4 {'3e-5': 108.3, '1e-4': 80.5, '3e-4': 78.8, '1e-3': 89.7}
+PASS learning rate of mvit_xs  follows the validation error at the end of the short runs 3e-4 {'3e-5': 108.4, '1e-4': 114.6, '3e-4': 92.4, '1e-3': 92.9}
+PASS learning rate of mvit_s   follows the validation error at the end of the short runs 3e-5 {'3e-5': 88.1, '1e-4': 97.4, '3e-4': 97.6, '1e-3': 100.4}
+PASS learning rate of evit_b1  follows the validation error at the end of the short runs 1e-4 {'3e-5': 87.6, '1e-4': 70.1, '3e-4': 85.4, '1e-3': 82.1}
+PASS learning rate of fastvit  follows the validation error at the end of the short runs 1e-3 {'3e-5': 116.4, '1e-4': 79.4, '3e-4': 89.0, '1e-3': 76.7}
+PASS learning rate of vgg19    follows the validation error at the end of the short runs 3e-5 {'3e-5': 78.5, '1e-4': 94.1, '3e-4': 93.1, '1e-3': nan}
+RESULT: ALL CHECKS PASSED
+exit 0 

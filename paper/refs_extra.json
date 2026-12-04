@@ -1,0 +1,494 @@
+{
+ "jhu": [
+  {
+   "title": "JHU-CROWD++: Large-Scale Crowd Counting Dataset and A Benchmark Method",
+   "year": 2020,
+   "source": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "biblio": {
+    "volume": "44",
+    "issue": "5",
+    "first_page": "1",
+    "last_page": "1"
+   },
+   "doi": "https://doi.org/10.1109/tpami.2020.3035969",
+   "type": "article",
+   "authors": [
+    "Vishwanath A. Sindagi",
+    "Rajeev Yasarla",
+    "Vishal M. Patel"
+   ],
+   "n_authors": 3,
+   "other_sources": [
+    "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "PubMed",
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "wilcoxon1945": [
+  {
+   "title": "Individual Comparisons by Ranking Methods",
+   "year": 1945,
+   "source": "Biometrics Bulletin",
+   "biblio": {
+    "volume": "1",
+    "issue": "6",
+    "first_page": "80",
+    "last_page": "80"
+   },
+   "doi": "https://doi.org/10.2307/3001968",
+   "type": "article",
+   "authors": [
+    "Frank Wilcoxon"
+   ],
+   "n_authors": 1,
+   "other_sources": [
+    "Biometrics Bulletin"
+   ]
+  }
+ ],
+ "khan2023": [
+  {
+   "title": "Revisiting crowd counting: State-of-the-art, trends, and future perspectives",
+   "year": 2022,
+   "source": "Image and Vision Computing",
+   "biblio": {
+    "volume": "129",
+    "issue": null,
+    "first_page": "104597",
+    "last_page": "104597"
+   },
+   "doi": "https://doi.org/10.1016/j.imavis.2022.104597",
+   "type": "article",
+   "authors": [
+    "Muhammad Asif Khan",
+    "Hamid Menouar",
+    "Ridha Hamila"
+   ],
+   "n_authors": 3,
+   "other_sources": [
+    "Image and Vision Computing",
+    "Qatar University QSpace (Qatar University)",
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "zhao2025": [
+  {
+   "title": "Real-time crowd counting for embedded systems with lightweight architecture",
+   "year": 2025,
+   "source": "Vicinagearth.",
+   "biblio": {
+    "volume": "2",
+    "issue": "1",
+    "first_page": null,
+    "last_page": null
+   },
+   "doi": "https://doi.org/10.1007/s44336-025-00025-w",
+   "type": "article",
+   "authors": [
+    "Zhiyuan Zhao",
+    "Yubin Wen",
+    "Siyu Yang",
+    "Lichen Ning",
+    "Yuandong Liu",
+    "Junyu Gao"
+   ],
+   "n_authors": 6,
+   "other_sources": [
+    "Vicinagearth.",
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "bhuiyan2022": [
+  {
+   "title": "Crowd density estimation using deep learning for Hajj pilgrimage video analytics",
+   "year": 2021,
+   "source": "F1000Research",
+   "biblio": {
+    "volume": "10",
+    "issue": null,
+    "first_page": "1190",
+    "last_page": "1190"
+   },
+   "doi": "https://doi.org/10.12688/f1000research.73156.2",
+   "type": "article",
+   "authors": [
+    "Md Roman Bhuiyan",
+    "Junaidi Abdullah",
+    "Noramiza Hashim",
+    "Fahmid Al Farid",
+    "Dr Jia Uddin",
+    "Norra Abdullah",
+    "Mohd Ali Samsudin"
+   ],
+   "n_authors": 7,
+   "other_sources": [
+    "DOAJ (DOAJ: Directory of Open Access Journals)",
+    "F1000Research",
+    "PubMed",
+    "PubMed Central",
+    "Siti Hasmah Digital Library-MMU Institutiona Repository (Multimedia University)"
+   ]
+  }
+ ],
+ "ffnet": [
+  {
+   "title": "The Effectiveness of a Simplified Model Structure for Crowd Counting",
+   "year": 2025,
+   "source": "IEEE Transactions on Instrumentation and Measurement",
+   "biblio": {
+    "volume": "74",
+    "issue": null,
+    "first_page": "1",
+    "last_page": "11"
+   },
+   "doi": "https://doi.org/10.1109/tim.2025.3554288",
+   "type": "article",
+   "authors": [
+    "Xingen Gao",
+    "Lei Chen",
+    "Fei Chao",
+    "Xiang Chang",
+    "Xiurong Gao",
+    "Huali Jiang",
+    "Li Liu",
+    "Hongyi Zhang"
+   ],
+   "n_authors": 8,
+   "other_sources": [
+    "IEEE Transactions on Instrumentation and Measurement",
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "mpcount": [
+  {
+   "title": "Single Domain Generalization for Crowd Counting",
+   "year": 2024,
+   "source": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "28025",
+    "last_page": "28034"
+   },
+   "doi": "https://doi.org/10.1109/cvpr52733.2024.02647",
+   "type": "conference-paper",
+   "authors": [
+    "Zhuoxuan Peng",
+    "S.-H. Gary Chan"
+   ],
+   "n_authors": 2,
+   "other_sources": [
+    "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+    "arXiv (Cornell University)"
+   ]
+  },
+  {
+   "title": "Single domain generalization for crowd counting",
+   "year": 2024,
+   "source": null,
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "doi": "https://doi.org/10.14711/thesis-991013340448003412",
+   "type": "dissertation",
+   "authors": [
+    "Zhuoxuan Peng"
+   ],
+   "n_authors": 1,
+   "other_sources": [
+    ""
+   ]
+  },
+  {
+   "title": "Fourier transform-based single domain generalization for crowd counting",
+   "year": 2026,
+   "source": "Scientific Reports",
+   "biblio": {
+    "volume": "16",
+    "issue": "1",
+    "first_page": null,
+    "last_page": null
+   },
+   "doi": "https://doi.org/10.1038/s41598-026-46286-3",
+   "type": "article",
+   "authors": [
+    "Lei Song",
+    "Tong Li",
+    "Zhaoyu Cai",
+    "Jinliang Guo",
+    "Jingxi He",
+    "J. J. Xie",
+    "Yun Zhang"
+   ],
+   "n_authors": 7,
+   "other_sources": [
+    "DOAJ (DOAJ: Directory of Open Access Journals)",
+    "PubMed",
+    "PubMed Central",
+    "Research Square",
+    "Scientific Reports"
+   ]
+  },
+  {
+   "title": "WQCount: Single Domain Generalization for crowd counting based on feature decoupling",
+   "year": 2026,
+   "source": "Computer Vision and Image Understanding",
+   "biblio": {
+    "volume": "272",
+    "issue": null,
+    "first_page": "104896",
+    "last_page": "104896"
+   },
+   "doi": "https://doi.org/10.1016/j.cviu.2026.104896",
+   "type": "article",
+   "authors": [
+    "郑元旦",
+    "Tong Li",
+    "Jingxi He",
+    "Zhaoyu Cai",
+    "J. J. Xie",
+    "Xiaohan Chen"
+   ],
+   "n_authors": 6,
+   "other_sources": [
+    "Computer Vision and Image Understanding"
+   ]
+  }
+ ],
+ "dmcount": [
+  {
+   "title": "Distribution Matching for Crowd Counting",
+   "year": 2020,
+   "source": "arXiv (Cornell University)",
+   "biblio": {
+    "volume": "33",
+    "issue": null,
+    "first_page": "1595",
+    "last_page": "1607"
+   },
+   "doi": "https://doi.org/10.48550/arxiv.2009.13077",
+   "type": "preprint",
+   "authors": [
+    "Boyu Wang",
+    "Huidong Liu",
+    "Dimitris Samaras",
+    "Minh Hoai Nguyen"
+   ],
+   "n_authors": 4,
+   "other_sources": [
+    "arXiv (Cornell University)",
+    "neural information processing systems"
+   ]
+  },
+  {
+   "title": "Crowd Counting with Distribution Matching and Dilated Networks",
+   "year": 2021,
+   "source": "Signal Processing and Communications Applications Conference (SIU)",
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "1",
+    "last_page": "4"
+   },
+   "doi": "https://doi.org/10.1109/siu53274.2021.9478013",
+   "type": "conference-paper",
+   "authors": [
+    "Selman Yasin Özleyen",
+    "Erchan Aptoula"
+   ],
+   "n_authors": 2,
+   "other_sources": [
+    "Signal Processing and Communications Applications Conference (SIU)"
+   ]
+  },
+  {
+   "title": "Completely Self-supervised Crowd Counting via Distribution Matching",
+   "year": 2022,
+   "source": "Lecture notes in computer science",
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "186",
+    "last_page": "204"
+   },
+   "doi": "https://doi.org/10.1007/978-3-031-19821-2_11",
+   "type": "conference-paper",
+   "authors": [
+    "Deepak Babu Sam",
+    "Abhinav Agarwalla",
+    "Jimmy Joseph",
+    "Vishwanath A. Sindagi",
+    "R. Venkatesh Babu",
+    "Vishal M. Patel"
+   ],
+   "n_authors": 6,
+   "other_sources": [
+    "Lecture notes in computer science",
+    "NOT FOUND REPOSITORY (Indian Institute of Science Bangalore)",
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "holm1979": [
+  {
+   "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+   "year": 1979,
+   "source": "Scandinavian Journal of Statistics",
+   "biblio": {
+    "volume": "6",
+    "issue": null,
+    "first_page": "65",
+    "last_page": "70"
+   },
+   "doi": "https://doi.org/10.2307/4615733",
+   "type": "article",
+   "authors": [
+    "Sture Holm"
+   ],
+   "n_authors": 1,
+   "other_sources": [
+    "Scandinavian Journal of Statistics"
+   ]
+  }
+ ],
+ "effnet": [
+  {
+   "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "year": 2019,
+   "source": "arXiv (Cornell University)",
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "doi": "https://doi.org/10.48550/arxiv.1905.11946",
+   "type": "preprint",
+   "authors": [
+    "Mingxing Tan",
+    "Quoc Viet Le"
+   ],
+   "n_authors": 2,
+   "other_sources": [
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "mobilevit": [
+  {
+   "title": "MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer",
+   "year": 2021,
+   "source": "arXiv (Cornell University)",
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "doi": "https://doi.org/10.48550/arxiv.2110.02178",
+   "type": "preprint",
+   "authors": [
+    "Sachin Mehta",
+    "Mohammad Rastegari"
+   ],
+   "n_authors": 2,
+   "other_sources": [
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "pytorch": [
+  {
+   "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+   "year": 2019,
+   "source": "arXiv (Cornell University)",
+   "biblio": {
+    "volume": "32",
+    "issue": null,
+    "first_page": "8026",
+    "last_page": "8037"
+   },
+   "doi": "https://doi.org/10.48550/arxiv.1912.01703",
+   "type": "preprint",
+   "authors": [
+    "Adam Paszke",
+    "Sam Gross",
+    "Francisco Massa",
+    "Adam K. Lerer",
+    "James Bradbury",
+    "Gregory Chanan",
+    "Trevor Killeen",
+    "Zeming Lin",
+    "Natalia E. Gimelshein",
+    "Luca Antiga",
+    "Alban Desmaison",
+    "Köpf, Andreas"
+   ],
+   "n_authors": 21,
+   "other_sources": [
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "adamw": [
+  {
+   "title": "Decoupled Weight Decay Regularization",
+   "year": 2017,
+   "source": "arXiv (Cornell University)",
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "doi": "https://doi.org/10.48550/arxiv.1711.05101",
+   "type": "preprint",
+   "authors": [
+    "Ilya Loshchilov",
+    "Frank Hutter"
+   ],
+   "n_authors": 2,
+   "other_sources": [
+    "arXiv (Cornell University)"
+   ]
+  }
+ ],
+ "efficientformer": [
+  {
+   "title": "EfficientFormer: Vision Transformers at MobileNet Speed",
+   "year": 2022,
+   "source": "neural information processing systems",
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "12934",
+    "last_page": "12949"
+   },
+   "doi": "https://doi.org/10.52202/068431-0940",
+   "type": "conference-paper",
+   "authors": [
+    "Yanyu Li",
+    "Geng Yuan",
+    "Yang Wen",
+    "Ju Hu",
+    "Georgios Evangelidis",
+    "Sergey Tulyakov",
+    "Yanzhi Wang",
+    "Jian Ren"
+   ],
+   "n_authors": 8,
+   "other_sources": [
+    "arXiv (Cornell University)",
+    "neural information processing systems"
+   ]
+  }
+ ]
+}

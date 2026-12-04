@@ -1,0 +1,217 @@
+PASS sha   ids are unique 482 images
+PASS sha   official split sizes and head total (300, 182, 241677)
+PASS sha   validation images are the documented random draw 30 of 300
+PASS sha   test ids come from the official test folder only 
+PASS sha   stored points match the manifest (spot check) 
+PASS shb   ids are unique 716 images
+PASS shb   official split sizes and head total (400, 316, 88488)
+PASS shb   validation images are the documented random draw 40 of 400
+PASS shb   test ids come from the official test folder only 
+PASS shb   stored points match the manifest (spot check) 
+PASS qnrf  ids are unique 1535 images
+PASS qnrf  official split sizes and head total (1201, 334, 1251642)
+PASS qnrf  validation images are the documented random draw 120 of 1201
+PASS qnrf  test ids come from the official test folder only 
+PASS qnrf  stored points match the manifest (spot check) 
+PASS jhu   ids are unique 4372 images
+PASS jhu   validation images are the documented random draw 227 of 2272
+PASS jhu   test ids come from the official test folder only 
+PASS jhu   stored points match the manifest (spot check) 
+PASS mall  ids are unique 2000 images
+PASS mall  stored points match the manifest (spot check) 
+PASS cc50  ids are unique 50 images
+PASS cc50  official split sizes and head total (0, 50, 63974)
+PASS cc50  stored points match the manifest (spot check) 
+PASS hajj  ids are unique 383 images
+PASS hajj  stored points match the manifest (spot check) 
+INFO byte-identical images, sha train/val vs sha test: 1 [('train_IMG_121', 'test_IMG_98')]
+INFO byte-identical images, sha train/val vs shb test: 0 []
+INFO byte-identical images, sha train/val vs qnrf test: 0 []
+INFO byte-identical images, sha train/val vs jhu test: 0 []
+INFO byte-identical images, sha train/val vs mall test: 0 []
+INFO byte-identical images, sha train/val vs cc50 test: 0 []
+INFO byte-identical images, sha train/val vs hajj test: 0 []
+INFO byte-identical images, shb train/val vs sha test: 0 []
+INFO byte-identical images, shb train/val vs shb test: 0 []
+INFO byte-identical images, shb train/val vs qnrf test: 0 []
+INFO byte-identical images, shb train/val vs jhu test: 0 []
+INFO byte-identical images, shb train/val vs mall test: 0 []
+INFO byte-identical images, shb train/val vs cc50 test: 0 []
+INFO byte-identical images, shb train/val vs hajj test: 0 []
+INFO byte-identical images, qnrf train/val vs sha test: 0 []
+INFO byte-identical images, qnrf train/val vs shb test: 0 []
+INFO byte-identical images, qnrf train/val vs qnrf test: 0 []
+INFO byte-identical images, qnrf train/val vs jhu test: 2 [('train_img_1122', 'test_0591'), ('train_img_1185', 'test_1779')]
+INFO byte-identical images, qnrf train/val vs mall test: 0 []
+INFO byte-identical images, qnrf train/val vs cc50 test: 0 []
+INFO byte-identical images, qnrf train/val vs hajj test: 0 []
+INFO byte-identical images, jhu train/val vs sha test: 0 []
+INFO byte-identical images, jhu train/val vs shb test: 0 []
+INFO byte-identical images, jhu train/val vs qnrf test: 0 []
+INFO byte-identical images, jhu train/val vs jhu test: 0 []
+INFO byte-identical images, jhu train/val vs mall test: 0 []
+INFO byte-identical images, jhu train/val vs cc50 test: 0 []
+INFO byte-identical images, jhu train/val vs hajj test: 0 []
+PASS run sha\effb0\s0                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\effb0\s1                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\effb0\s2                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\effb0\s3                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\effb0\s4                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1\s1               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1\s2               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1\s3               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1\s4               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1_w64\s0           last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\fastvit\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\fastvit\s1               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\fastvit\s2               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\fastvit\s3               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\fastvit\s4               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s2                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s3                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s4                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv3\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv3\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv3\s2                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv3\s3                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv3\s4                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv3_w64\s0              last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s2                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s3                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s4                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_s\s0                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_s\s1                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_s\s2                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_s\s3                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_s\s4                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_xs\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_xs\s1               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_xs\s2               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_xs\s3               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_xs\s4               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mvit_xs_w64\s0           last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\vgg19\s0                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\vgg19\s1                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\vgg19\s2                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\vgg19\s3                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\vgg19\s4                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\effb0\s0                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\effb0\s1                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\effb0\s2                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\effb0\s3                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\effb0\s4                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\evit_b1\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\evit_b1\s1               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\evit_b1\s2               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\evit_b1\s3               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\evit_b1\s4               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\fastvit\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\fastvit\s1               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\fastvit\s2               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\fastvit\s3               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\fastvit\s4               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv2\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv2\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv2\s2                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv2\s3                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv2\s4                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv2_fbn\s0              last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv2_fbn\s1              last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv3\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv3\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv3\s2                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv3\s3                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv3\s4                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv3_fbn\s0              last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv4\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv4\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv4\s2                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv4\s3                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mnv4\s4                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_s\s0                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_s\s1                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_s\s2                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_s\s3                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_s\s4                last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_s_fbn\s0            last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_xs\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_xs\s1               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_xs\s2               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_xs\s3               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_xs\s4               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_xs_fbn\s0           last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\mvit_xs_fbn\s1           last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\vgg19\s0                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\vgg19\s1                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\vgg19\s2                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\vgg19\s3                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run shb\vgg19\s4                 last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS summary sha   effb0              MAE 70.41 +- 0.65 over 5 seeds; GAME(1) 77.95; corrupted 145.98; validation-selected checkpoint 76.01; lowest test MAE over checkpoints 67.71
+PASS summary sha   evit_b1            MAE 71.98 +- 2.24 over 5 seeds; GAME(1) 79.39; corrupted 142.93; validation-selected checkpoint 73.53; lowest test MAE over checkpoints 69.86
+PASS summary sha   evit_b1_w64        MAE 73.66 +- 0.00 over 1 seeds; GAME(1) 80.77; validation-selected checkpoint 72.76; lowest test MAE over checkpoints 69.94
+PASS summary sha   fastvit            MAE 68.82 +- 0.92 over 5 seeds; GAME(1) 77.17; corrupted 152.14; validation-selected checkpoint 73.22; lowest test MAE over checkpoints 67.40
+PASS summary sha   mnv2               MAE 65.72 +- 0.96 over 5 seeds; GAME(1) 74.50; corrupted 158.38; validation-selected checkpoint 82.70; lowest test MAE over checkpoints 65.07
+PASS summary sha   mnv3               MAE 74.14 +- 1.65 over 5 seeds; GAME(1) 81.91; corrupted 166.71; validation-selected checkpoint 75.24; lowest test MAE over checkpoints 67.87
+PASS summary sha   mnv3_w64           MAE 73.90 +- 0.00 over 1 seeds; GAME(1) 82.02; validation-selected checkpoint 85.32; lowest test MAE over checkpoints 67.61
+PASS summary sha   mnv4               MAE 72.93 +- 1.56 over 5 seeds; GAME(1) 81.94; corrupted 159.34; validation-selected checkpoint 77.92; lowest test MAE over checkpoints 71.65
+PASS summary sha   mvit_s             MAE 83.02 +- 1.53 over 5 seeds; GAME(1) 89.54; corrupted 152.01; validation-selected checkpoint 98.44; lowest test MAE over checkpoints 77.00
+PASS summary sha   mvit_xs            MAE 69.62 +- 1.95 over 5 seeds; GAME(1) 78.11; corrupted 158.37; validation-selected checkpoint 74.82; lowest test MAE over checkpoints 67.79
+PASS summary sha   mvit_xs_w64        MAE 72.56 +- 0.00 over 1 seeds; GAME(1) 81.78; validation-selected checkpoint 76.19; lowest test MAE over checkpoints 71.57
+PASS summary sha   vgg19              MAE 68.28 +- 3.02 over 5 seeds; GAME(1) 76.20; corrupted 176.69; validation-selected checkpoint 68.79; lowest test MAE over checkpoints 64.85
+PASS summary shb   effb0              MAE 18.18 +- 2.17 over 5 seeds; GAME(1) 19.37; corrupted 55.49; validation-selected checkpoint 14.73; lowest test MAE over checkpoints 14.47
+PASS summary shb   evit_b1            MAE 35.33 +- 25.61 over 5 seeds; GAME(1) 37.22; corrupted 54.35; validation-selected checkpoint 15.57; lowest test MAE over checkpoints 14.27
+PASS summary shb   fastvit            MAE 13.98 +- 1.74 over 5 seeds; GAME(1) 16.23; corrupted 57.05; validation-selected checkpoint 12.88; lowest test MAE over checkpoints 12.64
+PASS summary shb   mnv2               MAE 12.87 +- 1.53 over 5 seeds; GAME(1) 14.42; corrupted 60.36; validation-selected checkpoint 11.59; lowest test MAE over checkpoints 10.76
+PASS summary shb   mnv2_fbn           MAE 19.92 +- 0.27 over 2 seeds; GAME(1) 20.77; corrupted 71.38; validation-selected checkpoint 16.62; lowest test MAE over checkpoints 14.99
+PASS summary shb   mnv3               MAE 57.63 +- 64.48 over 5 seeds; GAME(1) 60.73; corrupted 410.33; validation-selected checkpoint 21.66; lowest test MAE over checkpoints 20.87
+PASS summary shb   mnv3_fbn           MAE 24.32 +- 0.00 over 1 seeds; GAME(1) 24.91; corrupted 55.47; validation-selected checkpoint 17.95; lowest test MAE over checkpoints 17.95
+PASS summary shb   mnv4               MAE 111.59 +- 211.69 over 5 seeds; GAME(1) 114.33; corrupted 147.94; validation-selected checkpoint 16.83; lowest test MAE over checkpoints 16.16
+PASS summary shb   mvit_s             MAE 15.37 +- 1.46 over 5 seeds; GAME(1) 16.94; corrupted 54.55; validation-selected checkpoint 13.31; lowest test MAE over checkpoints 12.49
+PASS summary shb   mvit_s_fbn         MAE 15.39 +- 0.00 over 1 seeds; GAME(1) 16.31; corrupted 56.91; validation-selected checkpoint 15.05; lowest test MAE over checkpoints 15.05
+PASS summary shb   mvit_xs            MAE 18.27 +- 2.68 over 5 seeds; GAME(1) 20.88; corrupted 51.69; validation-selected checkpoint 17.84; lowest test MAE over checkpoints 17.14
+PASS summary shb   mvit_xs_fbn        MAE 27.76 +- 1.04 over 2 seeds; GAME(1) 28.57; corrupted 68.32; validation-selected checkpoint 14.90; lowest test MAE over checkpoints 14.90
+PASS summary shb   vgg19              MAE 14.80 +- 4.01 over 5 seeds; GAME(1) 17.76; corrupted 66.46; validation-selected checkpoint 13.40; lowest test MAE over checkpoints 12.37
+PASS learning rate of mnv2     on sha follows the validation error (full-length runs) and is the one used in its runs 1e-2 {'3e-5': 84.9, '1e-4': 78.4, '3e-4': 81.9, '1e-3': 78.5, '3e-3': 79.1, '1e-2': 73.3}
+PASS learning rate of mnv3     on sha follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 80.2, '1e-4': 75.8, '3e-4': 75.3, '1e-3': 64.3, '3e-3': 78.0, '1e-2': 74.4}
+PASS learning rate of effb0    on sha follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 99.8, '1e-4': 75.5, '3e-4': 75.7, '1e-3': 69.9, '3e-3': 75.7, '1e-2': 77.6}
+PASS learning rate of mnv4     on sha follows the validation error (full-length runs) and is the one used in its runs 3e-4 {'3e-5': 85.5, '1e-4': 87.2, '3e-4': 79.1, '1e-3': 107.3, '3e-3': 80.7, '1e-2': 79.1}
+PASS learning rate of mvit_xs  on sha follows the validation error (full-length runs) and is the one used in its runs 3e-3 {'3e-5': 108.1, '1e-4': 91.2, '3e-4': 82.7, '1e-3': 80.2, '3e-3': 77.8, '1e-2': 84.3}
+PASS learning rate of mvit_s   on sha follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 104.3, '1e-4': 103.7, '3e-4': 86.1, '1e-3': 79.7, '3e-3': 80.5, '1e-2': 94.0}
+PASS learning rate of evit_b1  on sha follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 83.5, '1e-4': 73.0, '3e-4': 70.0, '1e-3': 69.1, '3e-3': 79.8, '1e-2': nan}
+PASS learning rate of fastvit  on sha follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 89.8, '1e-4': 84.3, '3e-4': 82.5, '1e-3': 77.5, '3e-3': 82.7, '1e-2': nan}
+PASS learning rate of vgg19    on sha follows the validation error (short check (reference model, no full-length grid)) and is the one used in its runs 3e-5 {'3e-5': 78.5, '1e-4': 94.1, '3e-4': 93.1, '1e-3': nan}
+PASS learning rate of mnv2     on shb follows the validation error (full-length runs) and is the one used in its runs 3e-3 {'3e-5': 32.9, '1e-4': 24.9, '3e-4': 23.6, '1e-3': 18.0, '3e-3': 16.5, '1e-2': 21.1}
+PASS learning rate of mnv3     on shb follows the validation error (full-length runs) and is the one used in its runs 3e-4 {'3e-5': 49.0, '1e-4': 27.7, '3e-4': 26.8, '1e-3': 28.8, '3e-3': 28.2, '1e-2': 126.9}
+PASS learning rate of effb0    on shb follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 42.8, '1e-4': 30.1, '3e-4': 24.5, '1e-3': 22.8, '3e-3': 24.1, '1e-2': 127.1}
+PASS learning rate of mnv4     on shb follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 27.2, '1e-4': 26.1, '3e-4': 98.8, '1e-3': 22.2, '3e-3': 127.1, '1e-2': 126.9}
+PASS learning rate of mvit_xs  on shb follows the validation error (full-length runs) and is the one used in its runs 1e-4 {'3e-5': 21.1, '1e-4': 20.6, '3e-4': 25.0, '1e-3': 22.1, '3e-3': 23.0, '1e-2': 127.1}
+PASS learning rate of mvit_s   on shb follows the validation error (full-length runs) and is the one used in its runs 1e-3 {'3e-5': 37.7, '1e-4': 24.0, '3e-4': 21.5, '1e-3': 19.2, '3e-3': 19.3, '1e-2': 127.1}
+PASS learning rate of evit_b1  on shb follows the validation error (full-length runs) and is the one used in its runs 1e-4 {'3e-5': 35.3, '1e-4': 19.6, '3e-4': 42.0, '1e-3': 19.6, '3e-3': 127.0, '1e-2': 127.1}
+PASS learning rate of fastvit  on shb follows the validation error (full-length runs) and is the one used in its runs 1e-4 {'3e-5': 33.3, '1e-4': 15.9, '3e-4': 108.8, '1e-3': 18.1, '3e-3': 127.0, '1e-2': nan}
+PASS learning rate of vgg19    on shb follows the validation error (short check (reference model, no full-length grid)) and is the one used in its runs 3e-5 {'3e-5': 78.5, '1e-4': 94.1, '3e-4': 93.1, '1e-3': nan}
+PASS collapse sha mnv2     per-seed MAE, median and collapsed seeds recomputed ['65.4', '67.4', '64.9', '65.4', '65.5'] collapsed []
+PASS collapse sha mnv3     per-seed MAE, median and collapsed seeds recomputed ['72.4', '73.0', '73.7', '75.2', '76.4'] collapsed []
+PASS collapse sha effb0    per-seed MAE, median and collapsed seeds recomputed ['71.1', '70.6', '70.9', '69.9', '69.6'] collapsed []
+PASS collapse sha mnv4     per-seed MAE, median and collapsed seeds recomputed ['71.8', '73.6', '73.6', '70.9', '74.7'] collapsed []
+PASS collapse sha mvit_xs  per-seed MAE, median and collapsed seeds recomputed ['67.6', '70.7', '71.5', '70.8', '67.4'] collapsed []
+PASS collapse sha mvit_s   per-seed MAE, median and collapsed seeds recomputed ['82.7', '84.6', '80.6', '83.8', '83.4'] collapsed []
+PASS collapse sha evit_b1  per-seed MAE, median and collapsed seeds recomputed ['69.4', '70.7', '71.7', '75.3', '72.7'] collapsed []
+PASS collapse sha fastvit  per-seed MAE, median and collapsed seeds recomputed ['68.3', '69.0', '70.2', '67.8', '68.8'] collapsed []
+PASS collapse sha vgg19    per-seed MAE, median and collapsed seeds recomputed ['67.4', '65.5', '65.8', '70.3', '72.5'] collapsed []
+PASS collapse shb mnv2     per-seed MAE, median and collapsed seeds recomputed ['11.7', '15.5', '12.0', '12.4', '12.7'] collapsed []
+PASS collapse shb mnv3     per-seed MAE, median and collapsed seeds recomputed ['23.8', '36.8', '172.6', '29.3', '25.6'] collapsed [3]
+PASS collapse shb effb0    per-seed MAE, median and collapsed seeds recomputed ['17.2', '20.8', '15.7', '17.1', '20.1'] collapsed []
+PASS collapse shb mnv4     per-seed MAE, median and collapsed seeds recomputed ['18.8', '490.3', '13.3', '17.8', '17.8'] collapsed [2]
+PASS collapse shb mvit_xs  per-seed MAE, median and collapsed seeds recomputed ['17.2', '16.0', '22.6', '16.6', '19.0'] collapsed []
+PASS collapse shb mvit_s   per-seed MAE, median and collapsed seeds recomputed ['13.5', '15.6', '17.6', '14.9', '15.3'] collapsed []
+PASS collapse shb evit_b1  per-seed MAE, median and collapsed seeds recomputed ['16.8', '14.4', '23.3', '47.2', '74.8'] collapsed [4, 5]
+PASS collapse shb fastvit  per-seed MAE, median and collapsed seeds recomputed ['14.1', '16.8', '12.3', '14.0', '12.8'] collapsed []
+PASS collapse shb vgg19    per-seed MAE, median and collapsed seeds recomputed ['12.2', '21.3', '14.9', '14.6', '10.9'] collapsed []
+PASS bn_modes: the "stored" mode reproduces the reported test MAE of every run (within 0.05 people) 14 runs, 0 differ
+PASS frozen-statistics pilot: number of runs and of diverged runs 12 runs, 5 diverged
+RESULT: ALL CHECKS PASSED

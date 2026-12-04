@@ -1,0 +1,35 @@
+>> selftest.py synth-only
+synthetic dataset written: <project>\data\synth
+>> train.py --data synth --model mnv3 --steps 300 --val-every 50 --bs 4 --lr 3e-4 --warmup 20 --cpu --tag dry
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 24 | val 6 | parameters 3.19M
+  step     50  loss    60.563  val MAE   74.56 RMSE   77.47  best   74.56 @50  (31s)
+  step    100  loss    26.399  val MAE   24.30 RMSE   26.32  best   24.30 @100  (61s)
+  step    150  loss    17.089  val MAE   20.23 RMSE   21.92  best   20.23 @150  (91s)
+  step    200  loss    13.322  val MAE   11.93 RMSE   13.32  best   11.93 @200  (120s)
+  step    250  loss    11.971  val MAE    8.69 RMSE   10.17  best    8.69 @250  (150s)
+  step    300  loss    11.719  val MAE    7.66 RMSE    8.87  best    7.66 @300  (180s)
+DONE <project>\results\synth\mnv3_dry\s0  best val MAE 7.66 at step 300  (3.0 min)
+>> train.py --data synth --model mnv3 --steps 100 --val-every 50 --bs 4 --lr 3e-4 --loss mse --aug robust --cpu --tag dry_mse --warmup 10
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 24 | val 6 | parameters 3.19M
+  step     50  loss     4.940  val MAE   20.02 RMSE   25.38  best   20.02 @50  (36s)
+  step    100  loss     1.831  val MAE   18.36 RMSE   23.10  best   18.36 @100  (70s)
+DONE <project>\results\synth\mnv3_dry_mse\s0  best val MAE 18.36 at step 100  (1.2 min)
+>> evaluate.py --run <project>\results\synth\mnv3_dry\s0 --targets synth --corrupt synth --cpu
+synth\mnv3_dry\s0 -> synth MAE    6.16 RMSE    6.62 (8 images)
+synth\mnv3_dry\s0 corrupted synth mean MAE over 27 conditions 82290.78 (worst low_contrast_3 417766.71)
+>> efficiency.py --data synth --height 480 --width 640 --models mnv3 --quick --calib 8
+W1115 01:22:03.807000 26076 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+<project>\code\efficiency.py:133: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(dep, x_cpu, f32, input_names=['image'], output_names=['density'], opset_version=17, dynamo=False)
+mnv3 {"name": "MobileNetV3-L", "family": "CNN", "parameters": 3187377, "backbone_parameters": 2971952, "errors": {}, "gmacs": 3.312, "gpu_peak_mb": 61.565, "mae_torch": 7.767, "onnx_fp32_mb": 12.151, "mae_onnx_fp32": 7.78, "onnx_int8_mb": 3.544, "mae_onnx_int8": 7.869}
+   gpu_torch        28.8 ms
+   cpu_fp32_1t      82.9 ms
+   cpu_fp32_4t      26.0 ms
+   cpu_int8_1t      55.9 ms
+   cpu_int8_4t      26.0 ms
+EFFICIENCY DONE
+DRY RUN OK best validation MAE 7.66

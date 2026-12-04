@@ -1,0 +1,45 @@
+mobilenetv2_100              params   1.81M  reductions [2, 4, 8, 16, 32] channels [16, 24, 32, 96, 320] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.17s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.32s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.18s
+mobilenetv3_large_100        params   2.97M  reductions [2, 4, 8, 16, 32] channels [16, 24, 40, 112, 960] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.08s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.13s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.07s
+efficientnet_b0              params   3.60M  reductions [2, 4, 8, 16, 32] channels [16, 24, 40, 112, 320] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.09s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.26s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.09s
+mobilenetv4_conv_small       params   1.26M  reductions [2, 4, 8, 16, 32] channels [32, 32, 64, 96, 960] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.03s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.07s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.04s
+mobilenetv4_conv_medium      params   7.20M  reductions [2, 4, 8, 16, 32] channels [32, 48, 80, 160, 960] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.06s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.28s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.10s
+mobilenetv4_hybrid_medium    params   8.56M  reductions [2, 4, 8, 16, 32] channels [32, 48, 80, 160, 960] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.11s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.34s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.10s
+mobilevit_xs                 params   1.93M  reductions [2, 4, 8, 16, 32] channels [32, 48, 64, 80, 384] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.15s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.65s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.22s
+mobilevit_s                  params   4.94M  reductions [2, 4, 8, 16, 32] channels [32, 64, 96, 128, 640] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.19s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.96s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.26s
+mobilevitv2_100              params   4.39M  reductions [2, 4, 8, 16, 32] channels [64, 128, 256, 384, 512] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.18s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.58s | 416x608 ok [(52, 76), (26, 38), (14, 20)] 0.20s
+efficientformer_l1           params  11.39M  reductions [4, 8, 16, 32] channels [48, 96, 224, 448] | 384x512 FAIL The size of tensor a (192) must match the size of tensor b (49) at non-singleton | 768x1024 FAIL The size of tensor a (768) must match the size of tensor b (49) at non-singleton | 416x608 FAIL The size of tensor a (247) must match the size of tensor b (49) at non-singleton
+efficientformerv2_s1         params   5.74M  reductions [4, 8, 16, 32] channels [32, 48, 120, 224] | 384x512 FAIL shape '[1, 8, -1, 49]' is invalid for input of size 49152 | 768x1024 FAIL shape '[1, 8, -1, 49]' is invalid for input of size 196608 | 416x608 FAIL shape '[1, 8, -1, 49]' is invalid for input of size 63232
+efficientvit_b0              params   0.68M  reductions [4, 8, 16, 32] channels [16, 32, 64, 128] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.04s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.08s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.03s
+efficientvit_b1              params   4.64M  reductions [4, 8, 16, 32] channels [32, 64, 128, 256] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.05s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.26s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.13s
+repvit_m1_0                  params   6.40M  reductions [4, 8, 16, 32] channels [56, 112, 224, 448] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.15s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.46s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.13s
+fastvit_t8                   params   3.17M  reductions [4, 8, 16, 32] channels [48, 96, 192, 384] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.15s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.28s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.11s
+fastvit_t12                  params   6.38M  reductions [4, 8, 16, 32] channels [64, 128, 256, 512] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.12s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.53s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.17s
+edgenext_small               params   5.28M  reductions [4, 8, 16, 32] channels [48, 96, 160, 304] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.13s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.26s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.11s
+ghostnetv2_100               params   1.25M  reductions [2, 4, 8, 16, 32] channels [16, 24, 40, 80, 160] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.09s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.26s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.09s
+vgg19                        params  20.02M  reductions [1, 2, 4, 8, 16, 32] channels [64, 128, 256, 512, 512, 512] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.77s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 2.54s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.88s
+vgg16_bn                     params  14.72M  reductions [1, 2, 4, 8, 16, 32] channels [64, 128, 256, 512, 512, 512] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.58s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 2.16s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.82s
+vgg19_bn                     params  20.04M  reductions [1, 2, 4, 8, 16, 32] channels [64, 128, 256, 512, 512, 512] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.69s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 2.85s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.90s
+resnet50                     params  23.51M  reductions [2, 4, 8, 16, 32] channels [64, 256, 512, 1024, 2048] | 384x512 ok [(48, 64), (24, 32), (12, 16)] 0.23s | 768x1024 ok [(96, 128), (48, 64), (24, 32)] 0.80s | 416x608 ok [(52, 76), (26, 38), (13, 19)] 0.24s
+TAGS mobilenetv2_100            ['mobilenetv2_100.ra_in1k']
+TAGS mobilenetv3_large_100      ['mobilenetv3_large_100.miil_in21k', 'mobilenetv3_large_100.miil_in21k_ft_in1k', 'mobilenetv3_large_100.ra4_e3600_r224_in1k', 'mobilenetv3_large_100.ra_in1k']
+TAGS efficientnet_b0            ['efficientnet_b0.ra4_e3600_r224_in1k', 'efficientnet_b0.ra_in1k']
+TAGS mobilenetv4_conv_small     ['mobilenetv4_conv_small.e1200_r224_in1k', 'mobilenetv4_conv_small.e2400_r224_in1k', 'mobilenetv4_conv_small.e3600_r256_in1k', 'mobilenetv4_conv_small_050.e3000_r224_in1k']
+TAGS mobilenetv4_conv_medium    ['mobilenetv4_conv_medium.e180_ad_r384_in12k', 'mobilenetv4_conv_medium.e180_r384_in12k', 'mobilenetv4_conv_medium.e250_r384_in12k', 'mobilenetv4_conv_medium.e250_r384_in12k_ft_in1k', 'mobilenetv4_conv_medium.e500_r224_in1k', 'mobilenetv4_conv_medium.e500_r256_in1k']
+TAGS mobilenetv4_hybrid_medium  ['mobilenetv4_hybrid_medium.e200_r256_in12k', 'mobilenetv4_hybrid_medium.e200_r256_in12k_ft_in1k', 'mobilenetv4_hybrid_medium.e500_r224_in1k', 'mobilenetv4_hybrid_medium.ix_e550_r256_in1k', 'mobilenetv4_hybrid_medium.ix_e550_r384_in1k']
+TAGS mobilevit_xs               ['mobilevit_xs.cvnets_in1k']
+TAGS mobilevit_s                ['mobilevit_s.cvnets_in1k']
+TAGS mobilevitv2_100            ['mobilevitv2_100.cvnets_in1k']
+TAGS efficientformer_l1         ['efficientformer_l1.snap_dist_in1k']
+TAGS efficientformerv2_s1       ['efficientformerv2_s1.snap_dist_in1k']
+TAGS efficientvit_b0            ['efficientvit_b0.r224_in1k']
+TAGS efficientvit_b1            ['efficientvit_b1.r224_in1k', 'efficientvit_b1.r256_in1k', 'efficientvit_b1.r288_in1k']
+TAGS repvit_m1_0                ['repvit_m1_0.dist_300e_in1k', 'repvit_m1_0.dist_450e_in1k']
+TAGS fastvit_t8                 ['fastvit_t8.apple_dist_in1k', 'fastvit_t8.apple_in1k']
+TAGS fastvit_t12                ['fastvit_t12.apple_dist_in1k', 'fastvit_t12.apple_in1k']
+TAGS edgenext_small             ['edgenext_small.usi_in1k', 'edgenext_small_rw.sw_in1k']
+TAGS ghostnetv2_100             ['ghostnetv2_100.in1k']
+TAGS vgg19                      ['vgg19.tv_in1k', 'vgg19_bn.tv_in1k']
+TAGS vgg16_bn                   ['vgg16_bn.tv_in1k']
+TAGS vgg19_bn                   ['vgg19_bn.tv_in1k']
+TAGS resnet50                   ['resnet50.a1_in1k', 'resnet50.a1h_in1k', 'resnet50.a2_in1k', 'resnet50.a3_in1k', 'resnet50.am_in1k', 'resnet50.b1k_in1k']
+exit 0 

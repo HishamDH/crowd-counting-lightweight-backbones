@@ -1,0 +1,63 @@
+PASS mcnn               Crossref         
+PASS csrnet             Crossref         
+PASS qnrf               Crossref         
+PASS bl                 Crossref         
+PASS dmcount            arXiv + OpenAlex 
+PASS survey2018         Crossref         
+PASS khan2023           Crossref         
+PASS jhu                Crossref         not in record: page range 2594-2609 and "May 2022" (Crossref shows the early-access record with pages 1-1; OpenAlex confirms vol. 44, no. 5)
+PASS nwpu               Crossref         
+PASS mall               Crossref         
+PASS cc50               Crossref         
+PASS p2pnet             Crossref         
+PASS clipebc            Crossref         
+PASS mobilecount        Crossref         
+PASS skt                Crossref         
+PASS sanet              Crossref         
+PASS lwcount            Crossref         
+PASS pddnet             Crossref         
+PASS lcdnet             Crossref         
+PASS tinycount          Crossref         
+PASS ffnet              Crossref         
+PASS zip                arXiv            
+PASS asfnet             arXiv            
+PASS zhao2025           arXiv + OpenAlex cites the published version, DOI found by title search
+PASS khan2025           Crossref         
+PASS wang2021           Crossref         
+PASS constantinou2025   Crossref         
+PASS shen2025           Crossref         
+PASS crowdcc            arXiv            
+PASS c3                 arXiv            
+PASS bob                Crossref         
+PASS dccus              Crossref         
+PASS mpcount            arXiv + OpenAlex cites the published version, DOI found by title search
+PASS awcc               Crossref         
+PASS hendrycks2019      arXiv            not in record: venue ICLR 2019 is taken from the arXiv comment
+PASS shivapuja2022      arXiv            
+PASS bouthillier2021    arXiv            
+PASS picard2021         arXiv            
+PASS mnv2               Crossref         
+PASS mnv3               Crossref         
+PASS effnet             arXiv + OpenAlex not in record: venue ICML 2019 is taken from the arXiv journal reference; no page range is cited
+PASS mnv4               Crossref         year in the entry is not the print year {'published-print': 2025, 'published-online': 2024, 'published': 2024, 'issued': 2024}
+PASS mobilevit          arXiv + OpenAlex not in record: venue ICLR 2022 is taken from the arXiv comment
+PASS efficientvit       Crossref         
+PASS fastvit            Crossref         
+PASS efficientformer    arXiv + OpenAlex cites the published version, DOI found by title search
+PASS efficientformerv2  Crossref         
+PASS vgg                arXiv            
+PASS imagenet           Crossref         
+PASS fpn                Crossref         
+PASS adamw              arXiv + OpenAlex not in record: venue ICLR 2019 is taken from the arXiv comment
+PASS pytorch            arXiv + OpenAlex 
+PASS jacob2018          Crossref         
+INFO timm               software entry, no bibliographic record
+INFO onnxruntime        software entry, no bibliographic record
+PASS wilcoxon1945       Crossref         not in record: last page 83 (Crossref gives the first page, 80, only)
+PASS efron1979          Crossref         
+PASS holm1979           OpenAlex         not in record: issue number 2 (OpenAlex gives vol. 6, pp. 65-70; the journal record has no DOI in Crossref, JSTOR 4615733)
+PASS bhuiyan2022        Crossref         
+PASS hajjv2             Crossref         
+PASS hajjcount          arXiv            
+PASS shah2024           Crossref         
+RESULT: 62 references, 0 with a mismatch, 9 with a detail that is not in a fetched record

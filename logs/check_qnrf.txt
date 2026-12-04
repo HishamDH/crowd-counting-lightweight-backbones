@@ -1,0 +1,8 @@
+dataset qnrf: 1535 images
+  test           334 images    240127 heads  count min 65 median 434 mean 718.9 max 4535
+  train         1081 images    882248 heads  count min 49 median 421 mean 816.1 max 12672
+  val            120 images    129267 heads  count min 94 median 424 mean 1077.2 max 12865
+  distinct sizes 450; most common [((2048, 1365), 283), ((2048, 1536), 198), ((2048, 1360), 82), ((2048, 1371), 49)]
+  min side 163, max side 2048; images with a side below 384: 30; resized 971
+  colour modes {'RGB': 1518, 'L': 17}
+  head points outside the image: 4256 of 1251642

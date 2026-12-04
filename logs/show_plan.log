@@ -1,0 +1,15 @@
+70 steps listed, 24 finished
+  todo train.py --data sha --model vgg19 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+  todo evaluate.py --run results\sha\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+  todo train.py --data shb --model vgg19 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+  todo evaluate.py --run results\shb\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+  todo train.py --data shb --model mnv2 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test --tag grid3e-5
+  todo train.py --data shb --model mnv2 --seed 0 --lr 1e-4 --steps 10000 --val-every 500 --trace-test --tag grid1e-4
+  todo train.py --data shb --model mnv2 --seed 0 --lr 3e-4 --steps 10000 --val-every 500 --trace-test --tag grid3e-4
+  todo train.py --data shb --model mnv2 --seed 0 --lr 1e-3 --steps 10000 --val-every 500 --trace-test --tag grid1e-3
+  todo train.py --data shb --model mnv2 --seed 0 --lr 3e-3 --steps 10000 --val-every 500 --trace-test --tag grid3e-3
+  todo train.py --data shb --model mnv3 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test --tag grid3e-5
+  todo train.py --data shb --model mnv3 --seed 0 --lr 1e-4 --steps 10000 --val-every 500 --trace-test --tag grid1e-4
+  todo train.py --data shb --model mnv3 --seed 0 --lr 1e-3 --steps 10000 --val-every 500 --trace-test --tag grid1e-3
+  ...
+exit 0 

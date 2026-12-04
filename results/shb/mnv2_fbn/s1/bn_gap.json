@@ -1,0 +1,21 @@
+{
+ "run": "shb\\mnv2_fbn\\s1",
+ "n_bn_layers": 62,
+ "n_crops": 320,
+ "crop_ratio_batch_stats": 1.1524002725128628,
+ "crop_mae_batch_stats": 5.1175272161828955,
+ "crop_ratio_stored_stats": 0.8931752014458623,
+ "crop_mae_stored_stats": 2.047628688020802,
+ "val_mae_stored_stats": 24.395943260192873,
+ "val_ratio_stored_stats": 0.8084641657762357,
+ "val_mae_reestimated": [
+  29.505157661437988,
+  27.41928641796112,
+  31.30199556350708
+ ],
+ "val_ratio_reestimated": [
+  1.170272878141049,
+  1.1439837957614294,
+  1.2038180008369508
+ ]
+}

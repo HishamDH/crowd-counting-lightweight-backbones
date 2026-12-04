@@ -1,0 +1,60 @@
+{
+ "data": "shb",
+ "model": "fastvit",
+ "tag": "fbn",
+ "seed": 0,
+ "args": {
+  "data": "shb",
+  "model": "fastvit",
+  "seed": 0,
+  "lr": 0.0001,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 10000,
+  "warmup": 300,
+  "val_every": 500,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "freeze_bn": true,
+  "tag": "fbn",
+  "no_ckpt": false,
+  "trace_test": true,
+  "cpu": false
+ },
+ "diverged": true,
+ "diverged_at_step": 1776,
+ "history": [
+  {
+   "step": 500,
+   "train_loss": 41.25816388130188,
+   "val_mae": 61.667737650871274,
+   "val_rmse": 83.60212288326677,
+   "seconds": 21.111104011535645,
+   "test_mae": 59.57320099390006,
+   "test_rmse": 82.21728790656039
+  },
+  {
+   "step": 1000,
+   "train_loss": 14.362922501564025,
+   "val_mae": 52.34286699295044,
+   "val_rmse": 76.25685873566704,
+   "seconds": 41.40948414802551,
+   "test_mae": 47.468315592295006,
+   "test_rmse": 68.59889854250677
+  },
+  {
+   "step": 1500,
+   "train_loss": 11.04367877292633,
+   "val_mae": 60.38100848197937,
+   "val_rmse": 87.78102112988236,
+   "seconds": 61.38381862640381,
+   "test_mae": 55.11974370932277,
+   "test_rmse": 80.77718767688967
+  }
+ ],
+ "best_val_mae": NaN,
+ "final_val_mae": NaN,
+ "train_seconds": 74.70860004425049
+}

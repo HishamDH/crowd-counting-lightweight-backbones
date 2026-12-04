@@ -1,0 +1,16 @@
+{
+ "run": "sha\\mnv2\\s4",
+ "steps": 1000,
+ "lr": 0.001,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "completed_steps": 1000,
+ "val_mae_before": 75.75865993499755,
+ "test_mae_before": 65.51505086710165,
+ "val_mae": 75.60254847208658,
+ "test_mae": 67.37859292082734,
+ "test_bias": -14.609493108896109,
+ "final_loss": 37.128746337890625,
+ "seconds": 30.17087197303772
+}

@@ -1,0 +1,156 @@
+{
+ "models": {
+  "mnv2": {
+   "percentile": {
+    "mae": 12.801594218121298,
+    "cpu_4t": {
+     "median_ms": 10.239900089800358,
+     "p10_ms": 9.877100121229887,
+     "p90_ms": 11.659459886141123,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 11.352964389173291,
+    "cpu_4t": {
+     "median_ms": 12.719399994239211,
+     "p10_ms": 12.11508996784687,
+     "p90_ms": 13.074439973570406,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "mnv3": {
+   "percentile": {
+    "mae": 26.65048828607873,
+    "cpu_4t": {
+     "median_ms": 16.756649943999946,
+     "p10_ms": 16.446860088035464,
+     "p90_ms": 19.612019951455295,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 26.59162899512279,
+    "cpu_4t": {
+     "median_ms": 18.95754993893206,
+     "p10_ms": 17.90299005806446,
+     "p90_ms": 21.110130031593144,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "effb0": {
+   "percentile": {
+    "mae": 14.91957432408876,
+    "cpu_4t": {
+     "median_ms": 37.63540007639676,
+     "p10_ms": 37.06293012946844,
+     "p90_ms": 40.44458004646003,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 13.475465537626532,
+    "cpu_4t": {
+     "median_ms": 41.6722500231117,
+     "p10_ms": 40.091079915873706,
+     "p90_ms": 46.54155992902815,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "mnv4": {
+   "percentile": {
+    "mae": 19.36128224904024,
+    "cpu_4t": {
+     "median_ms": 7.092599989846349,
+     "p10_ms": 6.675010081380606,
+     "p90_ms": 8.844570093788207,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 18.817731145062023,
+    "cpu_4t": {
+     "median_ms": 8.541999966837466,
+     "p10_ms": 7.913649990223348,
+     "p90_ms": 9.134410065598786,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "evit_b1": {
+   "percentile": {
+    "mae": 100.90793184087246,
+    "cpu_4t": {
+     "median_ms": 64.1457000747323,
+     "p10_ms": 63.277340098284185,
+     "p90_ms": 71.91094998270275,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 100.53275492221495,
+    "cpu_4t": {
+     "median_ms": 63.732999842613935,
+     "p10_ms": 62.53456994891167,
+     "p90_ms": 70.01173996832222,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/stem_in_conv/conv/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "fastvit": {
+   "percentile": {
+    "mae": 116.76262199614621,
+    "cpu_4t": {
+     "median_ms": 149.32159997988492,
+     "p10_ms": 148.41015003621578,
+     "p90_ms": 153.7724198307842,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 109.9130869968028,
+    "cpu_4t": {
+     "median_ms": 162.14505000971258,
+     "p10_ms": 156.0254301642999,
+     "p90_ms": 168.76501999795437,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/stem_0/reparam_conv/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  }
+ },
+ "n_test_frames": 316,
+ "n_calibration_frames": 8
+}

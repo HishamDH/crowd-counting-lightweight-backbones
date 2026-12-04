@@ -1,0 +1,37 @@
+{
+ "mnv2": {
+  "lr": "1e-2",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": "1e-3"
+ },
+ "mnv3": {
+  "lr": "3e-4",
+  "action": "the main run already has the chosen rate"
+ },
+ "effb0": {
+  "lr": "1e-3",
+  "action": "the main run already has the chosen rate"
+ },
+ "mnv4": {
+  "lr": "1e-2",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": "3e-3"
+ },
+ "mvit_xs": {
+  "lr": "1e-2",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": "3e-3"
+ },
+ "mvit_s": {
+  "lr": "1e-3",
+  "action": "the main run already has the chosen rate"
+ },
+ "evit_b1": {
+  "lr": "3e-4",
+  "action": "the main run already has the chosen rate"
+ },
+ "fastvit": {
+  "lr": "3e-3",
+  "action": "the main run already has the chosen rate"
+ }
+}

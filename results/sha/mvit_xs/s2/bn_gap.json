@@ -1,0 +1,21 @@
+{
+ "run": "sha\\mvit_xs\\s2",
+ "n_bn_layers": 43,
+ "n_crops": 320,
+ "crop_ratio_batch_stats": 0.9743456513922172,
+ "crop_mae_batch_stats": 8.961492999643088,
+ "crop_ratio_stored_stats": 0.9728483537414112,
+ "crop_mae_stored_stats": 7.96777526885271,
+ "val_mae_stored_stats": 76.58033091227213,
+ "val_ratio_stored_stats": 0.9309006753508308,
+ "val_mae_reestimated": [
+  75.99194412231445,
+  76.52821159362793,
+  75.2085132598877
+ ],
+ "val_ratio_reestimated": [
+  0.9344786201195792,
+  0.9366252647085863,
+  0.95656207501709
+ ]
+}

@@ -1,0 +1,3 @@
+figures written: ['fig_trace.png']
+skipped: ['fig_tradeoff (needs both training sets and the cost measurements)', 'fig_ranks (needs complete runs and corruption tests)', 'fig_corruption (needs the corruption tests of both training sets)', 'fig_severity', 'fig_selection (needs the recorded test traces of both training sets)', 'fig_int8 (needs the cost measurements)']
+exit 0 

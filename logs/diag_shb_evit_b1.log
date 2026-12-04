@@ -1,0 +1,9 @@
+shb / evit_b1: 45 batch-normalisation layers
+crops, test mode : predicted 3327 | loss target 2931 | points inside 2987 | ratio to target 1.135 | MAE per crop 4.49
+crops, train mode: predicted 2745 | loss target 2931 | points inside 2987 | ratio to target 0.936 | MAE per crop 1.61
+whole training images (40): MAE 57.1 bias 41.3 | sum ratio 1.339
+whole test images (40)    : MAE 64.6 bias 44.5 | sum ratio 1.341
+same test images, 4 tiles : MAE 40.4 bias 24.3 | sum ratio 1.186
+statistics re-estimated (crops 11): MAE 103.3 bias 88.9 | sum ratio 1.680
+statistics re-estimated (crops 12): MAE 66.3 bias 47.2 | sum ratio 1.361
+statistics re-estimated (crops 13): MAE 122.5 bias 110.8 | sum ratio 1.847

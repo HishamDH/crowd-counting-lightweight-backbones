@@ -1,0 +1,6 @@
+figures written: ['fig_tradeoff.png', 'fig_selection.png', 'fig_trace.png', 'fig_int8.png']
+skipped: ['fig_ranks (needs complete runs and corruption tests)', 'fig_corruption (needs the corruption tests of both training sets)', 'fig_severity']
+
+real	0m5.288s
+user	0m0.015s
+sys	0m0.000s

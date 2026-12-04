@@ -1,0 +1,18 @@
+dataset sha: 482 images
+  test           182 images     78970 heads  count min 66 median 307 mean 433.9 max 2256
+  train          270 images    151070 heads  count min 38 median 401 mean 559.5 max 3139
+  val             30 images     11637 heads  count min 33 median 285 mean 387.9 max 1591
+  distinct sizes 293; most common [((1024, 768), 54), ((1024, 683), 45), ((1024, 681), 16), ((1024, 680), 8)]
+  min side 182, max side 1024; images with a side below 384: 73; resized 0
+  colour modes {'RGB': 462, 'L': 20}
+  head points outside the image: 402 of 241677
+  identical files: train_IMG_121 (train, n=156), test_IMG_98 (test, n=153)
+dataset shb: 716 images
+  test           316 images     39208 heads  count min 9 median 93 mean 124.1 max 539
+  train          360 images     44193 heads  count min 12 median 99 mean 122.8 max 578
+  val             40 images      5087 heads  count min 20 median 103 mean 127.2 max 415
+  distinct sizes 1; most common [((1024, 768), 716)]
+  min side 768, max side 1024; images with a side below 384: 0; resized 0
+  colour modes {'RGB': 716}
+  head points outside the image: 216 of 88488
+exit 0 

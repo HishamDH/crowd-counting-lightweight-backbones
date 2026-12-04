@@ -1,0 +1,19 @@
+{
+ "run": "sha\\evit_b1\\s0",
+ "stored": {
+  "val_mae": 68.04004859924316,
+  "test_mae": 69.40848740378578,
+  "test_bias": -2.595001451261751
+ },
+ "crops": {
+  "val_mae": 69.32568651835123,
+  "test_mae": 69.16158106038858,
+  "test_bias": -3.637686299753713
+ },
+ "images": {
+  "val_mae": 80.84463443756104,
+  "test_mae": 91.81507066579965,
+  "test_bias": 21.306306377872005
+ },
+ "stored_matches_reported": true
+}

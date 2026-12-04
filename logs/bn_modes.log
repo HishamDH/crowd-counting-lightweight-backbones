@@ -1,0 +1,222 @@
+
+>> bn_modes.py --run <project>\results\sha\mnv3\s0
+sha\mnv3\s0: stored MAE 72.4 (x1.01) | image MAE 150.9 (x1.05) | backbone MAE 149.8 (x0.99) | decoder MAE 404.0 (x1.70) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\effb0\s0
+sha\effb0\s0: stored MAE 71.1 (x1.00) | image MAE 148.7 (x1.07) | backbone MAE 134.1 (x0.94) | decoder MAE 331.9 (x1.52) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv4\s0
+sha\mnv4\s0: stored MAE 71.8 (x0.99) | image MAE 190.5 (x1.20) | backbone MAE 173.4 (x0.99) | decoder MAE 598.1 (x2.16) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_xs\s0
+sha\mvit_xs\s0: stored MAE 67.6 (x0.99) | image MAE 113.3 (x1.05) | backbone MAE 107.2 (x0.93) | decoder MAE 239.7 (x1.34) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_s\s0
+sha\mvit_s\s0: stored MAE 82.7 (x1.05) | image MAE 181.7 (x1.23) | backbone MAE 87.7 (x0.95) | decoder MAE 340.0 (x1.62) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\evit_b1\s0
+sha\evit_b1\s0: stored MAE 69.4 (x0.99) | image MAE 132.3 (x1.03) | backbone MAE 95.7 (x0.88) | decoder MAE 185.7 (x1.24) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\fastvit\s0
+sha\fastvit\s0: stored MAE 68.3 (x0.98) | image MAE 152.9 (x1.12) | backbone MAE 115.5 (x0.94) | decoder MAE 481.2 (x1.89) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv2\s0
+shb\mnv2\s0: stored MAE 11.7 (x0.92) | image MAE 19.4 (x0.87) | backbone MAE 18.6 (x0.86) | decoder MAE 23.9 (x1.01) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv3\s0
+shb\mnv3\s0: stored MAE 23.8 (x0.81) | image MAE 42.0 (x0.67) | backbone MAE 48.4 (x0.61) | decoder MAE 52.6 (x1.07) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\effb0\s0
+shb\effb0\s0: stored MAE 17.2 (x0.87) | image MAE 29.5 (x0.76) | backbone MAE 32.6 (x0.74) | decoder MAE 31.2 (x1.13) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_xs\s0
+shb\mvit_xs\s0: stored MAE 17.2 (x0.90) | image MAE 39.1 (x0.69) | backbone MAE 35.7 (x0.72) | decoder MAE 51.4 (x0.82) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_s\s0
+shb\mvit_s\s0: stored MAE 13.5 (x0.90) | image MAE 21.9 (x0.85) | backbone MAE 22.2 (x0.82) | decoder MAE 30.9 (x1.07) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\evit_b1\s0
+shb\evit_b1\s0: stored MAE 16.8 (x0.87) | image MAE 27.2 (x0.81) | backbone MAE 28.1 (x0.78) | decoder MAE 61.0 (x0.81) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\fastvit\s0
+shb\fastvit\s0: stored MAE 14.1 (x0.94) | image MAE 32.9 (x0.90) | backbone MAE 21.0 (x0.87) | decoder MAE 45.0 (x0.93) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv2\s1
+sha\mnv2\s1: stored MAE 67.4 (x0.97) | image MAE 145.4 (x1.09) | backbone MAE 135.2 (x0.94) | decoder MAE 172.0 (x1.13) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv3\s1
+sha\mnv3\s1: stored MAE 73.0 (x1.00) | image MAE 166.9 (x1.13) | backbone MAE 140.9 (x0.95) | decoder MAE 458.0 (x1.83) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\effb0\s1
+sha\effb0\s1: stored MAE 70.6 (x1.00) | image MAE 162.8 (x1.11) | backbone MAE 135.2 (x0.95) | decoder MAE 397.0 (x1.71) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv4\s1
+sha\mnv4\s1: stored MAE 73.6 (x0.99) | image MAE 174.4 (x1.13) | backbone MAE 164.0 (x0.97) | decoder MAE 439.4 (x1.76) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_xs\s1
+sha\mvit_xs\s1: stored MAE 70.7 (x1.00) | image MAE 107.8 (x1.03) | backbone MAE 117.6 (x0.91) | decoder MAE 255.2 (x1.38) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_s\s1
+sha\mvit_s\s1: stored MAE 84.6 (x1.03) | image MAE 193.3 (x1.27) | backbone MAE 85.6 (x0.94) | decoder MAE 419.8 (x1.79) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\evit_b1\s1
+sha\evit_b1\s1: stored MAE 70.7 (x0.98) | image MAE 170.4 (x1.13) | backbone MAE 105.3 (x0.86) | decoder MAE 309.0 (x1.51) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\fastvit\s1
+sha\fastvit\s1: stored MAE 69.0 (x0.97) | image MAE 176.5 (x1.18) | backbone MAE 114.4 (x0.93) | decoder MAE 897.6 (x3.04) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv2\s1
+shb\mnv2\s1: stored MAE 15.5 (x0.89) | image MAE 19.0 (x0.86) | backbone MAE 20.2 (x0.85) | decoder MAE 228.9 (x2.71) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv3\s1
+shb\mnv3\s1: stored MAE 36.8 (x1.05) | image MAE 46.0 (x0.63) | backbone MAE 49.5 (x0.60) | decoder MAE 82.8 (x1.11) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\effb0\s1
+shb\effb0\s1: stored MAE 20.8 (x0.83) | image MAE 91.7 (x1.70) | backbone MAE 30.9 (x0.75) | decoder MAE 155.0 (x2.22) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_xs\s1
+shb\mvit_xs\s1: stored MAE 16.0 (x0.97) | image MAE 39.3 (x0.69) | backbone MAE 42.2 (x0.68) | decoder MAE 47.4 (x0.68) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_s\s1
+shb\mvit_s\s1: stored MAE 15.6 (x0.88) | image MAE 23.8 (x0.81) | backbone MAE 26.6 (x0.79) | decoder MAE 70.2 (x1.35) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\evit_b1\s1
+shb\evit_b1\s1: stored MAE 14.4 (x0.90) | image MAE 31.0 (x0.76) | backbone MAE 22.6 (x0.84) | decoder MAE 49.8 (x0.74) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\fastvit\s1
+shb\fastvit\s1: stored MAE 16.8 (x0.87) | image MAE 31.8 (x0.98) | backbone MAE 21.1 (x0.90) | decoder MAE 36.3 (x0.95) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv2\s2
+sha\mnv2\s2: stored MAE 64.9 (x0.95) | image MAE 144.2 (x1.09) | backbone MAE 131.1 (x0.92) | decoder MAE 171.8 (x1.15) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv3\s2
+sha\mnv3\s2: stored MAE 73.7 (x1.00) | image MAE 155.3 (x1.07) | backbone MAE 145.6 (x0.96) | decoder MAE 505.4 (x1.94) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\effb0\s2
+sha\effb0\s2: stored MAE 70.9 (x1.00) | image MAE 161.9 (x1.10) | backbone MAE 130.0 (x0.93) | decoder MAE 466.5 (x1.87) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv4\s2
+sha\mnv4\s2: stored MAE 73.6 (x0.98) | image MAE 176.3 (x1.14) | backbone MAE 155.5 (x0.96) | decoder MAE 536.0 (x1.98) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_xs\s2
+sha\mvit_xs\s2: stored MAE 71.5 (x1.00) | image MAE 111.8 (x1.05) | backbone MAE 104.0 (x0.90) | decoder MAE 270.5 (x1.43) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_s\s2
+sha\mvit_s\s2: stored MAE 80.6 (x1.04) | image MAE 195.5 (x1.30) | backbone MAE 90.1 (x0.98) | decoder MAE 586.5 (x2.20) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\evit_b1\s2
+sha\evit_b1\s2: stored MAE 71.7 (x0.99) | image MAE 134.2 (x1.04) | backbone MAE 93.7 (x0.88) | decoder MAE 319.0 (x1.52) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\fastvit\s2
+sha\fastvit\s2: stored MAE 70.2 (x0.99) | image MAE 173.7 (x1.17) | backbone MAE 111.3 (x0.93) | decoder MAE 325.9 (x1.50) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv2\s2
+shb\mnv2\s2: stored MAE 12.0 (x0.93) | image MAE 19.7 (x0.85) | backbone MAE 20.4 (x0.85) | decoder MAE 30.2 (x1.10) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\effb0\s2
+shb\effb0\s2: stored MAE 15.7 (x0.90) | image MAE 20.8 (x0.98) | backbone MAE 24.4 (x0.81) | decoder MAE 717.4 (x6.74) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv4\s2
+shb\mnv4\s2: stored MAE 13.3 (x0.91) | image MAE 20.2 (x0.86) | backbone MAE 20.2 (x0.85) | decoder MAE 83.3 (x1.57) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_xs\s2
+shb\mvit_xs\s2: stored MAE 22.6 (x0.82) | image MAE 35.2 (x0.72) | backbone MAE 46.8 (x0.62) | decoder MAE 48.3 (x0.72) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_s\s2
+shb\mvit_s\s2: stored MAE 17.6 (x0.86) | image MAE 26.6 (x0.79) | backbone MAE 27.9 (x0.78) | decoder MAE 209.7 (x2.56) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\evit_b1\s2
+shb\evit_b1\s2: stored MAE 23.3 (x0.81) | image MAE 26.1 (x0.82) | backbone MAE 26.5 (x0.79) | decoder MAE 68.1 (x0.92) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\fastvit\s2
+shb\fastvit\s2: stored MAE 12.3 (x0.94) | image MAE 27.2 (x0.98) | backbone MAE 17.0 (x0.92) | decoder MAE 28.0 (x1.00) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv2\s3
+sha\mnv2\s3: stored MAE 65.4 (x0.95) | image MAE 151.6 (x1.10) | backbone MAE 132.3 (x0.94) | decoder MAE 169.8 (x1.14) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv3\s3
+sha\mnv3\s3: stored MAE 75.2 (x1.01) | image MAE 176.9 (x1.12) | backbone MAE 148.1 (x1.00) | decoder MAE 763.7 (x2.59) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\effb0\s3
+sha\effb0\s3: stored MAE 69.9 (x1.00) | image MAE 154.7 (x1.06) | backbone MAE 132.1 (x0.93) | decoder MAE 319.5 (x1.51) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv4\s3
+sha\mnv4\s3: stored MAE 70.9 (x0.97) | image MAE 218.8 (x1.23) | backbone MAE 163.7 (x1.00) | decoder MAE 538.7 (x1.99) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_xs\s3
+sha\mvit_xs\s3: stored MAE 70.8 (x1.01) | image MAE 138.7 (x1.11) | backbone MAE 114.1 (x0.93) | decoder MAE 341.5 (x1.60) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_s\s3
+sha\mvit_s\s3: stored MAE 83.8 (x1.04) | image MAE 172.9 (x1.22) | backbone MAE 90.3 (x0.96) | decoder MAE 445.3 (x1.86) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\evit_b1\s3
+sha\evit_b1\s3: stored MAE 75.3 (x1.00) | image MAE 191.8 (x1.15) | backbone MAE 107.9 (x0.84) | decoder MAE 222.6 (x1.30) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\fastvit\s3
+sha\fastvit\s3: stored MAE 67.8 (x0.97) | image MAE 177.7 (x1.16) | backbone MAE 110.2 (x0.94) | decoder MAE 436.0 (x1.79) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv2\s3
+shb\mnv2\s3: stored MAE 12.4 (x0.92) | image MAE 19.0 (x0.86) | backbone MAE 19.6 (x0.85) | decoder MAE 22.0 (x0.95) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv3\s3
+shb\mnv3\s3: stored MAE 29.3 (x0.99) | image MAE 44.0 (x0.65) | backbone MAE 49.8 (x0.60) | decoder MAE 75.0 (x1.01) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\effb0\s3
+shb\effb0\s3: stored MAE 17.1 (x0.87) | image MAE 93.5 (x1.73) | backbone MAE 25.5 (x0.80) | decoder MAE 287.1 (x3.29) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv4\s3
+shb\mnv4\s3: stored MAE 17.8 (x0.86) | image MAE 21.0 (x0.87) | backbone MAE 26.0 (x0.80) | decoder MAE 58.1 (x1.40) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_xs\s3
+shb\mvit_xs\s3: stored MAE 16.6 (x0.97) | image MAE 36.7 (x0.71) | backbone MAE 51.8 (x0.59) | decoder MAE 52.9 (x0.59) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_s\s3
+shb\mvit_s\s3: stored MAE 14.9 (x0.89) | image MAE 21.4 (x0.83) | backbone MAE 27.3 (x0.78) | decoder MAE 119.0 (x1.77) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\fastvit\s3
+shb\fastvit\s3: stored MAE 14.0 (x0.90) | image MAE 32.1 (x0.91) | backbone MAE 20.6 (x0.87) | decoder MAE 37.9 (x0.89) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv2\s4
+sha\mnv2\s4: stored MAE 65.5 (x0.95) | image MAE 156.3 (x1.12) | backbone MAE 138.3 (x0.96) | decoder MAE 164.0 (x1.12) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv3\s4
+sha\mnv3\s4: stored MAE 76.4 (x1.02) | image MAE 151.7 (x1.09) | backbone MAE 146.8 (x0.99) | decoder MAE 465.5 (x1.84) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\effb0\s4
+sha\effb0\s4: stored MAE 69.6 (x1.00) | image MAE 167.2 (x1.10) | backbone MAE 132.7 (x0.94) | decoder MAE 303.2 (x1.47) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mnv4\s4
+sha\mnv4\s4: stored MAE 74.7 (x0.99) | image MAE 198.0 (x1.18) | backbone MAE 174.3 (x1.02) | decoder MAE 517.4 (x1.93) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_xs\s4
+sha\mvit_xs\s4: stored MAE 67.4 (x0.99) | image MAE 134.2 (x1.12) | backbone MAE 108.3 (x0.92) | decoder MAE 402.2 (x1.76) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\mvit_s\s4
+sha\mvit_s\s4: stored MAE 83.4 (x1.04) | image MAE 190.4 (x1.26) | backbone MAE 86.4 (x0.95) | decoder MAE 495.0 (x1.98) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\evit_b1\s4
+sha\evit_b1\s4: stored MAE 72.7 (x1.00) | image MAE 203.8 (x1.17) | backbone MAE 100.4 (x0.85) | decoder MAE 262.9 (x1.41) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\sha\fastvit\s4
+sha\fastvit\s4: stored MAE 68.8 (x0.97) | image MAE 153.7 (x1.11) | backbone MAE 117.9 (x0.93) | decoder MAE 377.3 (x1.62) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv2\s4
+shb\mnv2\s4: stored MAE 12.7 (x0.92) | image MAE 18.7 (x0.86) | backbone MAE 23.4 (x0.82) | decoder MAE 51.3 (x1.30) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv3\s4
+shb\mnv3\s4: stored MAE 25.6 (x0.80) | image MAE 42.0 (x0.67) | backbone MAE 46.6 (x0.63) | decoder MAE 62.0 (x1.24) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\effb0\s4
+shb\effb0\s4: stored MAE 20.1 (x0.84) | image MAE 22.8 (x0.89) | backbone MAE 26.5 (x0.79) | decoder MAE 260.2 (x3.03) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mnv4\s4
+shb\mnv4\s4: stored MAE 17.8 (x0.87) | image MAE 29.8 (x0.93) | backbone MAE 25.1 (x0.81) | decoder MAE 368.3 (x3.95) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_xs\s4
+shb\mvit_xs\s4: stored MAE 19.0 (x1.00) | image MAE 35.3 (x0.73) | backbone MAE 41.1 (x0.67) | decoder MAE 62.7 (x0.79) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\mvit_s\s4
+shb\mvit_s\s4: stored MAE 15.3 (x0.89) | image MAE 24.2 (x0.81) | backbone MAE 26.0 (x0.79) | decoder MAE 32.7 (x0.95) | stored = reported: True
+
+>> bn_modes.py --run <project>\results\shb\fastvit\s4
+shb\fastvit\s4: stored MAE 12.8 (x0.95) | image MAE 31.9 (x0.95) | backbone MAE 19.7 (x0.90) | decoder MAE 42.5 (x0.89) | stored = reported: True

@@ -1,0 +1,270 @@
+
+>> bn_gap.py --run <project>\results\sha\mnv2\s0
+sha\mnv2\s0: crops, batch statistics 0.967 | crops, stored statistics 0.970 | validation MAE 73.2, after re-estimation ['74.3', '74.0', '74.2']
+
+>> bn_gap.py --run <project>\results\sha\mnv3\s0
+sha\mnv3\s0: crops, batch statistics 0.980 | crops, stored statistics 1.007 | validation MAE 63.3, after re-estimation ['61.9', '62.2', '62.7']
+
+>> bn_gap.py --run <project>\results\sha\effb0\s0
+sha\effb0\s0: crops, batch statistics 0.988 | crops, stored statistics 1.005 | validation MAE 68.4, after re-estimation ['67.4', '68.9', '68.8']
+
+>> bn_gap.py --run <project>\results\sha\mnv4\s0
+sha\mnv4\s0: crops, batch statistics 0.976 | crops, stored statistics 0.999 | validation MAE 77.9, after re-estimation ['79.1', '79.9', '77.9']
+
+>> bn_gap.py --run <project>\results\sha\mvit_xs\s0
+sha\mvit_xs\s0: crops, batch statistics 0.975 | crops, stored statistics 0.962 | validation MAE 77.0, after re-estimation ['77.8', '77.3', '77.1']
+
+>> bn_gap.py --run <project>\results\sha\mvit_s\s0
+sha\mvit_s\s0: crops, batch statistics 0.979 | crops, stored statistics 0.988 | validation MAE 79.5, after re-estimation ['79.8', '81.0', '80.2']
+
+>> bn_gap.py --run <project>\results\sha\evit_b1\s0
+sha\evit_b1\s0: crops, batch statistics 0.985 | crops, stored statistics 0.995 | validation MAE 68.0, after re-estimation ['69.3', '69.7', '70.0']
+
+>> bn_gap.py --run <project>\results\sha\fastvit\s0
+sha\fastvit\s0: crops, batch statistics 0.983 | crops, stored statistics 0.990 | validation MAE 75.9, after re-estimation ['77.1', '76.6', '76.7']
+
+>> bn_gap.py --run <project>\results\shb\mnv2\s0
+shb\mnv2\s0: crops, batch statistics 0.943 | crops, stored statistics 0.941 | validation MAE 15.2, after re-estimation ['15.1', '15.5', '15.6']
+
+>> bn_gap.py --run <project>\results\shb\mnv3\s0
+shb\mnv3\s0: crops, batch statistics 0.935 | crops, stored statistics 0.988 | validation MAE 31.3, after re-estimation ['20.7', '27.9', '20.0']
+
+>> bn_gap.py --run <project>\results\shb\effb0\s0
+shb\effb0\s0: crops, batch statistics 0.950 | crops, stored statistics 0.964 | validation MAE 22.5, after re-estimation ['20.5', '21.9', '21.8']
+
+>> bn_gap.py --run <project>\results\shb\mnv4\s0
+shb\mnv4\s0: crops, batch statistics 0.879 | crops, stored statistics 0.900 | validation MAE 21.7, after re-estimation ['22.0', '21.9', '22.2']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs\s0
+shb\mvit_xs\s0: crops, batch statistics 0.934 | crops, stored statistics 0.995 | validation MAE 18.1, after re-estimation ['21.8', '22.9', '18.5']
+
+>> bn_gap.py --run <project>\results\shb\mvit_s\s0
+shb\mvit_s\s0: crops, batch statistics 0.957 | crops, stored statistics 0.958 | validation MAE 16.8, after re-estimation ['17.2', '17.7', '16.8']
+
+>> bn_gap.py --run <project>\results\shb\evit_b1\s0
+shb\evit_b1\s0: crops, batch statistics 0.952 | crops, stored statistics 0.960 | validation MAE 20.0, after re-estimation ['14.3', '18.3', '17.9']
+
+>> bn_gap.py --run <project>\results\shb\fastvit\s0
+shb\fastvit\s0: crops, batch statistics 0.938 | crops, stored statistics 0.950 | validation MAE 15.0, after re-estimation ['15.3', '14.6', '15.2']
+
+>> bn_gap.py --run <project>\results\sha\mnv2\s1
+sha\mnv2\s1: crops, batch statistics 0.969 | crops, stored statistics 0.961 | validation MAE 81.3, after re-estimation ['81.4', '79.4', '78.8']
+
+>> bn_gap.py --run <project>\results\sha\mnv3\s1
+sha\mnv3\s1: crops, batch statistics 0.978 | crops, stored statistics 1.000 | validation MAE 70.7, after re-estimation ['71.6', '72.6', '71.2']
+
+>> bn_gap.py --run <project>\results\sha\effb0\s1
+sha\effb0\s1: crops, batch statistics 0.991 | crops, stored statistics 1.003 | validation MAE 74.3, after re-estimation ['74.3', '75.7', '74.3']
+
+>> bn_gap.py --run <project>\results\sha\mnv4\s1
+sha\mnv4\s1: crops, batch statistics 0.972 | crops, stored statistics 0.993 | validation MAE 81.7, after re-estimation ['84.2', '85.3', '82.4']
+
+>> bn_gap.py --run <project>\results\sha\mvit_xs\s1
+sha\mvit_xs\s1: crops, batch statistics 0.980 | crops, stored statistics 0.969 | validation MAE 75.2, after re-estimation ['75.1', '76.4', '75.5']
+
+>> bn_gap.py --run <project>\results\sha\mvit_s\s1
+sha\mvit_s\s1: crops, batch statistics 0.979 | crops, stored statistics 0.981 | validation MAE 77.4, after re-estimation ['78.0', '79.7', '79.4']
+
+>> bn_gap.py --run <project>\results\sha\evit_b1\s1
+sha\evit_b1\s1: crops, batch statistics 0.977 | crops, stored statistics 0.970 | validation MAE 82.4, after re-estimation ['81.3', '81.7', '81.5']
+
+>> bn_gap.py --run <project>\results\sha\fastvit\s1
+sha\fastvit\s1: crops, batch statistics 0.988 | crops, stored statistics 0.991 | validation MAE 80.3, after re-estimation ['78.6', '79.7', '78.6']
+
+>> bn_gap.py --run <project>\results\shb\mnv2\s1
+shb\mnv2\s1: crops, batch statistics 0.924 | crops, stored statistics 0.913 | validation MAE 20.1, after re-estimation ['19.4', '20.2', '19.0']
+
+>> bn_gap.py --run <project>\results\shb\mnv3\s1
+shb\mnv3\s1: crops, batch statistics 0.944 | crops, stored statistics 1.181 | validation MAE 32.4, after re-estimation ['27.0', '24.6', '36.2']
+
+>> bn_gap.py --run <project>\results\shb\effb0\s1
+shb\effb0\s1: crops, batch statistics 0.949 | crops, stored statistics 0.950 | validation MAE 25.0, after re-estimation ['25.1', '24.1', '25.5']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs\s1
+shb\mvit_xs\s1: crops, batch statistics 0.938 | crops, stored statistics 1.097 | validation MAE 14.0, after re-estimation ['15.3', '17.8', '13.5']
+
+>> bn_gap.py --run <project>\results\shb\mvit_s\s1
+shb\mvit_s\s1: crops, batch statistics 0.946 | crops, stored statistics 0.945 | validation MAE 18.8, after re-estimation ['17.9', '19.6', '18.2']
+
+>> bn_gap.py --run <project>\results\shb\evit_b1\s1
+shb\evit_b1\s1: crops, batch statistics 0.951 | crops, stored statistics 0.969 | validation MAE 18.1, after re-estimation ['20.5', '20.8', '19.1']
+
+>> bn_gap.py --run <project>\results\shb\fastvit\s1
+shb\fastvit\s1: crops, batch statistics 0.942 | crops, stored statistics 0.933 | validation MAE 21.0, after re-estimation ['18.6', '19.0', '18.6']
+
+>> bn_gap.py --run <project>\results\sha\mnv2\s2
+sha\mnv2\s2: crops, batch statistics 0.978 | crops, stored statistics 0.953 | validation MAE 78.3, after re-estimation ['80.2', '79.0', '79.1']
+
+>> bn_gap.py --run <project>\results\sha\mnv3\s2
+sha\mnv3\s2: crops, batch statistics 0.982 | crops, stored statistics 0.999 | validation MAE 73.8, after re-estimation ['73.4', '75.4', '75.5']
+
+>> bn_gap.py --run <project>\results\sha\effb0\s2
+sha\effb0\s2: crops, batch statistics 0.988 | crops, stored statistics 1.008 | validation MAE 64.2, after re-estimation ['64.1', '65.0', '64.3']
+
+>> bn_gap.py --run <project>\results\sha\mnv4\s2
+sha\mnv4\s2: crops, batch statistics 0.974 | crops, stored statistics 0.990 | validation MAE 82.4, after re-estimation ['86.3', '86.4', '83.9']
+
+>> bn_gap.py --run <project>\results\sha\mvit_xs\s2
+sha\mvit_xs\s2: crops, batch statistics 0.974 | crops, stored statistics 0.973 | validation MAE 76.6, after re-estimation ['76.0', '76.5', '75.2']
+
+>> bn_gap.py --run <project>\results\sha\mvit_s\s2
+sha\mvit_s\s2: crops, batch statistics 0.982 | crops, stored statistics 0.991 | validation MAE 82.4, after re-estimation ['81.3', '83.0', '82.5']
+
+>> bn_gap.py --run <project>\results\sha\evit_b1\s2
+sha\evit_b1\s2: crops, batch statistics 0.982 | crops, stored statistics 0.986 | validation MAE 69.1, after re-estimation ['69.0', '69.8', '69.8']
+
+>> bn_gap.py --run <project>\results\sha\fastvit\s2
+sha\fastvit\s2: crops, batch statistics 0.979 | crops, stored statistics 0.988 | validation MAE 77.5, after re-estimation ['77.2', '76.7', '76.6']
+
+>> bn_gap.py --run <project>\results\shb\mnv2\s2
+shb\mnv2\s2: crops, batch statistics 0.941 | crops, stored statistics 0.945 | validation MAE 14.2, after re-estimation ['15.0', '14.8', '14.7']
+
+>> bn_gap.py --run <project>\results\shb\mnv3\s2
+shb\mnv3\s2: crops, batch statistics 0.954 | crops, stored statistics 1.056 | validation MAE 153.4, after re-estimation ['108.8', '65.3', '39.9']
+
+>> bn_gap.py --run <project>\results\shb\effb0\s2
+shb\effb0\s2: crops, batch statistics 0.945 | crops, stored statistics 0.964 | validation MAE 20.0, after re-estimation ['19.4', '19.7', '20.0']
+
+>> bn_gap.py --run <project>\results\shb\mnv4\s2
+shb\mnv4\s2: crops, batch statistics 0.932 | crops, stored statistics 0.940 | validation MAE 18.9, after re-estimation ['19.3', '20.0', '19.5']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs\s2
+shb\mvit_xs\s2: crops, batch statistics 0.935 | crops, stored statistics 0.914 | validation MAE 25.4, after re-estimation ['25.6', '25.2', '24.9']
+
+>> bn_gap.py --run <project>\results\shb\mvit_s\s2
+shb\mvit_s\s2: crops, batch statistics 0.948 | crops, stored statistics 0.965 | validation MAE 21.4, after re-estimation ['21.7', '22.8', '21.7']
+
+>> bn_gap.py --run <project>\results\shb\evit_b1\s2
+shb\evit_b1\s2: crops, batch statistics 0.950 | crops, stored statistics 0.925 | validation MAE 27.8, after re-estimation ['23.9', '26.1', '23.0']
+
+>> bn_gap.py --run <project>\results\shb\fastvit\s2
+shb\fastvit\s2: crops, batch statistics 0.948 | crops, stored statistics 0.970 | validation MAE 14.0, after re-estimation ['14.4', '16.2', '14.7']
+
+>> bn_gap.py --run <project>\results\sha\mnv2\s3
+sha\mnv2\s3: crops, batch statistics 0.972 | crops, stored statistics 0.940 | validation MAE 79.7, after re-estimation ['78.5', '77.6', '78.3']
+
+>> bn_gap.py --run <project>\results\sha\mnv3\s3
+sha\mnv3\s3: crops, batch statistics 0.980 | crops, stored statistics 1.003 | validation MAE 65.6, after re-estimation ['65.2', '65.9', '65.9']
+
+>> bn_gap.py --run <project>\results\sha\effb0\s3
+sha\effb0\s3: crops, batch statistics 0.986 | crops, stored statistics 0.997 | validation MAE 74.0, after re-estimation ['73.2', '72.9', '72.6']
+
+>> bn_gap.py --run <project>\results\sha\mnv4\s3
+sha\mnv4\s3: crops, batch statistics 0.979 | crops, stored statistics 0.986 | validation MAE 82.3, after re-estimation ['80.3', '81.8', '79.6']
+
+>> bn_gap.py --run <project>\results\sha\mvit_xs\s3
+sha\mvit_xs\s3: crops, batch statistics 0.975 | crops, stored statistics 0.969 | validation MAE 92.3, after re-estimation ['92.0', '91.4', '92.0']
+
+>> bn_gap.py --run <project>\results\sha\mvit_s\s3
+sha\mvit_s\s3: crops, batch statistics 0.984 | crops, stored statistics 0.988 | validation MAE 80.9, after re-estimation ['79.4', '80.7', '80.5']
+
+>> bn_gap.py --run <project>\results\sha\evit_b1\s3
+sha\evit_b1\s3: crops, batch statistics 0.980 | crops, stored statistics 0.986 | validation MAE 75.9, after re-estimation ['75.9', '75.9', '75.2']
+
+>> bn_gap.py --run <project>\results\sha\fastvit\s3
+sha\fastvit\s3: crops, batch statistics 0.982 | crops, stored statistics 0.986 | validation MAE 76.0, after re-estimation ['75.8', '76.0', '75.3']
+
+>> bn_gap.py --run <project>\results\shb\mnv2\s3
+shb\mnv2\s3: crops, batch statistics 0.930 | crops, stored statistics 0.932 | validation MAE 14.6, after re-estimation ['14.9', '15.3', '14.6']
+
+>> bn_gap.py --run <project>\results\shb\mnv3\s3
+shb\mnv3\s3: crops, batch statistics 0.931 | crops, stored statistics 1.154 | validation MAE 24.9, after re-estimation ['28.4', '26.9', '34.5']
+
+>> bn_gap.py --run <project>\results\shb\effb0\s3
+shb\effb0\s3: crops, batch statistics 0.934 | crops, stored statistics 0.927 | validation MAE 22.0, after re-estimation ['21.6', '21.9', '22.2']
+
+>> bn_gap.py --run <project>\results\shb\mnv4\s3
+shb\mnv4\s3: crops, batch statistics 0.902 | crops, stored statistics 0.894 | validation MAE 23.0, after re-estimation ['24.7', '24.6', '25.1']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs\s3
+shb\mvit_xs\s3: crops, batch statistics 0.927 | crops, stored statistics 1.073 | validation MAE 12.4, after re-estimation ['12.6', '10.8', '16.5']
+
+>> bn_gap.py --run <project>\results\shb\mvit_s\s3
+shb\mvit_s\s3: crops, batch statistics 0.946 | crops, stored statistics 0.978 | validation MAE 17.8, after re-estimation ['18.3', '19.2', '18.6']
+
+>> bn_gap.py --run <project>\results\shb\fastvit\s3
+shb\fastvit\s3: crops, batch statistics 0.938 | crops, stored statistics 0.945 | validation MAE 18.1, after re-estimation ['19.0', '20.6', '19.0']
+
+>> bn_gap.py --run <project>\results\sha\mnv2\s4
+sha\mnv2\s4: crops, batch statistics 0.986 | crops, stored statistics 0.940 | validation MAE 75.8, after re-estimation ['76.3', '75.1', '75.1']
+
+>> bn_gap.py --run <project>\results\sha\mnv3\s4
+sha\mnv3\s4: crops, batch statistics 0.987 | crops, stored statistics 1.009 | validation MAE 74.1, after re-estimation ['73.6', '74.5', '73.9']
+
+>> bn_gap.py --run <project>\results\sha\effb0\s4
+sha\effb0\s4: crops, batch statistics 0.984 | crops, stored statistics 0.992 | validation MAE 70.0, after re-estimation ['70.2', '70.7', '70.6']
+
+>> bn_gap.py --run <project>\results\sha\mnv4\s4
+sha\mnv4\s4: crops, batch statistics 0.980 | crops, stored statistics 0.997 | validation MAE 78.3, after re-estimation ['76.7', '78.6', '76.7']
+
+>> bn_gap.py --run <project>\results\sha\mvit_xs\s4
+sha\mvit_xs\s4: crops, batch statistics 0.979 | crops, stored statistics 0.959 | validation MAE 79.8, after re-estimation ['78.9', '79.3', '79.9']
+
+>> bn_gap.py --run <project>\results\sha\mvit_s\s4
+sha\mvit_s\s4: crops, batch statistics 0.985 | crops, stored statistics 0.989 | validation MAE 90.7, after re-estimation ['90.8', '92.4', '92.4']
+
+>> bn_gap.py --run <project>\results\sha\evit_b1\s4
+sha\evit_b1\s4: crops, batch statistics 0.984 | crops, stored statistics 0.988 | validation MAE 75.5, after re-estimation ['75.1', '76.4', '76.0']
+
+>> bn_gap.py --run <project>\results\sha\fastvit\s4
+sha\fastvit\s4: crops, batch statistics 0.990 | crops, stored statistics 0.984 | validation MAE 76.7, after re-estimation ['77.2', '77.3', '76.5']
+
+>> bn_gap.py --run <project>\results\shb\mnv2\s4
+shb\mnv2\s4: crops, batch statistics 0.939 | crops, stored statistics 0.930 | validation MAE 15.7, after re-estimation ['15.7', '15.6', '14.7']
+
+>> bn_gap.py --run <project>\results\shb\mnv3\s4
+shb\mnv3\s4: crops, batch statistics 0.947 | crops, stored statistics 0.923 | validation MAE 31.2, after re-estimation ['31.1', '30.1', '30.2']
+
+>> bn_gap.py --run <project>\results\shb\effb0\s4
+shb\effb0\s4: crops, batch statistics 0.936 | crops, stored statistics 0.930 | validation MAE 25.6, after re-estimation ['23.7', '24.0', '24.2']
+
+>> bn_gap.py --run <project>\results\shb\mnv4\s4
+shb\mnv4\s4: crops, batch statistics 0.899 | crops, stored statistics 0.908 | validation MAE 21.4, after re-estimation ['21.9', '22.7', '22.3']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs\s4
+shb\mvit_xs\s4: crops, batch statistics 0.924 | crops, stored statistics 1.021 | validation MAE 17.6, after re-estimation ['18.9', '18.0', '22.4']
+
+>> bn_gap.py --run <project>\results\shb\mvit_s\s4
+shb\mvit_s\s4: crops, batch statistics 0.944 | crops, stored statistics 0.957 | validation MAE 17.3, after re-estimation ['14.9', '15.7', '11.2']
+
+>> bn_gap.py --run <project>\results\shb\fastvit\s4
+shb\fastvit\s4: crops, batch statistics 0.939 | crops, stored statistics 0.973 | validation MAE 11.3, after re-estimation ['11.8', '15.1', '12.1']
+
+>> bn_gap.py --run <project>\results\shb\mnv2_fbn\s0
+shb\mnv2_fbn\s0: crops, batch statistics 1.220 | crops, stored statistics 0.897 | validation MAE 24.7, after re-estimation ['24.9', '23.7', '24.8']
+
+>> bn_gap.py --run <project>\results\shb\mnv3_fbn\s0
+shb\mnv3_fbn\s0: crops, batch statistics 1.501 | crops, stored statistics 0.943 | validation MAE 29.8, after re-estimation ['48.3', '44.0', '57.3']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs_fbn\s0
+shb\mvit_xs_fbn\s0: crops, batch statistics 1.433 | crops, stored statistics 0.913 | validation MAE 30.0, after re-estimation ['63.8', '55.7', '78.0']
+
+>> bn_gap.py --run <project>\results\shb\mvit_s_fbn\s0
+shb\mvit_s_fbn\s0: crops, batch statistics 1.082 | crops, stored statistics 0.936 | validation MAE 18.8, after re-estimation ['11.4', '11.6', '11.5']
+
+>> bn_gap.py --run <project>\results\shb\mnv2_fbn\s1
+shb\mnv2_fbn\s1: crops, batch statistics 1.152 | crops, stored statistics 0.893 | validation MAE 24.4, after re-estimation ['29.5', '27.4', '31.3']
+
+>> bn_gap.py --run <project>\results\shb\mnv3_fbn\s1
+shb\mnv3_fbn\s1: crops, batch statistics 0.801 | crops, stored statistics 0.952 | validation MAE 33.6, after re-estimation ['54.8', '59.9', '53.4']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs_fbn\s1
+shb\mvit_xs_fbn\s1: crops, batch statistics 1.442 | crops, stored statistics 0.919 | validation MAE 31.8, after re-estimation ['115.2', '101.5', '136.3']
+
+>> bn_gap.py --run <project>\results\shb\mnv2_grid1e-2\s0
+shb\mnv2_grid1e-2\s0: crops, batch statistics 0.924 | crops, stored statistics 0.928 | validation MAE 19.7, after re-estimation ['18.4', '18.7', '18.2']
+
+>> bn_gap.py --run <project>\results\shb\mnv3_grid1e-3\s0
+shb\mnv3_grid1e-3\s0: crops, batch statistics 0.937 | crops, stored statistics 0.935 | validation MAE 28.8, after re-estimation ['30.0', '29.4', '29.9']
+
+>> bn_gap.py --run <project>\results\shb\mnv4_grid3e-4\s0
+shb\mnv4_grid3e-4\s0: crops, batch statistics 0.923 | crops, stored statistics 1.373 | validation MAE 83.3, after re-estimation ['122.2', '107.4', '231.5']
+
+>> bn_gap.py --run <project>\results\shb\mvit_xs_grid3e-3\s0
+shb\mvit_xs_grid3e-3\s0: crops, batch statistics 0.953 | crops, stored statistics 0.961 | validation MAE 21.1, after re-estimation ['21.1', '21.8', '20.9']
+
+>> bn_gap.py --run <project>\results\shb\evit_b1_grid1e-3\s0
+shb\evit_b1_grid1e-3\s0: crops, batch statistics 0.938 | crops, stored statistics 0.948 | validation MAE 19.5, after re-estimation ['17.5', '19.3', '17.2']
+
+>> bn_gap.py --run <project>\results\shb\fastvit_grid1e-3\s0
+shb\fastvit_grid1e-3\s0: crops, batch statistics 0.928 | crops, stored statistics 0.929 | validation MAE 16.6, after re-estimation ['17.6', '18.2', '18.3']

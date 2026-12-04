@@ -1,0 +1,5 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cpu  | train 270 | val 30 | parameters 2.07M
+  step     12  loss   235.220  val MAE  220.75 RMSE  382.59  best  220.75 @12  (28s)
+  step     24  loss   161.795  val MAE  202.89 RMSE  344.27  best  202.89 @24  (57s)
+DONE <project>\results\sha\mvit_xs_cpucheck\s0  best val MAE 202.89 at step 24  (1.0 min)

@@ -1,0 +1,19 @@
+{
+ "run": "sha\\mnv3\\s2",
+ "stored": {
+  "val_mae": 73.76716391245525,
+  "test_mae": 73.71185485085289,
+  "test_bias": 2.157964203383896
+ },
+ "crops": {
+  "val_mae": 73.38561782836913,
+  "test_mae": 73.87060716649988,
+  "test_bias": 4.390005740490588
+ },
+ "images": {
+  "val_mae": 81.68931655883789,
+  "test_mae": 91.51687978388189,
+  "test_bias": 48.615583356920176
+ },
+ "stored_matches_reported": true
+}

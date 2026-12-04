@@ -1,0 +1,19 @@
+{
+ "run": "shb\\fastvit\\s2",
+ "stored": {
+  "val_mae": 13.967593097686768,
+  "test_mae": 12.25618449947502,
+  "test_bias": -7.6547918983652625
+ },
+ "crops": {
+  "val_mae": 14.42725305557251,
+  "test_mae": 12.721354870856564,
+  "test_bias": -7.993858204612249
+ },
+ "images": {
+  "val_mae": 15.640605020523072,
+  "test_mae": 19.31440232675287,
+  "test_bias": 6.892809735068792
+ },
+ "stored_matches_reported": true
+}

@@ -1,0 +1,22 @@
+present plan: 70 steps, next: evaluate.py --run results\sha\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+new plan: 68 steps, first open steps:
+    evaluate.py --run results\sha\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+    train.py --data shb --model mnv2 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test --tag grid3e-5
+    train.py --data shb --model mnv2 --seed 0 --lr 1e-4 --steps 10000 --val-every 500 --trace-test --tag grid1e-4
+    train.py --data shb --model mnv2 --seed 0 --lr 3e-4 --steps 10000 --val-every 500 --trace-test --tag grid3e-4
+with the Part B choice in place: 144 steps; those that name vgg19 or efficiency:
+    17 train.py --data sha --model vgg19 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+    18 evaluate.py --run results\sha\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+    36 train.py --data shb --model vgg19 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+    37 efficiency.py
+   134 train.py --data shb --model vgg19 --seed 0 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+   135 evaluate.py --run results\shb\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+   136 train.py --data sha --model vgg19 --seed 1 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+   137 evaluate.py --run results\sha\vgg19\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+   138 train.py --data shb --model vgg19 --seed 1 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+   139 evaluate.py --run results\shb\vgg19\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+   140 train.py --data sha --model vgg19 --seed 2 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+   141 evaluate.py --run results\sha\vgg19\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+   142 train.py --data shb --model vgg19 --seed 2 --lr 3e-5 --steps 10000 --val-every 500 --trace-test
+   143 evaluate.py --run results\shb\vgg19\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+exit 0 

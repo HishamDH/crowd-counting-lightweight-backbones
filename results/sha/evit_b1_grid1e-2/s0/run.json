@@ -1,0 +1,96 @@
+{
+ "data": "sha",
+ "model": "evit_b1",
+ "tag": "grid1e-2",
+ "seed": 0,
+ "args": {
+  "data": "sha",
+  "model": "evit_b1",
+  "seed": 0,
+  "lr": 0.01,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 10000,
+  "warmup": 300,
+  "val_every": 500,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "freeze_bn": false,
+  "tag": "grid1e-2",
+  "no_ckpt": false,
+  "trace_test": true,
+  "cpu": false
+ },
+ "diverged": true,
+ "diverged_at_step": 3508,
+ "history": [
+  {
+   "step": 500,
+   "train_loss": 116.65715048217774,
+   "val_mae": 120.20446888605754,
+   "val_rmse": 187.65849499339734,
+   "seconds": 27.741767644882202,
+   "test_mae": 130.62070083618164,
+   "test_rmse": 208.8275408721591
+  },
+  {
+   "step": 1000,
+   "train_loss": 96.65362191009521,
+   "val_mae": 138.34943466186525,
+   "val_rmse": 234.40005260664128,
+   "seconds": 54.796884536743164,
+   "test_mae": 135.85151933313725,
+   "test_rmse": 207.73631104709236
+  },
+  {
+   "step": 1500,
+   "train_loss": 91.11626282501221,
+   "val_mae": 133.69575169881185,
+   "val_rmse": 273.75589075063215,
+   "seconds": 81.16906785964966,
+   "test_mae": 141.4569732749855,
+   "test_rmse": 234.16848550399382
+  },
+  {
+   "step": 2000,
+   "train_loss": 83.43561198425293,
+   "val_mae": 135.32774397532145,
+   "val_rmse": 261.4114099189546,
+   "seconds": 109.30180668830872,
+   "test_mae": 118.17485408992557,
+   "test_rmse": 185.97299959399118
+  },
+  {
+   "step": 2500,
+   "train_loss": 80.52668943023681,
+   "val_mae": 88.41513353983561,
+   "val_rmse": 146.0962972824498,
+   "seconds": 136.27376437187195,
+   "test_mae": 115.57128807738587,
+   "test_rmse": 197.11316572793487
+  },
+  {
+   "step": 3000,
+   "train_loss": 75.59058073425292,
+   "val_mae": 125.22605978647867,
+   "val_rmse": 248.32674975038515,
+   "seconds": 163.10456657409668,
+   "test_mae": 126.2442674112844,
+   "test_rmse": 209.87754529424402
+  },
+  {
+   "step": 3500,
+   "train_loss": 69.70371983337402,
+   "val_mae": 112.85882403055827,
+   "val_rmse": 198.6919425907813,
+   "seconds": 189.99549770355225,
+   "test_mae": 142.42074073539985,
+   "test_rmse": 308.28386749755816
+  }
+ ],
+ "best_val_mae": NaN,
+ "final_val_mae": NaN,
+ "train_seconds": 193.01229882240295
+}

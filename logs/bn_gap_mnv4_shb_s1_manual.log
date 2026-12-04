@@ -1,0 +1,5 @@
+shb\mnv4\s1: crops, batch statistics 0.908 | crops, stored statistics 3.649 | validation MAE 733.8, after re-estimation ['237.5', '391.4', '351.3']
+
+real	0m14.569s
+user	0m0.000s
+sys	0m0.015s

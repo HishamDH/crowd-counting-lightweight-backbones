@@ -1,0 +1,91 @@
+{
+ "data": "sha",
+ "model": "vgg19",
+ "tag": "lr1e-3",
+ "seed": 0,
+ "args": {
+  "data": "sha",
+  "model": "vgg19",
+  "seed": 0,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 2000,
+  "warmup": 300,
+  "val_every": 250,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "tag": "lr1e-3",
+  "no_ckpt": true,
+  "trace_test": false,
+  "cpu": false
+ },
+ "n_train": 270,
+ "n_val": 30,
+ "parameters": 20294081,
+ "best_step": -1,
+ "best_val_mae": Infinity,
+ "best_val_rmse": Infinity,
+ "train_seconds": 818.2852303981781,
+ "history": [
+  {
+   "step": 250,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 107.70311141014099
+  },
+  {
+   "step": 500,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 209.24421048164368
+  },
+  {
+   "step": 750,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 310.65884232521057
+  },
+  {
+   "step": 1000,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 411.9411675930023
+  },
+  {
+   "step": 1250,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 513.6058564186096
+  },
+  {
+   "step": 1500,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 615.1060814857483
+  },
+  {
+   "step": 1750,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 716.6205053329468
+  },
+  {
+   "step": 2000,
+   "train_loss": NaN,
+   "val_mae": NaN,
+   "val_rmse": NaN,
+   "seconds": 818.2849097251892
+  }
+ ],
+ "device": "NVIDIA GeForce RTX 2050"
+}

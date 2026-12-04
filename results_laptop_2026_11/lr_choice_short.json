@@ -1,0 +1,272 @@
+{
+ "mnv2": {
+  "lr": "3e-4",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 142.87238362630208,
+    "val_rmse": 174.72463833138477,
+    "lowest_val_mae": 99.82608413696289,
+    "lowest_step": 1250
+   },
+   "1e-4": {
+    "val_mae": 94.1006535212199,
+    "val_rmse": 143.03656742359692,
+    "lowest_val_mae": 83.44986737569174,
+    "lowest_step": 750
+   },
+   "3e-4": {
+    "val_mae": 76.64279655880398,
+    "val_rmse": 117.01817735285981,
+    "lowest_val_mae": 57.95170936584473,
+    "lowest_step": 1000
+   },
+   "1e-3": {
+    "val_mae": 82.06386653052436,
+    "val_rmse": 145.69607863119373,
+    "lowest_val_mae": 63.72310860951742,
+    "lowest_step": 1000
+   }
+  },
+  "first_rule_pick": "3e-4"
+ },
+ "mnv3": {
+  "lr": "3e-4",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 118.49118330213759,
+    "val_rmse": 161.58688892040286,
+    "lowest_val_mae": 95.1575439453125,
+    "lowest_step": 1250
+   },
+   "1e-4": {
+    "val_mae": 89.53000253041586,
+    "val_rmse": 131.32866557004016,
+    "lowest_val_mae": 78.21085116068522,
+    "lowest_step": 750
+   },
+   "3e-4": {
+    "val_mae": 80.8546770731608,
+    "val_rmse": 131.98157183088486,
+    "lowest_val_mae": 63.82494824727376,
+    "lowest_step": 1000
+   },
+   "1e-3": {
+    "val_mae": 86.18292513953315,
+    "val_rmse": 165.04738715011524,
+    "lowest_val_mae": 82.33139737447102,
+    "lowest_step": 750
+   }
+  },
+  "first_rule_pick": "3e-4"
+ },
+ "effb0": {
+  "lr": "1e-3",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 147.4785096910265,
+    "val_rmse": 186.42194167379728,
+    "lowest_val_mae": 96.48127886454265,
+    "lowest_step": 1250
+   },
+   "1e-4": {
+    "val_mae": 111.53036600748698,
+    "val_rmse": 161.48774727839054,
+    "lowest_val_mae": 80.95178750356038,
+    "lowest_step": 1000
+   },
+   "3e-4": {
+    "val_mae": 97.17221976386175,
+    "val_rmse": 172.2880246744678,
+    "lowest_val_mae": 69.39881108601888,
+    "lowest_step": 1500
+   },
+   "1e-3": {
+    "val_mae": 85.16857073042128,
+    "val_rmse": 163.86534573090887,
+    "lowest_val_mae": 74.13014799753824,
+    "lowest_step": 1000
+   }
+  },
+  "first_rule_pick": "3e-4"
+ },
+ "mnv4": {
+  "lr": "3e-4",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 108.28930019802517,
+    "val_rmse": 144.5558210101669,
+    "lowest_val_mae": 83.5216859181722,
+    "lowest_step": 1250
+   },
+   "1e-4": {
+    "val_mae": 80.50882830089994,
+    "val_rmse": 119.9443605786838,
+    "lowest_val_mae": 75.71341002782187,
+    "lowest_step": 1750
+   },
+   "3e-4": {
+    "val_mae": 78.78906934526232,
+    "val_rmse": 132.10601161113834,
+    "lowest_val_mae": 68.81895268758139,
+    "lowest_step": 1750
+   },
+   "1e-3": {
+    "val_mae": 89.67551913791233,
+    "val_rmse": 159.49654619805654,
+    "lowest_val_mae": 78.11270961761474,
+    "lowest_step": 1750
+   }
+  },
+  "first_rule_pick": "3e-4"
+ },
+ "mvit_xs": {
+  "lr": "3e-4",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 108.35221015082465,
+    "val_rmse": 152.09145574347082,
+    "lowest_val_mae": 87.20230814615886,
+    "lowest_step": 1250
+   },
+   "1e-4": {
+    "val_mae": 114.62254299587674,
+    "val_rmse": 174.48828202806544,
+    "lowest_val_mae": 105.55483970642089,
+    "lowest_step": 1000
+   },
+   "3e-4": {
+    "val_mae": 92.43135950300429,
+    "val_rmse": 170.82829211350597,
+    "lowest_val_mae": 73.85048700968424,
+    "lowest_step": 1000
+   },
+   "1e-3": {
+    "val_mae": 92.9162552303738,
+    "val_rmse": 191.45471057385177,
+    "lowest_val_mae": 74.18952318827311,
+    "lowest_step": 500
+   }
+  },
+  "first_rule_pick": "3e-4"
+ },
+ "mvit_s": {
+  "lr": "3e-5",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 88.1466433207194,
+    "val_rmse": 125.35431361276521,
+    "lowest_val_mae": 66.38728065490723,
+    "lowest_step": 1250
+   },
+   "1e-4": {
+    "val_mae": 97.38369335598416,
+    "val_rmse": 153.94046222337784,
+    "lowest_val_mae": 92.42602183024088,
+    "lowest_step": 1750
+   },
+   "3e-4": {
+    "val_mae": 97.57256815168593,
+    "val_rmse": 179.40356879072283,
+    "lowest_val_mae": 74.20813649495443,
+    "lowest_step": 500
+   },
+   "1e-3": {
+    "val_mae": 100.44085502624512,
+    "val_rmse": 189.64913376928862,
+    "lowest_val_mae": 95.47562497456869,
+    "lowest_step": 2000
+   }
+  },
+  "first_rule_pick": "3e-5"
+ },
+ "evit_b1": {
+  "lr": "1e-4",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 87.61882404751248,
+    "val_rmse": 127.47985927981671,
+    "lowest_val_mae": 82.9438954671224,
+    "lowest_step": 1500
+   },
+   "1e-4": {
+    "val_mae": 70.11182060241698,
+    "val_rmse": 119.9800206459572,
+    "lowest_val_mae": 67.90567862192789,
+    "lowest_step": 1500
+   },
+   "3e-4": {
+    "val_mae": 85.42608066134983,
+    "val_rmse": 155.83331738694577,
+    "lowest_val_mae": 73.94975916544597,
+    "lowest_step": 1500
+   },
+   "1e-3": {
+    "val_mae": 82.13375089433458,
+    "val_rmse": 159.16158897367384,
+    "lowest_val_mae": 76.07667598724365,
+    "lowest_step": 1750
+   }
+  },
+  "first_rule_pick": "1e-4"
+ },
+ "fastvit": {
+  "lr": "1e-3",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 116.40922771030002,
+    "val_rmse": 181.1172834511971,
+    "lowest_val_mae": 101.88933652242025,
+    "lowest_step": 500
+   },
+   "1e-4": {
+    "val_mae": 79.4457720650567,
+    "val_rmse": 121.19036281562934,
+    "lowest_val_mae": 78.1149429957072,
+    "lowest_step": 1750
+   },
+   "3e-4": {
+    "val_mae": 89.02333056132,
+    "val_rmse": 162.8888993774227,
+    "lowest_val_mae": 71.8170669555664,
+    "lowest_step": 1000
+   },
+   "1e-3": {
+    "val_mae": 76.66064503987631,
+    "val_rmse": 144.16376652683638,
+    "lowest_val_mae": 68.61621551513672,
+    "lowest_step": 1750
+   }
+  },
+  "first_rule_pick": "1e-3"
+ },
+ "vgg19": {
+  "lr": "3e-5",
+  "candidates": {
+   "3e-5": {
+    "val_mae": 78.54770723978679,
+    "val_rmse": 154.2055159618956,
+    "lowest_val_mae": 72.98613077799479,
+    "lowest_step": 2000
+   },
+   "1e-4": {
+    "val_mae": 94.05224738650851,
+    "val_rmse": 189.96654496433192,
+    "lowest_val_mae": 78.25152104695638,
+    "lowest_step": 2000
+   },
+   "3e-4": {
+    "val_mae": 93.0814256032308,
+    "val_rmse": 187.97031440916498,
+    "lowest_val_mae": 77.10636367797852,
+    "lowest_step": 1750
+   },
+   "1e-3": {
+    "val_mae": NaN,
+    "val_rmse": NaN,
+    "lowest_val_mae": Infinity,
+    "lowest_step": -1
+   }
+  },
+  "first_rule_pick": "3e-5"
+ }
+}

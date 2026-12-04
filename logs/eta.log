@@ -1,0 +1,28 @@
+now Sun 18:58
+measured minutes per step:
+   eval  sha  effb0     17.7
+   eval  sha  mnv2      13.2
+   eval  sha  mnv3      13.7
+   eval  sha  mnv4       9.8
+   eval  sha  mvit_xs   30.6
+   train sha  effb0     27.8
+   train sha  mnv2      21.4
+   train sha  mnv3      17.1
+   train sha  mnv4      12.5
+   train sha  mvit_xs   35.1
+phase                               done  todo    hours  expected end
+learning-rate checks                  32     0        -  finished
+VGG-19, seed 0                         4     4      4.8  Mon 16 Nov 10:19  (4 step(s) estimated, not measured)
+eight backbones, seed 0, Part B        1     8      3.8  Mon 16 Nov 05:05  (8 step(s) estimated, not measured)
+eight backbones, seed 0, Part A       10    14      6.7  Mon 16 Nov 05:30  (14 step(s) estimated, not measured)
+cost measurements                      0     1      0.8  Mon 16 Nov 11:04  (1 step(s) estimated, not measured)
+eight backbones, seed 1, Part A        0    24     10.0  Tue 17 Nov 00:56  (14 step(s) estimated, not measured)
+eight backbones, seed 1, Part B        0     8      3.8  Tue 17 Nov 00:31  (8 step(s) estimated, not measured)
+eight backbones, seed 2, Part A        0    24     10.0  Tue 17 Nov 14:48  (14 step(s) estimated, not measured)
+eight backbones, seed 2, Part B        0     8      3.8  Tue 17 Nov 14:22  (8 step(s) estimated, not measured)
+full-length learning-rate check        0     5      2.6  Tue 17 Nov 17:25  (2 step(s) estimated, not measured)
+decoder width 64                       0     6      2.0  Tue 17 Nov 19:26  (3 step(s) estimated, not measured)
+VGG-19, seed 1                         0     4      4.8  Wed 18 Nov 00:15  (4 step(s) estimated, not measured)
+VGG-19, seed 2                         0     4      4.8  Wed 18 Nov 05:04  (4 step(s) estimated, not measured)
+queue ends about Wed 18 Nov 05:04 (the step that is running now is counted in full)
+exit 0 

@@ -1,0 +1,8 @@
+dataset shb: 716 images
+  test           316 images     39208 heads  count min 9 median 93 mean 124.1 max 539
+  train          360 images     44193 heads  count min 12 median 99 mean 122.8 max 578
+  val             40 images      5087 heads  count min 20 median 103 mean 127.2 max 415
+  distinct sizes 1; most common [((1024, 768), 716)]
+  min side 768, max side 1024; images with a side below 384: 0; resized 0
+  colour modes {'RGB': 716}
+  head points outside the image: 216 of 88488

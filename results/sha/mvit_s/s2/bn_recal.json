@@ -1,0 +1,19 @@
+{
+ "run": "sha\\mvit_s\\s2",
+ "stored": {
+  "val_mae": 82.37735576629639,
+  "test_mae": 80.55605123331259,
+  "test_bias": 19.40735290862702
+ },
+ "crops": {
+  "val_mae": 81.3333371480306,
+  "test_mae": 80.79229375818274,
+  "test_bias": 21.364198286454755
+ },
+ "images": {
+  "val_mae": 130.99383659362792,
+  "test_mae": 160.58556588141474,
+  "test_bias": 142.6784836066948
+ },
+ "stored_matches_reported": true
+}

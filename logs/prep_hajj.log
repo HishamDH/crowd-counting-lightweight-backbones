@@ -1,0 +1,22 @@
+>> unpack.py hajjv2
+extracting <project>\_data\hajjv2\HAJJv2.Dataset.rar
+hajjv2 unpacked: 37 files
+>> prepare_data.py hajj <project>\_data\hajjv2\x
+Traceback (most recent call last):
+  File "<project>\code\prepare_data.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\prepare_data.py", line 122, in main
+    for rid, f, pts, split, extra in readers(name, src):
+                                     ~~~~~~~^^^^^^^^^^^
+  File "<project>\code\prepare_data.py", line 100, in readers
+    cap = cv2.VideoCapture(videos[vid.lower()])
+                           ~~~~~~^^^^^^^^^^^^^
+KeyError: 'training_2'
+STEP FAILED
+>> unpack.py hajjv2
+hajjv2 already unpacked
+>> prepare_data.py hajj <project>\_data\hajjv2\x
+200 images
+DONE hajj {'test': 383} heads {'test': 122389} count range 56..1800 resized 0 duplicates 0 min side 576
+PREP DONE hajjv2

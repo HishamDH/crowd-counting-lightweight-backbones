@@ -1,0 +1,10 @@
+dataset jhu: 4372 images
+  official_val   500 images    148504 heads  count min 2 median 94 mean 297.0 max 5929
+  test          1600 images    521859 heads  count min 0 median 117 mean 326.2 max 9059
+  train         2045 images    771121 heads  count min 0 median 111 mean 377.1 max 25791
+  val            227 images     73521 heads  count min 1 median 113 mean 323.9 max 6242
+  distinct sizes 2250; most common [((2048, 1365), 191), ((1920, 1080), 107), ((2048, 1536), 80), ((1200, 800), 69)]
+  min side 107, max side 2048; images with a side below 384: 620; resized 690
+  colour modes {'RGB': 4348, 'L': 24}
+  head points outside the image: 490 of 1515005
+  weather: {0: 3858, 1: 168, 2: 145, 3: 201}

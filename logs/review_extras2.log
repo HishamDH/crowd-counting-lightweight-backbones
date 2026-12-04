@@ -1,0 +1,28 @@
+>> train sha fastvit 0 long30k
+device cuda NVIDIA GeForce RTX 5080 | train 270 | val 30 | parameters 3.33M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step   1500  loss    87.241  val MAE  105.75 RMSE  192.55  best  105.75 @1500  (54s)
+  step   3000  loss    58.394  val MAE  113.00 RMSE  203.57  best  105.75 @1500  (104s)
+  step   4500  loss    46.437  val MAE   93.04 RMSE  203.62  best   93.04 @4500  (152s)
+  step   6000  loss    39.381  val MAE   92.94 RMSE  190.92  best   92.94 @6000  (201s)
+  step   7500  loss    34.802  val MAE   99.10 RMSE  180.21  best   92.94 @6000  (249s)
+  step   9000  loss    30.657  val MAE   93.41 RMSE  178.52  best   92.94 @6000  (298s)
+  step  10500  loss    27.650  val MAE   82.46 RMSE  165.30  best   82.46 @10500  (346s)
+  step  12000  loss    25.262  val MAE   84.45 RMSE  177.32  best   82.46 @10500  (395s)
+  step  13500  loss    23.237  val MAE   89.98 RMSE  193.32  best   82.46 @10500  (443s)
+  step  15000  loss    21.251  val MAE   84.84 RMSE  169.41  best   82.46 @10500  (491s)
+  step  16500  loss    19.454  val MAE   86.67 RMSE  181.82  best   82.46 @10500  (540s)
+  step  18000  loss    18.337  val MAE   90.67 RMSE  188.30  best   82.46 @10500  (588s)
+  step  19500  loss    16.887  val MAE   85.67 RMSE  182.67  best   82.46 @10500  (636s)
+  step  21000  loss    16.045  val MAE   88.22 RMSE  187.16  best   82.46 @10500  (684s)
+  step  22500  loss    15.074  val MAE   85.92 RMSE  181.00  best   82.46 @10500  (733s)
+  step  24000  loss    14.658  val MAE   85.22 RMSE  179.10  best   82.46 @10500  (781s)
+  step  25500  loss    14.080  val MAE   86.80 RMSE  179.86  best   82.46 @10500  (829s)
+  step  27000  loss    13.635  val MAE   87.31 RMSE  182.72  best   82.46 @10500  (878s)
+  step  28500  loss    13.421  val MAE   87.16 RMSE  181.56  best   82.46 @10500  (926s)
+  step  30000  loss    13.387  val MAE   86.50 RMSE  179.65  best   82.46 @10500  (974s)
+DONE <project>\results\sha\fastvit_long30k\s0  final val MAE 86.50 | lowest val MAE 82.46 at step 10500  (16.2 min)
+>> test <project>\results\sha\fastvit_long30k\s0
+sha\fastvit_long30k\s0 -> sha   MAE   71.43 RMSE  120.86 (182 images)
+REVIEW EXTRAS DONE

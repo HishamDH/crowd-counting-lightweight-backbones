@@ -1,0 +1,83 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+W1115 01:43:16.678000 19852 Lib\site-packages\torch\utils\flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+<project>\code\efficiency.py:144: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(dep, x_cpu, f32, input_names=['image'], output_names=['density'], opset_version=17, dynamo=False)
+mnv2 {"name": "MobileNetV2", "family": "CNN", "parameters": 1942145, "parameters_training": 1942145, "backbone_parameters": 1811712, "errors": {}, "gmacs": 10.402, "onnx_fp32_mb": 7.385, "mae_onnx_fp32": 68.401, "onnx_int8_mb": 2.237, "mae_onnx_int8": 68.332}
+   cpu_fp32_1t     155.6 ms
+   cpu_fp32_4t      67.9 ms
+   cpu_int8_1t      97.4 ms
+   cpu_int8_4t      30.1 ms
+WARNING:timm.models._builder:Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+mnv3 {"name": "MobileNetV3-L", "family": "CNN", "parameters": 3187377, "parameters_training": 3187377, "backbone_parameters": 2971952, "errors": {}, "gmacs": 8.473, "onnx_fp32_mb": 12.147, "mae_onnx_fp32": 56.863, "onnx_int8_mb": 3.545, "mae_onnx_int8": 55.813}
+   cpu_fp32_1t     126.8 ms
+   cpu_fp32_4t      45.6 ms
+   cpu_int8_1t     108.8 ms
+   cpu_int8_4t      45.8 ms
+WARNING:timm.models._builder:Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+effb0 {"name": "EfficientNet-B0", "family": "CNN", "parameters": 3728893, "parameters_training": 3728893, "backbone_parameters": 3595388, "errors": {}, "gmacs": 13.087, "onnx_fp32_mb": 14.209, "mae_onnx_fp32": 60.706, "onnx_int8_mb": 4.379, "mae_onnx_int8": 61.499}
+   cpu_fp32_1t     282.5 ms
+   cpu_fp32_4t     114.5 ms
+   cpu_int8_1t     256.9 ms
+   cpu_int8_4t      91.5 ms
+WARNING:timm.models._builder:Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+mnv4 {"name": "MobileNetV4-S", "family": "CNN", "parameters": 1478113, "parameters_training": 1478113, "backbone_parameters": 1261664, "errors": {}, "gmacs": 7.621, "onnx_fp32_mb": 5.616, "mae_onnx_fp32": 84.998, "onnx_int8_mb": 1.717, "mae_onnx_int8": 85.043}
+   cpu_fp32_1t     105.1 ms
+   cpu_fp32_4t      28.3 ms
+   cpu_int8_1t      53.3 ms
+   cpu_int8_4t      16.5 ms
+<coursework folder>\MSCS824_AI_Project\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\timm\models\mobilevit.py:248: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  new_h, new_w = math.ceil(H / patch_h) * patch_h, math.ceil(W / patch_w) * patch_w
+<coursework folder>\MSCS824_AI_Project\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\timm\models\mobilevit.py:252: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if new_h != H or new_w != W:
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_2.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.3.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.transformer.3.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_3.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'model.backbone.stages_4.1.norm.weight' with rank 1
+mvit_xs {"name": "MobileViT-XS", "family": "Hybrid", "parameters": 2073521, "parameters_training": 2073521, "backbone_parameters": 1932848, "errors": {}, "gmacs": 23.542, "onnx_fp32_mb": 8.048, "mae_onnx_fp32": 86.225, "onnx_int8_mb": 2.862, "mae_onnx_int8": 86.325}
+   cpu_fp32_1t     989.7 ms
+   cpu_fp32_4t     491.1 ms
+   cpu_int8_1t    1288.8 ms
+   cpu_int8_4t     469.0 ms
+mvit_s {"name": "MobileViT-S", "family": "Hybrid", "parameters": 5121313, "parameters_training": 5121313, "backbone_parameters": 4937632, "errors": {"onnx_int8": "Fail('[ONNXRuntimeError] : 1 : FAIL : bad allocation')"}, "gmacs": 45.674, "onnx_fp32_mb": 19.667, "mae_onnx_fp32": 86.203}
+   cpu_fp32_1t    1287.3 ms
+   cpu_fp32_4t     561.0 ms
+<coursework folder>\MSCS824_AI_Project\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\jit_utils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\constant_fold.cpp:180.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+<coursework folder>\MSCS824_AI_Project\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\utils.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\constant_fold.cpp:180.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+<coursework folder>\MSCS824_AI_Project\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\torch\onnx\_internal\torchscript_exporter\utils.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\jit\passes\onnx\constant_fold.cpp:180.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+evit_b1 {"name": "EfficientViT-B1", "family": "Hybrid", "parameters": 4774369, "parameters_training": 4774369, "backbone_parameters": 4643936, "errors": {}, "gmacs": 17.301, "onnx_fp32_mb": 18.388, "mae_onnx_fp32": 84.242, "onnx_int8_mb": 5.408, "mae_onnx_int8": 82.392}
+   cpu_fp32_1t     242.7 ms
+   cpu_fp32_4t     106.1 ms
+   cpu_int8_1t     230.0 ms
+   cpu_int8_4t     133.8 ms
+fastvit {"name": "FastViT-T8", "family": "Hybrid", "parameters": 3303921, "parameters_training": 3331041, "backbone_parameters": 3144816, "errors": {}, "gmacs": 18.345, "onnx_fp32_mb": 12.648, "mae_onnx_fp32": 87.392, "onnx_int8_mb": 3.613, "mae_onnx_int8": 87.352}
+   cpu_fp32_1t     278.3 ms
+   cpu_fp32_4t      89.9 ms
+   cpu_int8_1t     617.1 ms
+   cpu_int8_4t     250.0 ms
+vgg19 {"name": "VGG-19", "family": "CNN", "parameters": 20294081, "parameters_training": 20294081, "backbone_parameters": 20024384, "errors": {}, "gmacs": 615.047, "onnx_fp32_mb": 77.422, "mae_onnx_fp32": 86.063, "onnx_int8_mb": 19.52, "mae_onnx_int8": 86.047}
+   cpu_fp32_1t    5156.2 ms
+   cpu_fp32_4t    1846.9 ms
+   cpu_int8_1t    1525.4 ms
+   cpu_int8_4t     492.6 ms
+EFFICIENCY DONE

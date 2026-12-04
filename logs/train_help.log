@@ -1,0 +1,30 @@
+usage: train.py [-h] --data DATA
+                --model {mnv2,mnv3,effb0,mnv4,mvit_xs,mvit_s,evit_b1,fastvit,vgg19}
+                [--seed SEED] [--lr LR] [--wd WD] [--bs BS] [--steps STEPS]
+                [--warmup WARMUP] [--val-every VAL_EVERY] [--loss {bayes,mse}]
+                [--aug {std,robust}] [--width WIDTH] [--scratch] [--freeze-bn]
+                [--tag TAG] [--no-ckpt] [--trace-test] [--cpu]
+
+options:
+  -h, --help            show this help message and exit
+  --data DATA
+  --model {mnv2,mnv3,effb0,mnv4,mvit_xs,mvit_s,evit_b1,fastvit,vgg19}
+  --seed SEED
+  --lr LR
+  --wd WD
+  --bs BS
+  --steps STEPS
+  --warmup WARMUP
+  --val-every VAL_EVERY
+  --loss {bayes,mse}
+  --aug {std,robust}
+  --width WIDTH
+  --scratch
+  --freeze-bn           sensitivity run: the backbone keeps its pretrained
+                        batch-normalisation statistics
+  --tag TAG
+  --no-ckpt             do not keep the weights (learning-rate checks)
+  --trace-test          also record the test predictions at every validation
+                        step (analysis only)
+  --cpu
+exit 0 

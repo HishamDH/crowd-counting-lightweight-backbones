@@ -1,0 +1,19 @@
+{
+ "run": "sha\\fastvit\\s4",
+ "stored": {
+  "val_mae": 76.67556037902833,
+  "test_mae": 68.81117206615406,
+  "test_bias": -12.475406017932263
+ },
+ "crops": {
+  "val_mae": 77.2093739827474,
+  "test_mae": 68.97832300374796,
+  "test_bias": -12.175126673101069
+ },
+ "images": {
+  "val_mae": 81.74413274129232,
+  "test_mae": 83.84361082642943,
+  "test_bias": 40.733345115577784
+ },
+ "stored_matches_reported": true
+}

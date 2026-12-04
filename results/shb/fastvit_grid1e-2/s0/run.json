@@ -1,0 +1,42 @@
+{
+ "data": "shb",
+ "model": "fastvit",
+ "tag": "grid1e-2",
+ "seed": 0,
+ "args": {
+  "data": "shb",
+  "model": "fastvit",
+  "seed": 0,
+  "lr": 0.01,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 10000,
+  "warmup": 300,
+  "val_every": 500,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "freeze_bn": false,
+  "tag": "grid1e-2",
+  "no_ckpt": false,
+  "trace_test": true,
+  "cpu": false
+ },
+ "diverged": true,
+ "diverged_at_step": 686,
+ "history": [
+  {
+   "step": 500,
+   "train_loss": 21.266306086063384,
+   "val_mae": 122.10954318046569,
+   "val_rmse": 158.1665949982511,
+   "seconds": 25.8074369430542,
+   "test_mae": 119.02220064477075,
+   "test_rmse": 152.39365197311992
+  }
+ ],
+ "best_val_mae": NaN,
+ "final_val_mae": NaN,
+ "train_seconds": 37.27622652053833
+}

@@ -1,0 +1,16 @@
+{
+ "run": "shb\\mvit_xs\\s1",
+ "steps": 1000,
+ "lr": 1e-05,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "completed_steps": 1000,
+ "val_mae_before": 14.04988112449646,
+ "test_mae_before": 15.97467038299464,
+ "val_mae": 27.612001800537108,
+ "test_mae": 24.4955561040323,
+ "test_bias": -24.397086695779727,
+ "final_loss": 3.737484765648842,
+ "seconds": 52.59443712234497
+}

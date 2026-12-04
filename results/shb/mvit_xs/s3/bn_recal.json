@@ -1,0 +1,19 @@
+{
+ "run": "shb\\mvit_xs\\s3",
+ "stored": {
+  "val_mae": 12.376538419723511,
+  "test_mae": 16.568726293648346,
+  "test_bias": -3.83303734773322
+ },
+ "crops": {
+  "val_mae": 12.580935883522034,
+  "test_mae": 17.513951052593278,
+  "test_bias": 2.0243947671938547
+ },
+ "images": {
+  "val_mae": 12.408979225158692,
+  "test_mae": 17.794076453281356,
+  "test_bias": 3.2912180529365056
+ },
+ "stored_matches_reported": true
+}

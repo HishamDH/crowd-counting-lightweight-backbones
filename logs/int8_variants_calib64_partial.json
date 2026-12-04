@@ -1,0 +1,122 @@
+{
+ "models": {
+  "mnv2": {
+   "percentile": {
+    "mae": 11.805301319194745,
+    "cpu_4t": {
+     "median_ms": 10.915350052528083,
+     "p10_ms": 10.236869985237718,
+     "p90_ms": 12.542100064456465,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 11.601150256168994,
+    "cpu_4t": {
+     "median_ms": 13.23475013487041,
+     "p10_ms": 12.667680089361966,
+     "p90_ms": 13.751309993676841,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "mnv3": {
+   "percentile": {
+    "mae": 33.316127221795576,
+    "cpu_4t": {
+     "median_ms": 17.436400055885315,
+     "p10_ms": 16.88766006845981,
+     "p90_ms": 19.441250036470592,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 33.494730191894725,
+    "cpu_4t": {
+     "median_ms": 18.63205002155155,
+     "p10_ms": 17.65311995986849,
+     "p90_ms": 22.757659992203116,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "effb0": {
+   "percentile": {
+    "mae": 23.166682786579372,
+    "cpu_4t": {
+     "median_ms": 38.68515009526163,
+     "p10_ms": 37.654339987784624,
+     "p90_ms": 41.99437985662371,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 22.569263325461858,
+    "cpu_4t": {
+     "median_ms": 41.536300093866885,
+     "p10_ms": 40.66677999217063,
+     "p90_ms": 45.23654989898205,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "mnv4": {
+   "percentile": {
+    "mae": 19.061171401905106,
+    "cpu_4t": {
+     "median_ms": 6.601349916309118,
+     "p10_ms": 6.476749991998076,
+     "p90_ms": 6.770159979350865,
+     "runs": 30
+    },
+    "excluded_nodes": []
+   },
+   "percentile_fp_ends": {
+    "mae": 18.82900883578047,
+    "cpu_4t": {
+     "median_ms": 9.443300077691674,
+     "p10_ms": 8.47810988780111,
+     "p90_ms": 12.639220035634935,
+     "runs": 30
+    },
+    "excluded_nodes": [
+     "/model/backbone/conv_stem/Conv",
+     "/model/head/Conv"
+    ]
+   }
+  },
+  "mvit_xs": {
+   "percentile": {
+    "error": "Fail(\"[ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running MatMul node. Name:'/model/backbone/stages_2/stages_2.1/transformer/transformer.1/attn/MatMul' Status Message: N:\\\\_work\\\\1\\\\s\\\\onnxruntime\\\\core\\\\framework\\\\bfc_arena.cc:360 onnxruntime::BFCArena::AllocateRawInternal Failed to allocate memory for requested buffer of size 603979776\\n\")"
+   },
+   "percentile_fp_ends": {
+    "error": "RuntimeException(\"[ONNXRuntimeError] : 6 : RUNTIME_EXCEPTION : Non-zero status code returned while running Softmax node. Name:'/model/backbone/stages_2/stages_2.1/transformer/transformer.1/attn/Softmax' Status Message: bad allocation\")"
+   }
+  },
+  "mvit_s": {
+   "percentile": {
+    "error": "Fail(\"[ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Conv node. Name:'/model/backbone/stages_2/stages_2.0/conv1_1x1/conv/Conv' Status Message: N:\\\\_work\\\\1\\\\s\\\\onnxruntime\\\\core\\\\framework\\\\bfc_arena.cc:360 onnxruntime::BFCArena::AllocateRawInternal Failed to allocate memory for requested buffer of size 50331648\\n\")"
+   },
+   "percentile_fp_ends": {
+    "error": "Fail(\"[ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Sigmoid node. Name:'/model/backbone/stages_1/stages_1.1/conv1_1x1/bn/act/Sigmoid' Status Message: N:\\\\_work\\\\1\\\\s\\\\onnxruntime\\\\core\\\\framework\\\\bfc_arena.cc:360 onnxruntime::BFCArena::AllocateRawInternal Failed to allocate memory for requested buffer of size 50331648\\n\")"
+   }
+  }
+ },
+ "n_test_frames": 316,
+ "n_calibration_frames": 64
+}

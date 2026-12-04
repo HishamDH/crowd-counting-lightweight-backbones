@@ -1,0 +1,11 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 1.48M
+  step    500  loss    31.282  val MAE  125.22 RMSE  160.61  best  125.22 @500  (86s)
+  step   1000  loss    17.132  val MAE  126.41 RMSE  161.55  best  125.22 @500  (169s)
+  step   1500  loss    16.798  val MAE  116.68 RMSE  152.88  best  116.68 @1500  (248s)
+  step   2000  loss    15.716  val MAE  124.98 RMSE  160.36  best  116.68 @1500  (325s)
+  step   2500  loss    15.614  val MAE  125.47 RMSE  160.78  best  116.68 @1500  (476s)
+  step   3000  loss    15.680  val MAE  126.02 RMSE  161.26  best  116.68 @1500  (670s)
+  step   3188  the loss is not finite: run stopped as diverged
+DONE <project>\results\shb\mnv4_diagfbn_bf16\s0  DIVERGED at step 3188

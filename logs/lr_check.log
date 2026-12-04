@@ -1,0 +1,571 @@
+
+>> train.py --data sha --model mnv2 --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.94M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   183.940  val MAE  257.31 RMSE  326.73  best  257.31 @250  (46s)
+  step    500  loss   126.978  val MAE  164.39 RMSE  210.11  best  164.39 @500  (73s)
+  step    750  loss   110.182  val MAE  157.75 RMSE  185.49  best  157.75 @750  (101s)
+  step   1000  loss   108.084  val MAE  129.52 RMSE  183.58  best  129.52 @1000  (129s)
+  step   1250  loss   103.853  val MAE   99.83 RMSE  167.88  best   99.83 @1250  (156s)
+  step   1500  loss   102.143  val MAE  137.10 RMSE  171.56  best   99.83 @1250  (185s)
+  step   1750  loss    98.176  val MAE  139.39 RMSE  170.28  best   99.83 @1250  (213s)
+  step   2000  loss   100.150  val MAE  152.13 RMSE  182.34  best   99.83 @1250  (242s)
+DONE <project>\results\sha\mnv2_lr3e-5\s0  best val MAE 99.83 at step 1250  (4.0 min)
+
+>> train.py --data sha --model mnv2 --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.94M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   160.903  val MAE  187.87 RMSE  216.90  best  187.87 @250  (42s)
+  step    500  loss   106.493  val MAE  128.81 RMSE  164.34  best  128.81 @500  (70s)
+  step    750  loss    94.752  val MAE   83.45 RMSE  135.97  best   83.45 @750  (103s)
+  step   1000  loss    93.489  val MAE   92.12 RMSE  160.04  best   83.45 @750  (135s)
+  step   1250  loss    88.723  val MAE   92.84 RMSE  173.37  best   83.45 @750  (163s)
+  step   1500  loss    86.122  val MAE   89.12 RMSE  139.76  best   83.45 @750  (190s)
+  step   1750  loss    81.767  val MAE   89.40 RMSE  138.01  best   83.45 @750  (217s)
+  step   2000  loss    84.059  val MAE  103.79 RMSE  151.35  best   83.45 @750  (244s)
+DONE <project>\results\sha\mnv2_lr1e-4\s0  best val MAE 83.45 at step 750  (4.1 min)
+
+>> train.py --data sha --model mnv2 --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.94M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   142.103  val MAE  105.56 RMSE  143.53  best  105.56 @250  (40s)
+  step    500  loss    96.716  val MAE  112.44 RMSE  152.08  best  105.56 @250  (68s)
+  step    750  loss    85.861  val MAE   88.09 RMSE  148.04  best   88.09 @750  (96s)
+  step   1000  loss    85.613  val MAE   57.95 RMSE   78.11  best   57.95 @1000  (123s)
+  step   1250  loss    80.106  val MAE   76.92 RMSE  137.41  best   57.95 @1000  (153s)
+  step   1500  loss    74.387  val MAE   62.86 RMSE  102.90  best   57.95 @1000  (181s)
+  step   1750  loss    69.520  val MAE   72.27 RMSE  111.95  best   57.95 @1000  (209s)
+  step   2000  loss    70.745  val MAE   94.79 RMSE  136.20  best   57.95 @1000  (238s)
+DONE <project>\results\sha\mnv2_lr3e-4\s0  best val MAE 57.95 at step 1000  (4.0 min)
+
+>> train.py --data sha --model mnv3 --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.19M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   184.257  val MAE  270.57 RMSE  348.00  best  270.57 @250  (39s)
+  step    500  loss   121.893  val MAE  133.90 RMSE  173.02  best  133.90 @500  (62s)
+  step    750  loss   104.410  val MAE  117.89 RMSE  155.58  best  117.89 @750  (86s)
+  step   1000  loss   102.629  val MAE  111.21 RMSE  169.28  best  111.21 @1000  (110s)
+  step   1250  loss    98.788  val MAE   95.16 RMSE  150.87  best   95.16 @1250  (133s)
+  step   1500  loss    96.440  val MAE  111.52 RMSE  157.63  best   95.16 @1250  (155s)
+  step   1750  loss    92.306  val MAE  116.14 RMSE  156.05  best   95.16 @1250  (177s)
+  step   2000  loss    95.135  val MAE  127.81 RMSE  171.09  best   95.16 @1250  (200s)
+DONE <project>\results\sha\mnv3_lr3e-5\s0  best val MAE 95.16 at step 1250  (3.3 min)
+
+>> train.py --data sha --model mnv3 --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.19M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   160.615  val MAE  170.80 RMSE  209.24  best  170.80 @250  (37s)
+  step    500  loss   101.857  val MAE  106.09 RMSE  141.92  best  106.09 @500  (59s)
+  step    750  loss    89.969  val MAE   78.21 RMSE  128.29  best   78.21 @750  (80s)
+  step   1000  loss    88.710  val MAE   85.13 RMSE  166.17  best   78.21 @750  (102s)
+  step   1250  loss    84.029  val MAE   81.08 RMSE  139.07  best   78.21 @750  (124s)
+  step   1500  loss    80.895  val MAE   81.01 RMSE  117.23  best   78.21 @750  (145s)
+  step   1750  loss    76.391  val MAE   86.51 RMSE  126.92  best   78.21 @750  (167s)
+  step   2000  loss    78.993  val MAE  101.07 RMSE  149.84  best   78.21 @750  (188s)
+DONE <project>\results\sha\mnv3_lr1e-4\s0  best val MAE 78.21 at step 750  (3.1 min)
+
+>> train.py --data sha --model mnv3 --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.19M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   139.275  val MAE   91.32 RMSE  142.61  best   91.32 @250  (36s)
+  step    500  loss    93.180  val MAE   91.13 RMSE  136.46  best   91.13 @500  (57s)
+  step    750  loss    82.233  val MAE   92.44 RMSE  148.85  best   91.13 @500  (79s)
+  step   1000  loss    81.538  val MAE   63.82 RMSE   98.82  best   63.82 @1000  (101s)
+  step   1250  loss    73.732  val MAE   83.26 RMSE  143.78  best   63.82 @1000  (122s)
+  step   1500  loss    64.911  val MAE   78.90 RMSE  142.66  best   63.82 @1000  (144s)
+  step   1750  loss    59.438  val MAE   79.45 RMSE  127.52  best   63.82 @1000  (166s)
+  step   2000  loss    60.548  val MAE   84.21 RMSE  125.76  best   63.82 @1000  (187s)
+DONE <project>\results\sha\mnv3_lr3e-4\s0  best val MAE 63.82 at step 1000  (3.1 min)
+
+>> train.py --data sha --model effb0 --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.73M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   173.965  val MAE  227.84 RMSE  282.99  best  227.84 @250  (48s)
+  step    500  loss   113.763  val MAE  143.33 RMSE  173.81  best  143.33 @500  (80s)
+  step    750  loss   101.506  val MAE  139.31 RMSE  169.54  best  139.31 @750  (113s)
+  step   1000  loss   100.153  val MAE  110.69 RMSE  164.57  best  110.69 @1000  (146s)
+  step   1250  loss    96.006  val MAE   96.48 RMSE  143.58  best   96.48 @1250  (179s)
+  step   1500  loss    93.702  val MAE  137.34 RMSE  175.55  best   96.48 @1250  (212s)
+  step   1750  loss    89.538  val MAE  141.85 RMSE  180.73  best   96.48 @1250  (244s)
+  step   2000  loss    92.346  val MAE  163.24 RMSE  202.98  best   96.48 @1250  (277s)
+DONE <project>\results\sha\effb0_lr3e-5\s0  best val MAE 96.48 at step 1250  (4.6 min)
+
+>> train.py --data sha --model effb0 --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.73M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   150.142  val MAE  149.80 RMSE  184.58  best  149.80 @250  (49s)
+  step    500  loss    99.215  val MAE  110.62 RMSE  150.62  best  110.62 @500  (82s)
+  step    750  loss    87.799  val MAE   95.49 RMSE  139.88  best   95.49 @750  (115s)
+  step   1000  loss    86.367  val MAE   80.95 RMSE  164.61  best   80.95 @1000  (147s)
+  step   1250  loss    81.701  val MAE   81.90 RMSE  138.41  best   80.95 @1000  (180s)
+  step   1500  loss    78.186  val MAE   96.73 RMSE  140.42  best   80.95 @1000  (213s)
+  step   1750  loss    73.709  val MAE  106.79 RMSE  155.65  best   80.95 @1000  (246s)
+  step   2000  loss    76.169  val MAE  131.07 RMSE  188.40  best   80.95 @1000  (278s)
+DONE <project>\results\sha\effb0_lr1e-4\s0  best val MAE 80.95 at step 1000  (4.6 min)
+
+>> train.py --data sha --model effb0 --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.73M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   134.188  val MAE  107.75 RMSE  168.72  best  107.75 @250  (49s)
+  step    500  loss    91.492  val MAE   87.67 RMSE  129.67  best   87.67 @500  (82s)
+  step    750  loss    80.331  val MAE   84.15 RMSE  129.56  best   84.15 @750  (114s)
+  step   1000  loss    78.529  val MAE   70.10 RMSE  138.47  best   70.10 @1000  (147s)
+  step   1250  loss    70.334  val MAE   75.29 RMSE  133.62  best   70.10 @1000  (180s)
+  step   1500  loss    61.310  val MAE   69.40 RMSE  122.54  best   69.40 @1500  (213s)
+  step   1750  loss    55.900  val MAE  105.66 RMSE  191.42  best   69.40 @1500  (245s)
+  step   2000  loss    56.747  val MAE  116.46 RMSE  202.91  best   69.40 @1500  (278s)
+DONE <project>\results\sha\effb0_lr3e-4\s0  best val MAE 69.40 at step 1500  (4.6 min)
+
+>> train.py --data sha --model mnv4 --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.48M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   184.732  val MAE  272.59 RMSE  350.47  best  272.59 @250  (27s)
+  step    500  loss   121.758  val MAE  121.95 RMSE  154.71  best  121.95 @500  (40s)
+  step    750  loss   105.924  val MAE  123.75 RMSE  151.65  best  121.95 @500  (53s)
+  step   1000  loss   103.456  val MAE   91.31 RMSE  148.93  best   91.31 @1000  (66s)
+  step   1250  loss    99.366  val MAE   83.52 RMSE  153.47  best   83.52 @1250  (80s)
+  step   1500  loss    97.291  val MAE  103.63 RMSE  138.82  best   83.52 @1250  (93s)
+  step   1750  loss    93.313  val MAE   97.77 RMSE  134.46  best   83.52 @1250  (105s)
+  step   2000  loss    95.442  val MAE  123.47 RMSE  160.39  best   83.52 @1250  (118s)
+DONE <project>\results\sha\mnv4_lr3e-5\s0  best val MAE 83.52 at step 1250  (2.0 min)
+
+>> train.py --data sha --model mnv4 --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.48M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   159.471  val MAE  139.58 RMSE  174.71  best  139.58 @250  (27s)
+  step    500  loss   104.144  val MAE   88.66 RMSE  139.41  best   88.66 @500  (41s)
+  step    750  loss    92.628  val MAE   81.60 RMSE  132.85  best   81.60 @750  (54s)
+  step   1000  loss    90.997  val MAE   93.13 RMSE  164.10  best   81.60 @750  (67s)
+  step   1250  loss    86.147  val MAE   95.01 RMSE  169.29  best   81.60 @750  (80s)
+  step   1500  loss    82.573  val MAE   83.42 RMSE  126.95  best   81.60 @750  (93s)
+  step   1750  loss    77.798  val MAE   75.71 RMSE  108.81  best   75.71 @1750  (106s)
+  step   2000  loss    79.512  val MAE   82.39 RMSE  124.07  best   75.71 @1750  (119s)
+DONE <project>\results\sha\mnv4_lr1e-4\s0  best val MAE 75.71 at step 1750  (2.0 min)
+
+>> train.py --data sha --model mnv4 --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.48M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   141.186  val MAE  120.17 RMSE  225.30  best  120.17 @250  (27s)
+  step    500  loss    98.349  val MAE  145.79 RMSE  210.85  best  120.17 @250  (40s)
+  step    750  loss    88.627  val MAE  106.34 RMSE  202.09  best  106.34 @750  (53s)
+  step   1000  loss    86.401  val MAE   83.93 RMSE  123.18  best   83.93 @1000  (66s)
+  step   1250  loss    79.371  val MAE   88.31 RMSE  156.86  best   83.93 @1000  (80s)
+  step   1500  loss    70.914  val MAE   94.70 RMSE  168.53  best   83.93 @1000  (92s)
+  step   1750  loss    64.760  val MAE   68.82 RMSE  113.25  best   68.82 @1750  (105s)
+  step   2000  loss    64.755  val MAE   72.84 RMSE  114.54  best   68.82 @1750  (119s)
+DONE <project>\results\sha\mnv4_lr3e-4\s0  best val MAE 68.82 at step 1750  (2.0 min)
+
+>> train.py --data sha --model mvit_xs --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 2.07M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   182.120  val MAE  268.47 RMSE  335.15  best  268.47 @250  (53s)
+  step    500  loss   115.047  val MAE  128.31 RMSE  170.32  best  128.31 @500  (98s)
+  step    750  loss   100.509  val MAE  114.24 RMSE  157.13  best  114.24 @750  (144s)
+  step   1000  loss    98.736  val MAE   99.30 RMSE  168.19  best   99.30 @1000  (189s)
+  step   1250  loss    94.910  val MAE   87.20 RMSE  160.67  best   87.20 @1250  (235s)
+  step   1500  loss    92.689  val MAE  104.62 RMSE  162.10  best   87.20 @1250  (280s)
+  step   1750  loss    88.574  val MAE  103.26 RMSE  139.96  best   87.20 @1250  (326s)
+  step   2000  loss    91.542  val MAE  117.17 RMSE  154.22  best   87.20 @1250  (371s)
+DONE <project>\results\sha\mvit_xs_lr3e-5\s0  best val MAE 87.20 at step 1250  (6.2 min)
+
+>> train.py --data sha --model mvit_xs --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 2.07M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   155.507  val MAE  168.17 RMSE  191.75  best  168.17 @250  (53s)
+  step    500  loss    98.253  val MAE  119.03 RMSE  169.57  best  119.03 @500  (99s)
+  step    750  loss    86.543  val MAE  105.78 RMSE  183.88  best  105.78 @750  (144s)
+  step   1000  loss    85.544  val MAE  105.55 RMSE  195.91  best  105.55 @1000  (190s)
+  step   1250  loss    80.598  val MAE  113.20 RMSE  201.42  best  105.55 @1000  (235s)
+  step   1500  loss    77.363  val MAE  110.04 RMSE  189.64  best  105.55 @1000  (280s)
+  step   1750  loss    72.934  val MAE  111.19 RMSE  162.55  best  105.55 @1000  (326s)
+  step   2000  loss    75.659  val MAE  122.64 RMSE  171.28  best  105.55 @1000  (371s)
+DONE <project>\results\sha\mvit_xs_lr1e-4\s0  best val MAE 105.55 at step 1000  (6.2 min)
+
+>> train.py --data sha --model mvit_xs --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 2.07M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   137.536  val MAE  139.85 RMSE  234.88  best  139.85 @250  (52s)
+  step    500  loss    89.990  val MAE   98.34 RMSE  158.30  best   98.34 @500  (98s)
+  step    750  loss    78.339  val MAE   85.50 RMSE  137.04  best   85.50 @750  (143s)
+  step   1000  loss    75.760  val MAE   73.85 RMSE  118.48  best   73.85 @1000  (189s)
+  step   1250  loss    68.098  val MAE  117.27 RMSE  257.09  best   73.85 @1000  (234s)
+  step   1500  loss    60.635  val MAE   99.26 RMSE  193.88  best   73.85 @1000  (279s)
+  step   1750  loss    55.596  val MAE   91.89 RMSE  163.14  best   73.85 @1000  (325s)
+  step   2000  loss    56.468  val MAE   86.15 RMSE  155.46  best   73.85 @1000  (370s)
+DONE <project>\results\sha\mvit_xs_lr3e-4\s0  best val MAE 73.85 at step 1000  (6.2 min)
+
+>> train.py --data sha --model mvit_s --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 5.12M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   181.166  val MAE  266.45 RMSE  330.14  best  266.45 @250  (76s)
+  step    500  loss   116.229  val MAE  128.60 RMSE  172.50  best  128.60 @500  (143s)
+  step    750  loss   101.305  val MAE   93.28 RMSE  132.70  best   93.28 @750  (210s)
+  step   1000  loss    99.194  val MAE   83.02 RMSE  140.66  best   83.02 @1000  (278s)
+  step   1250  loss    94.836  val MAE   66.39 RMSE  117.24  best   66.39 @1250  (345s)
+  step   1500  loss    92.543  val MAE   84.45 RMSE  126.25  best   66.39 @1250  (412s)
+  step   1750  loss    88.442  val MAE   87.86 RMSE  123.81  best   66.39 @1250  (480s)
+  step   2000  loss    91.001  val MAE   92.13 RMSE  126.00  best   66.39 @1250  (547s)
+DONE <project>\results\sha\mvit_s_lr3e-5\s0  best val MAE 66.39 at step 1250  (9.1 min)
+
+>> train.py --data sha --model mvit_s --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 5.12M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   155.493  val MAE  125.30 RMSE  174.64  best  125.30 @250  (76s)
+  step    500  loss    98.540  val MAE  105.64 RMSE  152.77  best  105.64 @500  (144s)
+  step    750  loss    86.007  val MAE   94.50 RMSE  160.27  best   94.50 @750  (211s)
+  step   1000  loss    84.120  val MAE  100.74 RMSE  180.59  best   94.50 @750  (278s)
+  step   1250  loss    78.964  val MAE  119.40 RMSE  217.39  best   94.50 @750  (346s)
+  step   1500  loss    74.539  val MAE   94.52 RMSE  154.96  best   94.50 @750  (413s)
+  step   1750  loss    70.141  val MAE   92.43 RMSE  144.83  best   92.43 @1750  (480s)
+  step   2000  loss    72.251  val MAE  105.21 RMSE  162.02  best   92.43 @1750  (548s)
+DONE <project>\results\sha\mvit_s_lr1e-4\s0  best val MAE 92.43 at step 1750  (9.1 min)
+
+>> train.py --data sha --model mnv2 --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.94M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   129.453  val MAE  108.21 RMSE  196.37  best  108.21 @250  (39s)
+  step    500  loss    91.496  val MAE   66.00 RMSE  106.70  best   66.00 @500  (66s)
+  step    750  loss    79.447  val MAE   76.66 RMSE  127.13  best   66.00 @500  (92s)
+  step   1000  loss    75.662  val MAE   63.72 RMSE   99.27  best   63.72 @1000  (119s)
+  step   1250  loss    68.767  val MAE   95.54 RMSE  187.51  best   63.72 @1000  (145s)
+  step   1500  loss    59.743  val MAE   94.70 RMSE  189.83  best   63.72 @1000  (172s)
+  step   1750  loss    54.275  val MAE   76.61 RMSE  123.41  best   63.72 @1000  (198s)
+  step   2000  loss    53.440  val MAE   74.88 RMSE  123.85  best   63.72 @1000  (225s)
+DONE <project>\results\sha\mnv2_lr1e-3\s0  best val MAE 63.72 at step 1000  (3.8 min)
+
+>> train.py --data sha --model mnv3 --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.19M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   125.365  val MAE  108.94 RMSE  221.13  best  108.94 @250  (36s)
+  step    500  loss    90.892  val MAE  102.49 RMSE  167.65  best  102.49 @500  (58s)
+  step    750  loss    78.828  val MAE   82.33 RMSE  145.74  best   82.33 @750  (80s)
+  step   1000  loss    75.823  val MAE   99.27 RMSE  194.56  best   82.33 @750  (102s)
+  step   1250  loss    65.084  val MAE  108.04 RMSE  217.44  best   82.33 @750  (123s)
+  step   1500  loss    56.609  val MAE   89.58 RMSE  186.30  best   82.33 @750  (145s)
+  step   1750  loss    49.643  val MAE   84.28 RMSE  154.48  best   82.33 @750  (167s)
+  step   2000  loss    49.148  val MAE   84.69 RMSE  154.36  best   82.33 @750  (188s)
+DONE <project>\results\sha\mnv3_lr1e-3\s0  best val MAE 82.33 at step 750  (3.1 min)
+
+>> train.py --data sha --model effb0 --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.73M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   124.031  val MAE  126.70 RMSE  221.69  best  126.70 @250  (48s)
+  step    500  loss    88.172  val MAE   82.18 RMSE  123.82  best   82.18 @500  (81s)
+  step    750  loss    75.545  val MAE   81.47 RMSE  116.86  best   81.47 @750  (113s)
+  step   1000  loss    70.513  val MAE   74.13 RMSE  133.56  best   74.13 @1000  (146s)
+  step   1250  loss    61.745  val MAE  100.75 RMSE  195.36  best   74.13 @1000  (179s)
+  step   1500  loss    52.553  val MAE   83.60 RMSE  183.68  best   74.13 @1000  (212s)
+  step   1750  loss    47.176  val MAE   87.51 RMSE  153.40  best   74.13 @1000  (244s)
+  step   2000  loss    46.388  val MAE   84.40 RMSE  154.51  best   74.13 @1000  (277s)
+DONE <project>\results\sha\effb0_lr1e-3\s0  best val MAE 74.13 at step 1000  (4.6 min)
+
+>> train.py --data sha --model mnv4 --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 1.48M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   130.528  val MAE  164.17 RMSE  257.34  best  164.17 @250  (27s)
+  step    500  loss   103.320  val MAE  177.52 RMSE  305.79  best  164.17 @250  (41s)
+  step    750  loss    90.649  val MAE  151.24 RMSE  285.26  best  151.24 @750  (54s)
+  step   1000  loss    87.314  val MAE   87.55 RMSE  133.92  best   87.55 @1000  (67s)
+  step   1250  loss    79.993  val MAE  122.30 RMSE  206.71  best   87.55 @1000  (80s)
+  step   1500  loss    70.638  val MAE  105.18 RMSE  205.72  best   87.55 @1000  (93s)
+  step   1750  loss    63.564  val MAE   78.11 RMSE  123.21  best   78.11 @1750  (106s)
+  step   2000  loss    60.674  val MAE   85.73 RMSE  149.56  best   78.11 @1750  (119s)
+DONE <project>\results\sha\mnv4_lr1e-3\s0  best val MAE 78.11 at step 1750  (2.0 min)
+
+>> train.py --data sha --model mvit_xs --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 2.07M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   124.207  val MAE  149.74 RMSE  304.15  best  149.74 @250  (52s)
+  step    500  loss    87.314  val MAE   74.19 RMSE  101.31  best   74.19 @500  (98s)
+  step    750  loss    74.992  val MAE   84.61 RMSE  111.69  best   74.19 @500  (143s)
+  step   1000  loss    69.189  val MAE   78.91 RMSE  144.96  best   74.19 @500  (189s)
+  step   1250  loss    62.803  val MAE   87.66 RMSE  182.22  best   74.19 @500  (234s)
+  step   1500  loss    53.800  val MAE  111.95 RMSE  237.88  best   74.19 @500  (279s)
+  step   1750  loss    49.095  val MAE   88.25 RMSE  172.10  best   74.19 @500  (325s)
+  step   2000  loss    48.424  val MAE   78.55 RMSE  164.38  best   74.19 @500  (370s)
+DONE <project>\results\sha\mvit_xs_lr1e-3\s0  best val MAE 74.19 at step 500  (6.2 min)
+
+>> train.py --data sha --model mvit_s --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 5.12M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   137.143  val MAE  124.30 RMSE  255.80  best  124.30 @250  (75s)
+  step    500  loss    89.548  val MAE   74.21 RMSE  105.06  best   74.21 @500  (142s)
+  step    750  loss    77.381  val MAE   85.24 RMSE  142.43  best   74.21 @500  (209s)
+  step   1000  loss    72.364  val MAE  126.71 RMSE  199.76  best   74.21 @500  (277s)
+  step   1250  loss    64.732  val MAE  113.44 RMSE  206.23  best   74.21 @500  (344s)
+  step   1500  loss    57.633  val MAE  107.68 RMSE  198.09  best   74.21 @500  (411s)
+  step   1750  loss    52.711  val MAE   95.90 RMSE  174.22  best   74.21 @500  (479s)
+  step   2000  loss    53.693  val MAE   89.14 RMSE  165.90  best   74.21 @500  (546s)
+DONE <project>\results\sha\mvit_s_lr3e-4\s0  best val MAE 74.21 at step 500  (9.1 min)
+
+>> train.py --data sha --model mvit_s --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 5.12M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   123.134  val MAE  148.95 RMSE  318.07  best  148.95 @250  (75s)
+  step    500  loss    87.487  val MAE   98.69 RMSE  156.06  best   98.69 @500  (143s)
+  step    750  loss    71.968  val MAE  128.39 RMSE  222.19  best   98.69 @500  (210s)
+  step   1000  loss    65.267  val MAE  102.18 RMSE  170.04  best   98.69 @500  (277s)
+  step   1250  loss    56.137  val MAE  118.71 RMSE  223.49  best   98.69 @500  (345s)
+  step   1500  loss    52.570  val MAE  108.76 RMSE  221.88  best   98.69 @500  (412s)
+  step   1750  loss    45.680  val MAE   97.09 RMSE  169.83  best   97.09 @1750  (479s)
+  step   2000  loss    45.424  val MAE   95.48 RMSE  177.24  best   95.48 @2000  (547s)
+DONE <project>\results\sha\mvit_s_lr1e-3\s0  best val MAE 95.48 at step 2000  (9.1 min)
+
+>> train.py --data sha --model evit_b1 --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 4.77M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   167.509  val MAE  220.50 RMSE  266.18  best  220.50 @250  (49s)
+  step    500  loss   110.681  val MAE  149.68 RMSE  181.26  best  149.68 @500  (84s)
+  step    750  loss    98.324  val MAE  126.05 RMSE  157.59  best  126.05 @750  (119s)
+  step   1000  loss    96.912  val MAE   99.22 RMSE  183.79  best   99.22 @1000  (154s)
+  step   1250  loss    92.591  val MAE   90.33 RMSE  172.52  best   90.33 @1250  (188s)
+  step   1500  loss    90.077  val MAE   82.94 RMSE  123.22  best   82.94 @1500  (223s)
+  step   1750  loss    85.744  val MAE   86.42 RMSE  126.95  best   82.94 @1500  (258s)
+  step   2000  loss    88.695  val MAE   93.49 RMSE  132.27  best   82.94 @1500  (292s)
+DONE <project>\results\sha\evit_b1_lr3e-5\s0  best val MAE 82.94 at step 1500  (4.9 min)
+
+>> train.py --data sha --model evit_b1 --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 4.77M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   144.362  val MAE  134.12 RMSE  206.40  best  134.12 @250  (49s)
+  step    500  loss    96.862  val MAE   92.72 RMSE  162.18  best   92.72 @500  (84s)
+  step    750  loss    85.501  val MAE  206.68 RMSE  251.82  best   92.72 @500  (119s)
+  step   1000  loss    83.864  val MAE  160.67 RMSE  280.74  best   92.72 @500  (153s)
+  step   1250  loss    78.698  val MAE   99.14 RMSE  211.26  best   92.72 @500  (188s)
+  step   1500  loss    73.810  val MAE   67.91 RMSE  119.00  best   67.91 @1500  (223s)
+  step   1750  loss    69.001  val MAE   72.89 RMSE  128.37  best   67.91 @1500  (258s)
+  step   2000  loss    71.243  val MAE   69.54 RMSE  112.57  best   67.91 @1500  (292s)
+DONE <project>\results\sha\evit_b1_lr1e-4\s0  best val MAE 67.91 at step 1500  (4.9 min)
+
+>> train.py --data sha --model evit_b1 --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 4.77M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   129.650  val MAE  193.82 RMSE  363.81  best  193.82 @250  (47s)
+  step    500  loss    91.694  val MAE  142.26 RMSE  234.76  best  142.26 @500  (82s)
+  step    750  loss    79.246  val MAE  134.03 RMSE  275.55  best  134.03 @750  (117s)
+  step   1000  loss    77.541  val MAE  180.82 RMSE  277.99  best  134.03 @750  (153s)
+  step   1250  loss    70.162  val MAE   84.73 RMSE  145.79  best   84.73 @1250  (189s)
+  step   1500  loss    59.616  val MAE   73.95 RMSE  117.12  best   73.95 @1500  (224s)
+  step   1750  loss    52.901  val MAE   90.23 RMSE  174.96  best   73.95 @1500  (259s)
+  step   2000  loss    53.540  val MAE   92.10 RMSE  175.43  best   73.95 @1500  (293s)
+DONE <project>\results\sha\evit_b1_lr3e-4\s0  best val MAE 73.95 at step 1500  (4.9 min)
+
+>> train.py --data sha --model evit_b1 --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 4.77M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   121.226  val MAE  146.45 RMSE  291.91  best  146.45 @250  (49s)
+  step    500  loss    93.252  val MAE  146.57 RMSE  181.16  best  146.45 @250  (84s)
+  step    750  loss    78.604  val MAE  120.42 RMSE  157.17  best  120.42 @750  (119s)
+  step   1000  loss    75.626  val MAE  120.23 RMSE  207.72  best  120.23 @1000  (154s)
+  step   1250  loss    66.990  val MAE  116.65 RMSE  240.26  best  116.65 @1250  (188s)
+  step   1500  loss    56.595  val MAE   90.35 RMSE  187.07  best   90.35 @1500  (223s)
+  step   1750  loss    50.299  val MAE   76.08 RMSE  137.68  best   76.08 @1750  (257s)
+  step   2000  loss    48.601  val MAE   79.97 RMSE  152.73  best   76.08 @1750  (292s)
+DONE <project>\results\sha\evit_b1_lr1e-3\s0  best val MAE 76.08 at step 1750  (4.9 min)
+
+>> train.py --data sha --model fastvit --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.33M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   178.416  val MAE  246.93 RMSE  310.77  best  246.93 @250  (52s)
+  step    500  loss   117.216  val MAE  101.89 RMSE  139.68  best  101.89 @500  (93s)
+  step    750  loss   101.770  val MAE  117.59 RMSE  173.30  best  101.89 @500  (133s)
+  step   1000  loss    99.235  val MAE  103.22 RMSE  170.04  best  101.89 @500  (174s)
+  step   1250  loss    95.063  val MAE  102.83 RMSE  191.85  best  101.89 @500  (214s)
+  step   1500  loss    92.536  val MAE  114.17 RMSE  187.67  best  101.89 @500  (254s)
+  step   1750  loss    88.563  val MAE  114.57 RMSE  183.10  best  101.89 @500  (295s)
+  step   2000  loss    91.215  val MAE  120.49 RMSE  172.58  best  101.89 @500  (335s)
+DONE <project>\results\sha\fastvit_lr3e-5\s0  best val MAE 101.89 at step 500  (5.6 min)
+
+>> train.py --data sha --model fastvit --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.33M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   154.121  val MAE  157.97 RMSE  219.88  best  157.97 @250  (52s)
+  step    500  loss   100.091  val MAE  141.38 RMSE  178.82  best  141.38 @500  (93s)
+  step    750  loss    87.586  val MAE   78.80 RMSE  126.18  best   78.80 @750  (133s)
+  step   1000  loss    85.623  val MAE   84.95 RMSE  137.26  best   78.80 @750  (174s)
+  step   1250  loss    80.160  val MAE   94.33 RMSE  174.25  best   78.80 @750  (215s)
+  step   1500  loss    74.947  val MAE   79.90 RMSE  126.22  best   78.80 @750  (255s)
+  step   1750  loss    70.702  val MAE   78.11 RMSE  117.00  best   78.11 @1750  (295s)
+  step   2000  loss    72.183  val MAE   80.32 RMSE  120.35  best   78.11 @1750  (336s)
+DONE <project>\results\sha\fastvit_lr1e-4\s0  best val MAE 78.11 at step 1750  (5.6 min)
+
+>> train.py --data sha --model fastvit --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.33M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   136.849  val MAE  160.84 RMSE  255.03  best  160.84 @250  (52s)
+  step    500  loss    92.740  val MAE   94.08 RMSE  158.58  best   94.08 @500  (92s)
+  step    750  loss    80.611  val MAE   85.97 RMSE  147.76  best   85.97 @750  (133s)
+  step   1000  loss    78.235  val MAE   71.82 RMSE  109.14  best   71.82 @1000  (173s)
+  step   1250  loss    69.536  val MAE  112.38 RMSE  221.72  best   71.82 @1000  (214s)
+  step   1500  loss    61.855  val MAE   95.11 RMSE  171.79  best   71.82 @1000  (254s)
+  step   1750  loss    55.357  val MAE   86.07 RMSE  162.17  best   71.82 @1000  (294s)
+  step   2000  loss    55.583  val MAE   85.89 RMSE  154.70  best   71.82 @1000  (335s)
+DONE <project>\results\sha\fastvit_lr3e-4\s0  best val MAE 71.82 at step 1000  (5.6 min)
+
+>> train.py --data sha --model fastvit --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 3.33M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   126.017  val MAE  135.94 RMSE  222.26  best  135.94 @250  (51s)
+  step    500  loss    91.457  val MAE   93.83 RMSE  175.19  best   93.83 @500  (91s)
+  step    750  loss    80.881  val MAE  172.39 RMSE  258.33  best   93.83 @500  (132s)
+  step   1000  loss    77.594  val MAE   95.04 RMSE  162.34  best   93.83 @500  (172s)
+  step   1250  loss    70.667  val MAE  112.77 RMSE  227.55  best   93.83 @500  (213s)
+  step   1500  loss    61.346  val MAE   90.68 RMSE  189.54  best   90.68 @1500  (253s)
+  step   1750  loss    54.094  val MAE   68.62 RMSE  118.97  best   68.62 @1750  (294s)
+  step   2000  loss    52.919  val MAE   70.68 RMSE  123.98  best   68.62 @1750  (334s)
+DONE <project>\results\sha\fastvit_lr1e-3\s0  best val MAE 68.62 at step 1750  (5.6 min)
+
+>> train.py --data sha --model vgg19 --lr 3e-5 --steps 2000 --val-every 250 --tag lr3e-5 --no-ckpt
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 20.29M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   140.492  val MAE   95.46 RMSE  199.48  best   95.46 @250  (109s)
+  step    500  loss    91.700  val MAE   85.72 RMSE  162.42  best   85.72 @500  (215s)
+  step    750  loss    82.422  val MAE   77.65 RMSE  149.72  best   77.65 @750  (321s)
+  step   1000  loss    80.058  val MAE   99.49 RMSE  181.28  best   77.65 @750  (426s)
+  step   1250  loss    75.142  val MAE  113.30 RMSE  243.61  best   77.65 @750  (532s)
+  step   1500  loss    71.135  val MAE   88.44 RMSE  177.25  best   77.65 @750  (637s)
+  step   1750  loss    67.261  val MAE   74.21 RMSE  145.19  best   74.21 @1750  (743s)
+  step   2000  loss    69.043  val MAE   72.99 RMSE  140.17  best   72.99 @2000  (848s)
+DONE <project>\results\sha\vgg19_lr3e-5\s0  best val MAE 72.99 at step 2000  (14.1 min)
+
+>> train.py --data sha --model vgg19 --lr 1e-4 --steps 2000 --val-every 250 --tag lr1e-4 --no-ckpt
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 20.29M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   123.575  val MAE  105.09 RMSE  182.81  best  105.09 @250  (109s)
+  step    500  loss    86.154  val MAE   92.82 RMSE  170.62  best   92.82 @500  (215s)
+  step    750  loss    75.814  val MAE  101.30 RMSE  162.24  best   92.82 @500  (320s)
+  step   1000  loss    70.957  val MAE   80.68 RMSE  154.38  best   80.68 @1000  (426s)
+  step   1250  loss    66.143  val MAE  133.00 RMSE  281.56  best   80.68 @1000  (531s)
+  step   1500  loss    59.981  val MAE  121.52 RMSE  232.35  best   80.68 @1000  (637s)
+  step   1750  loss    55.233  val MAE   82.39 RMSE  170.00  best   80.68 @1000  (742s)
+  step   2000  loss    55.583  val MAE   78.25 RMSE  167.55  best   78.25 @2000  (848s)
+DONE <project>\results\sha\vgg19_lr1e-4\s0  best val MAE 78.25 at step 2000  (14.1 min)
+
+>> train.py --data sha --model vgg19 --lr 3e-4 --steps 2000 --val-every 250 --tag lr3e-4 --no-ckpt
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 20.29M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss   116.012  val MAE  123.20 RMSE  190.99  best  123.20 @250  (109s)
+  step    500  loss    86.936  val MAE  112.52 RMSE  178.01  best  112.52 @500  (215s)
+  step    750  loss    75.412  val MAE  169.05 RMSE  244.62  best  112.52 @500  (320s)
+  step   1000  loss    70.104  val MAE   85.17 RMSE  135.94  best   85.17 @1000  (426s)
+  step   1250  loss    64.121  val MAE  127.55 RMSE  278.80  best   85.17 @1000  (531s)
+  step   1500  loss    56.013  val MAE  123.11 RMSE  239.13  best   85.17 @1000  (637s)
+  step   1750  loss    50.172  val MAE   77.11 RMSE  150.98  best   77.11 @1750  (743s)
+  step   2000  loss    49.539  val MAE   79.03 RMSE  173.81  best   77.11 @1750  (848s)
+DONE <project>\results\sha\vgg19_lr3e-4\s0  best val MAE 77.11 at step 1750  (14.1 min)
+
+>> train.py --data sha --model vgg19 --lr 1e-3 --steps 2000 --val-every 250 --tag lr1e-3 --no-ckpt
+device cuda NVIDIA GeForce RTX 2050 | train 270 | val 30 | parameters 20.29M
+<project>\code\train.py:192: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    250  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (108s)
+  step    500  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (209s)
+  step    750  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (311s)
+  step   1000  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (412s)
+  step   1250  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (514s)
+  step   1500  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (615s)
+  step   1750  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (717s)
+  step   2000  loss       nan  val MAE     nan RMSE     nan  best     inf @-1  (818s)
+DONE <project>\results\sha\vgg19_lr1e-3\s0  best val MAE inf at step -1  (13.6 min)
+
+>> choose_lr.py
+mnv2     lr 3e-4   {'3e-5': 99.83, '1e-4': 83.45, '3e-4': 57.95, '1e-3': 63.72}
+mnv3     lr 3e-4   {'3e-5': 95.16, '1e-4': 78.21, '3e-4': 63.82, '1e-3': 82.33}
+effb0    lr 3e-4   {'3e-5': 96.48, '1e-4': 80.95, '3e-4': 69.4, '1e-3': 74.13}
+mnv4     lr 3e-4   {'3e-5': 83.52, '1e-4': 75.71, '3e-4': 68.82, '1e-3': 78.11}
+mvit_xs  lr 3e-4   {'3e-5': 87.2, '1e-4': 105.55, '3e-4': 73.85, '1e-3': 74.19}
+mvit_s   lr 3e-5   {'3e-5': 66.39, '1e-4': 92.43, '3e-4': 74.21, '1e-3': 95.48}
+evit_b1  lr 1e-4   {'3e-5': 82.94, '1e-4': 67.91, '3e-4': 73.95, '1e-3': 76.08}
+fastvit  lr 1e-3   {'3e-5': 101.89, '1e-4': 78.11, '3e-4': 71.82, '1e-3': 68.62}
+vgg19    lr 3e-5   {'3e-5': 72.99, '1e-4': 78.25, '3e-4': 77.11, '1e-3': inf}
+
+>> choose_lr.py
+mnv2     lr 3e-4   {'3e-5': 142.87, '1e-4': 94.1, '3e-4': 76.64, '1e-3': 82.06}
+mnv3     lr 3e-4   {'3e-5': 118.49, '1e-4': 89.53, '3e-4': 80.85, '1e-3': 86.18}
+effb0    lr 1e-3   {'3e-5': 147.48, '1e-4': 111.53, '3e-4': 97.17, '1e-3': 85.17}
+mnv4     lr 3e-4   {'3e-5': 108.29, '1e-4': 80.51, '3e-4': 78.79, '1e-3': 89.68}
+mvit_xs  lr 3e-4   {'3e-5': 108.35, '1e-4': 114.62, '3e-4': 92.43, '1e-3': 92.92}
+mvit_s   lr 3e-5   {'3e-5': 88.15, '1e-4': 97.38, '3e-4': 97.57, '1e-3': 100.44}
+evit_b1  lr 1e-4   {'3e-5': 87.62, '1e-4': 70.11, '3e-4': 85.43, '1e-3': 82.13}
+fastvit  lr 1e-3   {'3e-5': 116.41, '1e-4': 79.45, '3e-4': 89.02, '1e-3': 76.66}
+vgg19    lr 3e-5   {'3e-5': 78.55, '1e-4': 94.05, '3e-4': 93.08, '1e-3': nan}

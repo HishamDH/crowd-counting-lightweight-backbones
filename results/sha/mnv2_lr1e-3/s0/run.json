@@ -1,0 +1,91 @@
+{
+ "data": "sha",
+ "model": "mnv2",
+ "tag": "lr1e-3",
+ "seed": 0,
+ "args": {
+  "data": "sha",
+  "model": "mnv2",
+  "seed": 0,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 2000,
+  "warmup": 300,
+  "val_every": 250,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "tag": "lr1e-3",
+  "no_ckpt": true,
+  "trace_test": false,
+  "cpu": false
+ },
+ "n_train": 270,
+ "n_val": 30,
+ "parameters": 1942145,
+ "best_step": 1000,
+ "best_val_mae": 63.72310860951742,
+ "best_val_rmse": 99.26644950221882,
+ "train_seconds": 225.04801774024963,
+ "history": [
+  {
+   "step": 250,
+   "train_loss": 129.4533148498535,
+   "val_mae": 108.21439094543457,
+   "val_rmse": 196.37470556750154,
+   "seconds": 39.1783082485199
+  },
+  {
+   "step": 500,
+   "train_loss": 91.49639128112793,
+   "val_mae": 66.00481135050455,
+   "val_rmse": 106.70360589468257,
+   "seconds": 65.7028124332428
+  },
+  {
+   "step": 750,
+   "train_loss": 79.44697532653808,
+   "val_mae": 76.65579369862874,
+   "val_rmse": 127.13218620409381,
+   "seconds": 92.24165868759155
+  },
+  {
+   "step": 1000,
+   "train_loss": 75.66182051086426,
+   "val_mae": 63.72310860951742,
+   "val_rmse": 99.26644950221882,
+   "seconds": 118.75583028793335
+  },
+  {
+   "step": 1250,
+   "train_loss": 68.76693464660644,
+   "val_mae": 95.54159806569417,
+   "val_rmse": 187.50832746666504,
+   "seconds": 145.30346727371216
+  },
+  {
+   "step": 1500,
+   "train_loss": 59.74252883911133,
+   "val_mae": 94.70479793548584,
+   "val_rmse": 189.8285865061632,
+   "seconds": 171.91578102111816
+  },
+  {
+   "step": 1750,
+   "train_loss": 54.275028594970706,
+   "val_mae": 76.61167373657227,
+   "val_rmse": 123.40836332964746,
+   "seconds": 198.3455035686493
+  },
+  {
+   "step": 2000,
+   "train_loss": 53.44015392303467,
+   "val_mae": 74.87512791951498,
+   "val_rmse": 123.85128605777057,
+   "seconds": 225.04680943489075
+  }
+ ],
+ "device": "NVIDIA GeForce RTX 2050"
+}

@@ -1,0 +1,20 @@
+== trained on sha
+  MobileNetV2      seeds 1  MAE   63.27 +-  0.00  RMSE  101.82 | shb   26.20 | qnrf  158.77 | jhu   99.21 | mall   22.06 | cc50  329.61 | hajj  141.67 | corrupted  161.26 (RD +155%) | val-selected   61.84, test-selected   61.84
+  MobileNetV3-L    seeds 1  MAE   72.44 +-  0.00  RMSE  118.46 | shb   19.59 | qnrf  146.38 | jhu  102.45 | mall   16.54 | cc50  359.63 | hajj  158.79 | corrupted  147.82 (RD +104%) | val-selected   73.18, test-selected   70.96
+  EfficientNet-B0  seeds 1  MAE   71.63 +-  0.00  RMSE  118.51 | shb   18.81 | qnrf  132.69 | jhu   99.15 | mall   16.17 | cc50  358.05 | hajj  397.66 | corrupted  148.16 (RD +107%) | val-selected   74.99, test-selected   69.76
+  MobileNetV4-S    seeds 1  MAE   80.99 +-  0.00  RMSE  126.27 | shb   24.65 | qnrf  179.66 | jhu  123.61 | mall   22.02 | cc50  308.37 | hajj  155.73 | corrupted  178.61 (RD +121%) | val-selected   83.91, test-selected   79.05
+  MobileViT-XS     seeds 1  MAE   67.41 +-  0.00  RMSE  108.09 | shb   30.86 | qnrf  168.27 | jhu  109.22 | mall   21.34 | cc50  353.81 | hajj  131.73 | corrupted  176.54 (RD +162%) | val-selected   68.47, test-selected   67.41
+  MobileViT-S      seeds 1  MAE   81.20 +-  0.00  RMSE  135.53 | shb   25.25 | qnrf  147.77 | jhu  101.44 | mall    9.89 | cc50  381.91 | hajj  123.33 | corrupted  153.33 (RD +89%) | val-selected   78.60, test-selected   77.32
+  EfficientViT-B1  seeds 1  MAE   69.68 +-  0.00  RMSE  117.86 | shb   22.31 | qnrf  142.78 | jhu   90.34 | mall    8.24 | cc50  375.69 | hajj  199.90 | corrupted  132.83 (RD +91%) | val-selected   70.00, test-selected   67.07
+  FastViT-T8       seeds 1  MAE   68.17 +-  0.00  RMSE  113.03 | shb   29.22 | qnrf  157.77 | jhu   99.84 | mall   19.62 | cc50  338.69 | hajj  167.81 | corrupted  157.59 (RD +131%) | val-selected   66.26, test-selected   66.26
+  VGG-19           seeds 1  MAE   66.96 +-  0.00  RMSE  105.71 | shb   24.97 | qnrf  160.05 | jhu   93.07 | mall   13.17 | cc50  399.44 | hajj  133.24 | corrupted  178.07 (RD +166%) | val-selected   80.36, test-selected   65.82
+== trained on shb
+  MobileNetV2      seeds 1  MAE   13.47 +-  0.00  RMSE   20.89 | sha  155.77 | qnrf  250.53 | jhu  147.14 | mall   16.48 | cc50  734.63 | hajj  175.88 | corrupted   64.70 (RD +380%) | val-selected   10.70, test-selected   10.70
+  MobileNetV3-L    seeds 1  MAE   20.91 +-  0.00  RMSE   29.11 | sha  166.61 | qnrf  240.72 | jhu  139.08 | mall   18.61 | cc50  760.30 | hajj  181.57 | corrupted   62.98 (RD +201%) | val-selected   17.07, test-selected   17.07
+  EfficientNet-B0  seeds 1  MAE   21.39 +-  0.00  RMSE   34.03 | sha  188.95 | qnrf  299.31 | jhu  162.97 | mall   13.92 | cc50  849.82 | hajj  122.57 | corrupted   54.28 (RD +154%) | val-selected   24.49, test-selected   20.53
+  MobileNetV4-S    seeds 1  MAE  123.79 +-  0.00  RMSE  156.07 | sha  433.82 | qnrf  717.78 | jhu  325.58 | mall   31.16 | cc50 1279.48 | hajj  319.55 | corrupted  123.87 (RD +0%) | val-selected   91.24, test-selected   91.24
+  MobileViT-XS     seeds 1  MAE  124.08 +-  0.00  RMSE  156.37 | sha  433.90 | qnrf  718.93 | jhu  326.15 | mall   31.16 | cc50 1279.48 | hajj  319.55 | corrupted  124.08 (RD +0%) | val-selected   35.37, test-selected   35.37
+  MobileViT-S      seeds 1  MAE   16.50 +-  0.00  RMSE   23.03 | sha  188.95 | qnrf  267.11 | jhu  158.79 | mall   13.51 | cc50  983.12 | hajj  186.27 | corrupted   53.70 (RD +225%) | val-selected   11.59, test-selected   11.59
+  EfficientViT-B1  seeds 1  MAE   82.82 +-  0.00  RMSE  233.17 | sha  485.38 | qnrf  448.06 | jhu  294.18 | mall    9.18 | cc50 1013.62 | hajj  333.63 | corrupted   73.77 (RD -11%) | val-selected   20.61, test-selected   20.61
+summary written
+exit 0 

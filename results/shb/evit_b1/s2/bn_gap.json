@@ -1,0 +1,21 @@
+{
+ "run": "shb\\evit_b1\\s2",
+ "n_bn_layers": 45,
+ "n_crops": 320,
+ "crop_ratio_batch_stats": 0.9497745064743824,
+ "crop_mae_batch_stats": 1.3711305615826859,
+ "crop_ratio_stored_stats": 0.9250757326201566,
+ "crop_mae_stored_stats": 1.6124588370250421,
+ "val_mae_stored_stats": 27.816501426696778,
+ "val_ratio_stored_stats": 0.7812738240479907,
+ "val_mae_reestimated": [
+  23.943601608276367,
+  26.084375619888306,
+  22.967092275619507
+ ],
+ "val_ratio_reestimated": [
+  0.8118305689978745,
+  0.7948938421868424,
+  0.9016846483761889
+ ]
+}

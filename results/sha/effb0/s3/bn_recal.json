@@ -1,0 +1,19 @@
+{
+ "run": "sha\\effb0\\s3",
+ "stored": {
+  "val_mae": 74.0105167388916,
+  "test_mae": 69.90185766953688,
+  "test_bias": 0.616938475724105
+ },
+ "crops": {
+  "val_mae": 73.1515687306722,
+  "test_mae": 69.96141532227233,
+  "test_bias": -0.4067311758523459
+ },
+ "images": {
+  "val_mae": 94.60205885569255,
+  "test_mae": 90.74400407141381,
+  "test_bias": 54.14220895872011
+ },
+ "stored_matches_reported": true
+}

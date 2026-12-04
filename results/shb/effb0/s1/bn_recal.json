@@ -1,0 +1,19 @@
+{
+ "run": "shb\\effb0\\s1",
+ "stored": {
+  "val_mae": 25.00556364059448,
+  "test_mae": 20.814670463151568,
+  "test_bias": -20.750371471236022
+ },
+ "crops": {
+  "val_mae": 25.08521637916565,
+  "test_mae": 20.608347337457197,
+  "test_bias": -20.53819597220119
+ },
+ "images": {
+  "val_mae": 924.3959966659546,
+  "test_mae": 1057.365504301047,
+  "test_bias": 1057.365504301047
+ },
+ "stored_matches_reported": true
+}

@@ -1,0 +1,269 @@
+>> train.py --data sha --model mnv2 --seed 0 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.94M
+  step      4  loss   124.277  val MAE  647.49 RMSE  788.04  best  647.49 @4  (5s)
+  step      8  loss   129.345  val MAE  623.24 RMSE  768.13  best  623.24 @8  (8s)
+DONE <project>\_dry\results\sha\mnv2\s0  best val MAE 623.24 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\mnv2\s0 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv2\s0 -> sha   MAE  263.09 RMSE  290.76 (5 images)
+sha\mnv2\s0 -> shb   MAE   61.76 RMSE   80.15 (5 images)
+sha\mnv2\s0 -> mall  MAE   13.57 RMSE   13.90 (5 images)
+sha\mnv2\s0 -> cc50  MAE 1858.01 RMSE 2454.07 (5 images)
+sha\mnv2\s0 corrupted sha   mean MAE over 27 conditions  266.47 (worst defocus_3 280.50)
+>> train.py --data sha --model mnv2 --seed 1 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.94M
+  step      4  loss   122.764  val MAE  588.57 RMSE  740.29  best  588.57 @4  (4s)
+  step      8  loss   129.782  val MAE  560.71 RMSE  718.06  best  560.71 @8  (9s)
+DONE <project>\_dry\results\sha\mnv2\s1  best val MAE 560.71 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\mnv2\s1 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv2\s1 -> sha   MAE  217.57 RMSE  249.56 (5 images)
+sha\mnv2\s1 -> shb   MAE   63.40 RMSE   66.50 (5 images)
+sha\mnv2\s1 -> mall  MAE   13.97 RMSE   14.26 (5 images)
+sha\mnv2\s1 -> cc50  MAE 1807.29 RMSE 2413.79 (5 images)
+sha\mnv2\s1 corrupted sha   mean MAE over 27 conditions  220.85 (worst low_res_3 227.81)
+>> train.py --data sha --model mnv4 --seed 0 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.48M
+  step      4  loss   127.014  val MAE  566.15 RMSE  720.23  best  566.15 @4  (2s)
+  step      8  loss   130.543  val MAE  518.30 RMSE  681.88  best  518.30 @8  (3s)
+DONE <project>\_dry\results\sha\mnv4\s0  best val MAE 518.30 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\mnv4\s0 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv4\s0 -> sha   MAE  177.82 RMSE  219.91 (5 images)
+sha\mnv4\s0 -> shb   MAE   82.41 RMSE  101.76 (5 images)
+sha\mnv4\s0 -> mall  MAE   36.70 RMSE   36.81 (5 images)
+sha\mnv4\s0 -> cc50  MAE 1786.70 RMSE 2379.23 (5 images)
+sha\mnv4\s0 corrupted sha   mean MAE over 27 conditions  177.36 (worst motion_3 182.51)
+>> train.py --data sha --model mnv4 --seed 1 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.48M
+  step      4  loss   106.810  val MAE  645.39 RMSE  786.49  best  645.39 @4  (2s)
+  step      8  loss   128.744  val MAE  620.46 RMSE  764.44  best  620.46 @8  (3s)
+DONE <project>\_dry\results\sha\mnv4\s1  best val MAE 620.46 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\mnv4\s1 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv4\s1 -> sha   MAE  265.16 RMSE  293.65 (5 images)
+sha\mnv4\s1 -> shb   MAE   58.19 RMSE   72.42 (5 images)
+sha\mnv4\s1 -> mall  MAE    4.52 RMSE    5.44 (5 images)
+sha\mnv4\s1 -> cc50  MAE 1862.39 RMSE 2466.56 (5 images)
+sha\mnv4\s1 corrupted sha   mean MAE over 27 conditions  255.81 (worst overexposure_1 267.54)
+>> train.py --data sha --model evit_b1 --seed 0 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cpu  | train 5 | val 5 | parameters 4.77M
+  step      4  loss   123.720  val MAE  659.87 RMSE  798.69  best  659.87 @4  (4s)
+  step      8  loss   128.033  val MAE  650.91 RMSE  791.36  best  650.91 @8  (7s)
+DONE <project>\_dry\results\sha\evit_b1\s0  best val MAE 650.91 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\evit_b1\s0 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\evit_b1\s0 -> sha   MAE  287.25 RMSE  313.16 (5 images)
+sha\evit_b1\s0 -> shb   MAE   76.13 RMSE   99.38 (5 images)
+sha\evit_b1\s0 -> mall  MAE   23.28 RMSE   23.46 (5 images)
+sha\evit_b1\s0 -> cc50  MAE 1886.66 RMSE 2480.12 (5 images)
+sha\evit_b1\s0 corrupted sha   mean MAE over 27 conditions  287.78 (worst low_light_3 289.98)
+>> train.py --data sha --model evit_b1 --seed 1 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cpu  | train 5 | val 5 | parameters 4.77M
+  step      4  loss   101.555  val MAE  642.05 RMSE  783.25  best  642.05 @4  (4s)
+  step      8  loss   128.796  val MAE  626.54 RMSE  770.02  best  626.54 @8  (7s)
+DONE <project>\_dry\results\sha\evit_b1\s1  best val MAE 626.54 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\evit_b1\s1 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\evit_b1\s1 -> sha   MAE  266.86 RMSE  294.59 (5 images)
+sha\evit_b1\s1 -> shb   MAE   60.58 RMSE   79.38 (5 images)
+sha\evit_b1\s1 -> mall  MAE   11.60 RMSE   11.97 (5 images)
+sha\evit_b1\s1 -> cc50  MAE 1863.82 RMSE 2462.21 (5 images)
+sha\evit_b1\s1 corrupted sha   mean MAE over 27 conditions  265.85 (worst jpeg_3 269.63)
+>> analyze.py
+== trained on sha
+  MobileNetV2      seeds 2  MAE  240.33 +- 32.19  RMSE  270.16 | shb   62.58 | mall   13.77 | cc50 1832.65 | corrupted  243.66 (RD +1%) | test-selected  240.33
+  MobileNetV4-S    seeds 2  MAE  221.49 +- 61.76  RMSE  256.78 | shb   70.30 | mall   20.61 | cc50 1824.54 | corrupted  216.58 (RD -2%) | test-selected  221.49
+  EfficientViT-B1  seeds 2  MAE  277.06 +- 14.42  RMSE  303.87 | shb   68.36 | mall   17.44 | cc50 1875.24 | corrupted  276.82 (RD -0%) | test-selected  277.06
+summary written
+>> verify_results.py
+PASS sha   ids are unique 482 images
+PASS sha   official split sizes and head total (300, 182, 241677)
+PASS sha   validation images are the documented random draw 30 of 300
+PASS sha   test ids come from the official test folder only 
+PASS sha   stored points match the manifest (spot check) 
+PASS shb   ids are unique 716 images
+PASS shb   official split sizes and head total (400, 316, 88488)
+PASS shb   validation images are the documented random draw 40 of 400
+PASS shb   test ids come from the official test folder only 
+PASS shb   stored points match the manifest (spot check) 
+PASS mall  ids are unique 2000 images
+PASS mall  stored points match the manifest (spot check) 
+PASS cc50  ids are unique 50 images
+PASS cc50  official split sizes and head total (0, 50, 63974)
+PASS cc50  stored points match the manifest (spot check) 
+INFO byte-identical images, sha train/val vs sha test: 1 [('train_IMG_121', 'test_IMG_98')]
+INFO byte-identical images, sha train/val vs shb test: 0 []
+INFO byte-identical images, sha train/val vs mall test: 0 []
+INFO byte-identical images, sha train/val vs cc50 test: 0 []
+INFO byte-identical images, shb train/val vs sha test: 0 []
+INFO byte-identical images, shb train/val vs shb test: 0 []
+INFO byte-identical images, shb train/val vs mall test: 0 []
+INFO byte-identical images, shb train/val vs cc50 test: 0 []
+PASS run sha\evit_b1\s0               selection by validation, predictions complete largest difference between the recorded and the reloaded prediction 0.0000
+PASS run sha\evit_b1\s1               selection by validation, predictions complete largest difference between the recorded and the reloaded prediction 0.0000
+PASS run sha\mnv2\s0                  selection by validation, predictions complete largest difference between the recorded and the reloaded prediction 0.0000
+PASS run sha\mnv2\s1                  selection by validation, predictions complete largest difference between the recorded and the reloaded prediction 0.0000
+PASS run sha\mnv4\s0                  selection by validation, predictions complete largest difference between the recorded and the reloaded prediction 0.0000
+PASS run sha\mnv4\s1                  selection by validation, predictions complete largest difference between the recorded and the reloaded prediction 0.0000
+PASS summary sha   evit_b1            MAE 277.06 +- 14.42 over 2 seeds; corrupted 276.82; lowest test MAE over checkpoints 277.06
+PASS summary sha   mnv2               MAE 240.33 +- 32.19 over 2 seeds; corrupted 243.66; lowest test MAE over checkpoints 240.33
+PASS summary sha   mnv4               MAE 221.49 +- 61.76 over 2 seeds; corrupted 216.58; lowest test MAE over checkpoints 221.49
+RESULT: ALL CHECKS PASSED
+DRY PIPELINE OK
+>> train.py --data sha --model mnv2 --seed 0 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.94M
+  step      4  loss   124.277  val MAE  647.49 RMSE  788.04  best  647.49 @4  (7s)
+  step      8  loss   129.345  val MAE  623.24 RMSE  768.13  best  623.24 @8  (12s)
+DONE <project>\_dry\results\sha\mnv2\s0  final val MAE 623.24 | lowest val MAE 623.24 at step 8  (0.2 min)
+>> evaluate.py --run _dry\results\sha\mnv2\s0 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv2\s0 -> sha   MAE  263.09 RMSE  290.76 (5 images)
+sha\mnv2\s0 -> shb   MAE   61.76 RMSE   80.15 (5 images)
+sha\mnv2\s0 -> mall  MAE   13.57 RMSE   13.90 (5 images)
+sha\mnv2\s0 -> cc50  MAE 1858.01 RMSE 2454.07 (5 images)
+sha\mnv2\s0 corrupted sha   mean MAE over 27 conditions  266.47 (worst defocus_3 280.50)
+>> train.py --data sha --model mnv2 --seed 1 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.94M
+  step      4  loss   122.764  val MAE  588.57 RMSE  740.29  best  588.57 @4  (8s)
+  step      8  loss   129.782  val MAE  560.71 RMSE  718.06  best  560.71 @8  (14s)
+DONE <project>\_dry\results\sha\mnv2\s1  final val MAE 560.71 | lowest val MAE 560.71 at step 8  (0.2 min)
+>> evaluate.py --run _dry\results\sha\mnv2\s1 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv2\s1 -> sha   MAE  217.57 RMSE  249.56 (5 images)
+sha\mnv2\s1 -> shb   MAE   63.40 RMSE   66.50 (5 images)
+sha\mnv2\s1 -> mall  MAE   13.97 RMSE   14.26 (5 images)
+sha\mnv2\s1 -> cc50  MAE 1807.29 RMSE 2413.79 (5 images)
+sha\mnv2\s1 corrupted sha   mean MAE over 27 conditions  220.85 (worst low_res_3 227.81)
+>> train.py --data sha --model mnv4 --seed 0 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.48M
+  step      4  loss   127.014  val MAE  566.15 RMSE  720.23  best  566.15 @4  (4s)
+  step      8  loss   130.543  val MAE  518.30 RMSE  681.88  best  518.30 @8  (7s)
+DONE <project>\_dry\results\sha\mnv4\s0  final val MAE 518.30 | lowest val MAE 518.30 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\mnv4\s0 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv4\s0 -> sha   MAE  177.82 RMSE  219.91 (5 images)
+sha\mnv4\s0 -> shb   MAE   82.41 RMSE  101.76 (5 images)
+sha\mnv4\s0 -> mall  MAE   36.70 RMSE   36.81 (5 images)
+sha\mnv4\s0 -> cc50  MAE 1786.70 RMSE 2379.23 (5 images)
+sha\mnv4\s0 corrupted sha   mean MAE over 27 conditions  177.36 (worst motion_3 182.51)
+>> train.py --data sha --model mnv4 --seed 1 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cpu  | train 5 | val 5 | parameters 1.48M
+  step      4  loss   106.810  val MAE  645.39 RMSE  786.49  best  645.39 @4  (4s)
+  step      8  loss   128.744  val MAE  620.46 RMSE  764.44  best  620.46 @8  (8s)
+DONE <project>\_dry\results\sha\mnv4\s1  final val MAE 620.46 | lowest val MAE 620.46 at step 8  (0.1 min)
+>> evaluate.py --run _dry\results\sha\mnv4\s1 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\mnv4\s1 -> sha   MAE  265.16 RMSE  293.65 (5 images)
+sha\mnv4\s1 -> shb   MAE   58.19 RMSE   72.42 (5 images)
+sha\mnv4\s1 -> mall  MAE    4.52 RMSE    5.44 (5 images)
+sha\mnv4\s1 -> cc50  MAE 1862.39 RMSE 2466.56 (5 images)
+sha\mnv4\s1 corrupted sha   mean MAE over 27 conditions  255.81 (worst overexposure_1 267.54)
+>> train.py --data sha --model evit_b1 --seed 0 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cpu  | train 5 | val 5 | parameters 4.77M
+  step      4  loss   123.720  val MAE  659.87 RMSE  798.69  best  659.87 @4  (7s)
+  step      8  loss   128.033  val MAE  650.91 RMSE  791.36  best  650.91 @8  (15s)
+DONE <project>\_dry\results\sha\evit_b1\s0  final val MAE 650.91 | lowest val MAE 650.91 at step 8  (0.2 min)
+>> evaluate.py --run _dry\results\sha\evit_b1\s0 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\evit_b1\s0 -> sha   MAE  287.25 RMSE  313.16 (5 images)
+sha\evit_b1\s0 -> shb   MAE   76.13 RMSE   99.38 (5 images)
+sha\evit_b1\s0 -> mall  MAE   23.28 RMSE   23.46 (5 images)
+sha\evit_b1\s0 -> cc50  MAE 1886.66 RMSE 2480.12 (5 images)
+sha\evit_b1\s0 corrupted sha   mean MAE over 27 conditions  287.78 (worst low_light_3 289.98)
+>> train.py --data sha --model evit_b1 --seed 1 --steps 8 --val-every 4 --bs 2 --warmup 2 --cpu --trace-test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cpu  | train 5 | val 5 | parameters 4.77M
+  step      4  loss   101.555  val MAE  642.05 RMSE  783.25  best  642.05 @4  (7s)
+  step      8  loss   128.796  val MAE  626.54 RMSE  770.02  best  626.54 @8  (14s)
+DONE <project>\_dry\results\sha\evit_b1\s1  final val MAE 626.54 | lowest val MAE 626.54 at step 8  (0.2 min)
+>> evaluate.py --run _dry\results\sha\evit_b1\s1 --targets sha,shb,mall,cc50 --corrupt sha --cpu
+sha\evit_b1\s1 -> sha   MAE  266.86 RMSE  294.59 (5 images)
+sha\evit_b1\s1 -> shb   MAE   60.58 RMSE   79.38 (5 images)
+sha\evit_b1\s1 -> mall  MAE   11.60 RMSE   11.97 (5 images)
+sha\evit_b1\s1 -> cc50  MAE 1863.82 RMSE 2462.21 (5 images)
+sha\evit_b1\s1 corrupted sha   mean MAE over 27 conditions  265.85 (worst jpeg_3 269.63)
+>> analyze.py
+<coursework folder>\MSCS824_AI_Project\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\numpy\_core\_methods.py:219: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+<coursework folder>\MSCS824_AI_Project\3_WORKING_FILES_DO_NOT_SUBMIT\_env\venv\Lib\site-packages\numpy\_core\_methods.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+== trained on sha
+  MobileNetV2      seeds 2  MAE  240.33 +- 32.19  RMSE  270.16 | shb   62.58 | mall   13.77 | cc50 1832.65 | corrupted  243.66 (RD +1%) | val-selected  240.33, test-selected  240.33
+  MobileNetV4-S    seeds 2  MAE  221.49 +- 61.76  RMSE  256.78 | shb   70.30 | mall   20.61 | cc50 1824.54 | corrupted  216.58 (RD -2%) | val-selected  221.49, test-selected  221.49
+  EfficientViT-B1  seeds 2  MAE  277.06 +- 14.42  RMSE  303.87 | shb   68.36 | mall   17.44 | cc50 1875.24 | corrupted  276.82 (RD -0%) | val-selected  277.06, test-selected  277.06
+summary written
+>> verify_results.py
+PASS sha   ids are unique 482 images
+PASS sha   official split sizes and head total (300, 182, 241677)
+PASS sha   validation images are the documented random draw 30 of 300
+PASS sha   test ids come from the official test folder only 
+PASS sha   stored points match the manifest (spot check) 
+PASS shb   ids are unique 716 images
+PASS shb   official split sizes and head total (400, 316, 88488)
+PASS shb   validation images are the documented random draw 40 of 400
+PASS shb   test ids come from the official test folder only 
+PASS shb   stored points match the manifest (spot check) 
+PASS qnrf  ids are unique 1535 images
+PASS qnrf  official split sizes and head total (1201, 334, 1251642)
+PASS qnrf  validation images are the documented random draw 120 of 1201
+PASS qnrf  test ids come from the official test folder only 
+PASS qnrf  stored points match the manifest (spot check) 
+PASS jhu   ids are unique 4372 images
+PASS jhu   validation images are the documented random draw 227 of 2272
+PASS jhu   test ids come from the official test folder only 
+PASS jhu   stored points match the manifest (spot check) 
+PASS mall  ids are unique 2000 images
+PASS mall  stored points match the manifest (spot check) 
+PASS cc50  ids are unique 50 images
+PASS cc50  official split sizes and head total (0, 50, 63974)
+PASS cc50  stored points match the manifest (spot check) 
+PASS hajj  ids are unique 383 images
+PASS hajj  stored points match the manifest (spot check) 
+INFO byte-identical images, sha train/val vs sha test: 1 [('train_IMG_121', 'test_IMG_98')]
+INFO byte-identical images, sha train/val vs shb test: 0 []
+INFO byte-identical images, sha train/val vs qnrf test: 0 []
+INFO byte-identical images, sha train/val vs jhu test: 0 []
+INFO byte-identical images, sha train/val vs mall test: 0 []
+INFO byte-identical images, sha train/val vs cc50 test: 0 []
+INFO byte-identical images, sha train/val vs hajj test: 0 []
+INFO byte-identical images, shb train/val vs sha test: 0 []
+INFO byte-identical images, shb train/val vs shb test: 0 []
+INFO byte-identical images, shb train/val vs qnrf test: 0 []
+INFO byte-identical images, shb train/val vs jhu test: 0 []
+INFO byte-identical images, shb train/val vs mall test: 0 []
+INFO byte-identical images, shb train/val vs cc50 test: 0 []
+INFO byte-identical images, shb train/val vs hajj test: 0 []
+INFO byte-identical images, qnrf train/val vs sha test: 0 []
+INFO byte-identical images, qnrf train/val vs shb test: 0 []
+INFO byte-identical images, qnrf train/val vs qnrf test: 0 []
+INFO byte-identical images, qnrf train/val vs jhu test: 2 [('train_img_1122', 'test_0591'), ('train_img_1185', 'test_1779')]
+INFO byte-identical images, qnrf train/val vs mall test: 0 []
+INFO byte-identical images, qnrf train/val vs cc50 test: 0 []
+INFO byte-identical images, qnrf train/val vs hajj test: 0 []
+INFO byte-identical images, jhu train/val vs sha test: 0 []
+INFO byte-identical images, jhu train/val vs shb test: 0 []
+INFO byte-identical images, jhu train/val vs qnrf test: 0 []
+INFO byte-identical images, jhu train/val vs jhu test: 0 []
+INFO byte-identical images, jhu train/val vs mall test: 0 []
+INFO byte-identical images, jhu train/val vs cc50 test: 0 []
+INFO byte-identical images, jhu train/val vs hajj test: 0 []
+PASS run sha\evit_b1\s0               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\evit_b1\s1               last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv2\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s0                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS run sha\mnv4\s1                  last-step weights tested, predictions complete largest difference between the prediction recorded at the last step and that of the reloaded weights 0.0000
+PASS summary sha   evit_b1            MAE 277.06 +- 14.42 over 2 seeds; corrupted 276.82; validation-selected checkpoint 277.06; lowest test MAE over checkpoints 277.06
+PASS summary sha   mnv2               MAE 240.33 +- 32.19 over 2 seeds; corrupted 243.66; validation-selected checkpoint 240.33; lowest test MAE over checkpoints 240.33
+PASS summary sha   mnv4               MAE 221.49 +- 61.76 over 2 seeds; corrupted 216.58; validation-selected checkpoint 221.49; lowest test MAE over checkpoints 221.49
+RESULT: ALL CHECKS PASSED
+DRY PIPELINE OK

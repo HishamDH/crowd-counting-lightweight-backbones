@@ -1,0 +1,76 @@
+{
+ "data": "shb",
+ "model": "mnv4",
+ "tag": "diagfbn_bf16",
+ "seed": 0,
+ "args": {
+  "data": "shb",
+  "model": "mnv4",
+  "seed": 0,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 10000,
+  "warmup": 300,
+  "val_every": 500,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "freeze_bn": true,
+  "precision": "bf16",
+  "tag": "diagfbn_bf16",
+  "no_ckpt": true,
+  "trace_test": false,
+  "cpu": false
+ },
+ "diverged": true,
+ "diverged_at_step": 3188,
+ "history": [
+  {
+   "step": 500,
+   "train_loss": 31.282312171936034,
+   "val_mae": 125.22087655067443,
+   "val_rmse": 160.60937722617817,
+   "seconds": 86.14951610565186
+  },
+  {
+   "step": 1000,
+   "train_loss": 17.13192542409897,
+   "val_mae": 126.40708289295435,
+   "val_rmse": 161.5469009266133,
+   "seconds": 169.35473132133484
+  },
+  {
+   "step": 1500,
+   "train_loss": 16.797525175094606,
+   "val_mae": 116.68143126964569,
+   "val_rmse": 152.88356723241884,
+   "seconds": 247.77468538284302
+  },
+  {
+   "step": 2000,
+   "train_loss": 15.716474585533142,
+   "val_mae": 124.97790860533715,
+   "val_rmse": 160.3644072425791,
+   "seconds": 325.4046220779419
+  },
+  {
+   "step": 2500,
+   "train_loss": 15.613841366291046,
+   "val_mae": 125.4689504802227,
+   "val_rmse": 160.77986105671457,
+   "seconds": 476.13483119010925
+  },
+  {
+   "step": 3000,
+   "train_loss": 15.680475907802581,
+   "val_mae": 126.01529123038054,
+   "val_rmse": 161.25533050743954,
+   "seconds": 670.3004393577576
+  }
+ ],
+ "best_val_mae": NaN,
+ "final_val_mae": NaN,
+ "train_seconds": 739.2843339443207
+}

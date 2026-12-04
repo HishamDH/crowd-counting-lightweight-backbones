@@ -1,0 +1,410 @@
+>> train shb mnv4 1 fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 1.48M
+  step    500  loss    26.670  val MAE   77.34 RMSE  103.17  best   77.34 @500  (23s)
+  step   1000  loss    12.424  val MAE  491.93 RMSE  812.07  best   77.34 @500  (39s)
+  step   1500  loss     9.901  val MAE   71.89 RMSE   99.20  best   71.89 @1500  (55s)
+  step   2000  loss     7.816  val MAE   26.03 RMSE   42.00  best   26.03 @2000  (70s)
+  step   2500  loss     8.295  val MAE  960.18 RMSE 1512.40  best   26.03 @2000  (85s)
+  step   3000  loss     8.098  val MAE   31.39 RMSE   53.98  best   26.03 @2000  (102s)
+  step   3500  loss     6.842  val MAE   31.23 RMSE   49.97  best   26.03 @2000  (117s)
+  step   4000  loss     7.497  val MAE   36.64 RMSE   57.10  best   26.03 @2000  (133s)
+  step   4500  loss     7.297  val MAE   32.65 RMSE   47.86  best   26.03 @2000  (149s)
+  step   5000  loss     5.720  val MAE   24.52 RMSE   41.87  best   24.52 @5000  (164s)
+  step   5500  loss     5.383  val MAE   28.98 RMSE   46.71  best   24.52 @5000  (180s)
+  step   6000  loss     6.838  val MAE   24.83 RMSE   41.07  best   24.52 @5000  (194s)
+  step   6500  loss     5.748  val MAE   17.25 RMSE   28.11  best   17.25 @6500  (216s)
+  step   7000  loss     5.184  val MAE   17.01 RMSE   24.16  best   17.01 @7000  (237s)
+  step   7500  loss     5.192  val MAE   24.07 RMSE   37.42  best   17.01 @7000  (262s)
+  step   8000  loss     5.076  val MAE   20.51 RMSE   31.70  best   17.01 @7000  (283s)
+  step   8500  loss     4.834  val MAE   30.14 RMSE   43.64  best   17.01 @7000  (300s)
+  step   9000  loss     4.572  val MAE   22.54 RMSE   33.06  best   17.01 @7000  (318s)
+  step   9500  loss     4.726  val MAE   22.78 RMSE   33.10  best   17.01 @7000  (335s)
+  step  10000  loss     4.348  val MAE   23.25 RMSE   33.54  best   17.01 @7000  (352s)
+DONE <project>\results\shb\mnv4_fp32\s1  final val MAE 23.25 | lowest val MAE 17.01 at step 7000  (5.9 min)
+>> test <project>\results\shb\mnv4_fp32\s1
+shb\mnv4_fp32\s1 -> shb   MAE   19.52 RMSE   29.71 (316 images)
+>> train shb mnv4 1 rerun
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 1.48M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    500  loss    26.009  val MAE  378.44 RMSE  401.07  best  378.44 @500  (24s)
+  step   1000  loss    11.386  val MAE  201.75 RMSE  512.79  best  201.75 @1000  (43s)
+  step   1500  loss     9.187  val MAE 3331.13 RMSE 7586.78  best  201.75 @1000  (65s)
+  step   2000  loss     8.617  val MAE   24.18 RMSE   39.26  best   24.18 @2000  (85s)
+  step   2500  loss     8.620  val MAE   32.18 RMSE   55.97  best   24.18 @2000  (107s)
+  step   3000  loss     7.572  val MAE   58.22 RMSE   89.19  best   24.18 @2000  (126s)
+  step   3500  loss     7.124  val MAE   36.74 RMSE   54.13  best   24.18 @2000  (144s)
+  step   4000  loss     6.260  val MAE   37.07 RMSE   70.31  best   24.18 @2000  (160s)
+  step   4500  loss     6.543  val MAE  110.73 RMSE  209.93  best   24.18 @2000  (176s)
+  step   5000  loss     5.705  val MAE  428.83 RMSE 1041.85  best   24.18 @2000  (193s)
+  step   5500  loss     5.869  val MAE   27.29 RMSE   43.23  best   24.18 @2000  (209s)
+  step   6000  loss     5.408  val MAE   26.36 RMSE   42.09  best   24.18 @2000  (229s)
+  step   6500  loss     5.709  val MAE   18.10 RMSE   32.19  best   18.10 @6500  (251s)
+  step   7000  loss     4.869  val MAE   15.90 RMSE   21.60  best   15.90 @7000  (272s)
+  step   7500  loss     4.866  val MAE   18.94 RMSE   30.79  best   15.90 @7000  (303s)
+  step   8000  loss     4.740  val MAE   22.41 RMSE   35.07  best   15.90 @7000  (334s)
+  step   8500  loss     4.545  val MAE   23.71 RMSE   33.51  best   15.90 @7000  (361s)
+  step   9000  loss     4.247  val MAE   20.37 RMSE   29.55  best   15.90 @7000  (381s)
+  step   9500  loss     4.419  val MAE   23.16 RMSE   33.83  best   15.90 @7000  (401s)
+  step  10000  loss     4.072  val MAE   24.13 RMSE   35.51  best   15.90 @7000  (422s)
+DONE <project>\results\shb\mnv4_rerun\s1  final val MAE 24.13 | lowest val MAE 15.90 at step 7000  (7.0 min)
+>> test <project>\results\shb\mnv4_rerun\s1
+shb\mnv4_rerun\s1 -> shb   MAE   20.86 RMSE   34.49 (316 images)
+>> train shb mnv3 2 fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 3.19M
+  step    500  loss    32.204  val MAE   45.62 RMSE   69.63  best   45.62 @500  (24s)
+  step   1000  loss    10.499  val MAE   54.90 RMSE   83.95  best   45.62 @500  (46s)
+  step   1500  loss     8.062  val MAE   33.36 RMSE   63.42  best   33.36 @1500  (69s)
+  step   2000  loss     6.704  val MAE   26.60 RMSE   44.12  best   26.60 @2000  (89s)
+  step   2500  loss     5.735  val MAE   63.30 RMSE  162.37  best   26.60 @2000  (113s)
+  step   3000  loss     5.279  val MAE   84.21 RMSE  299.93  best   26.60 @2000  (138s)
+  step   3500  loss     4.762  val MAE   31.17 RMSE   48.71  best   26.60 @2000  (162s)
+  step   4000  loss     4.490  val MAE   90.53 RMSE  385.79  best   26.60 @2000  (184s)
+  step   4500  loss     4.342  val MAE   49.92 RMSE  213.93  best   26.60 @2000  (205s)
+  step   5000  loss     4.188  val MAE   70.52 RMSE  245.90  best   26.60 @2000  (228s)
+  step   5500  loss     3.958  val MAE   30.32 RMSE   45.29  best   26.60 @2000  (250s)
+  step   6000  loss     3.873  val MAE   33.57 RMSE   64.36  best   26.60 @2000  (272s)
+  step   6500  loss     3.685  val MAE   32.89 RMSE   50.54  best   26.60 @2000  (294s)
+  step   7000  loss     3.478  val MAE  100.53 RMSE  484.02  best   26.60 @2000  (315s)
+  step   7500  loss     3.346  val MAE   45.33 RMSE  108.96  best   26.60 @2000  (335s)
+  step   8000  loss     3.275  val MAE   45.88 RMSE  117.40  best   26.60 @2000  (356s)
+  step   8500  loss     3.158  val MAE   55.48 RMSE  175.75  best   26.60 @2000  (386s)
+  step   9000  loss     3.353  val MAE   61.11 RMSE  197.98  best   26.60 @2000  (420s)
+  step   9500  loss     3.216  val MAE   76.50 RMSE  303.18  best   26.60 @2000  (451s)
+  step  10000  loss     3.163  val MAE   74.09 RMSE  311.53  best   26.60 @2000  (476s)
+DONE <project>\results\shb\mnv3_fp32\s2  final val MAE 74.09 | lowest val MAE 26.60 at step 2000  (7.9 min)
+>> test <project>\results\shb\mnv3_fp32\s2
+shb\mnv3_fp32\s2 -> shb   MAE   37.89 RMSE  155.65 (316 images)
+>> train shb mnv3 2 rerun
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 3.19M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    500  loss    32.225  val MAE   50.80 RMSE   76.76  best   50.80 @500  (31s)
+  step   1000  loss    10.571  val MAE   55.34 RMSE   86.97  best   50.80 @500  (57s)
+  step   1500  loss     8.242  val MAE   34.84 RMSE   55.80  best   34.84 @1500  (79s)
+  step   2000  loss     6.751  val MAE   29.56 RMSE   48.23  best   29.56 @2000  (102s)
+  step   2500  loss     5.704  val MAE   44.59 RMSE  114.79  best   29.56 @2000  (126s)
+  step   3000  loss     5.274  val MAE   88.77 RMSE  321.95  best   29.56 @2000  (153s)
+  step   3500  loss     4.690  val MAE   47.48 RMSE  125.76  best   29.56 @2000  (183s)
+  step   4000  loss     4.479  val MAE   74.02 RMSE  264.21  best   29.56 @2000  (210s)
+  step   4500  loss     4.263  val MAE   58.15 RMSE  208.06  best   29.56 @2000  (235s)
+  step   5000  loss     4.132  val MAE   75.10 RMSE  299.35  best   29.56 @2000  (258s)
+  step   5500  loss     3.921  val MAE   56.07 RMSE  185.92  best   29.56 @2000  (282s)
+  step   6000  loss     3.816  val MAE   77.82 RMSE  278.69  best   29.56 @2000  (306s)
+  step   6500  loss     3.634  val MAE   48.76 RMSE  120.82  best   29.56 @2000  (330s)
+  step   7000  loss     3.427  val MAE   56.20 RMSE  211.43  best   29.56 @2000  (355s)
+  step   7500  loss     3.303  val MAE   65.61 RMSE  260.90  best   29.56 @2000  (380s)
+  step   8000  loss     3.255  val MAE   82.25 RMSE  353.10  best   29.56 @2000  (418s)
+  step   8500  loss     3.132  val MAE   56.85 RMSE  208.16  best   29.56 @2000  (455s)
+  step   9000  loss     3.324  val MAE   40.08 RMSE   93.36  best   29.56 @2000  (484s)
+  step   9500  loss     3.196  val MAE   82.12 RMSE  354.65  best   29.56 @2000  (509s)
+  step  10000  loss     3.145  val MAE   51.07 RMSE  178.22  best   29.56 @2000  (534s)
+DONE <project>\results\shb\mnv3_rerun\s2  final val MAE 51.07 | lowest val MAE 29.56 at step 2000  (8.9 min)
+>> test <project>\results\shb\mnv3_rerun\s2
+shb\mnv3_rerun\s2 -> shb   MAE   37.35 RMSE  134.87 (316 images)
+>> train shb evit_b1 3 fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 4.77M
+  step    500  loss    50.022  val MAE   45.63 RMSE   74.68  best   45.63 @500  (34s)
+  step   1000  loss    12.232  val MAE   24.18 RMSE   38.84  best   24.18 @1000  (68s)
+  step   1500  loss     9.278  val MAE   26.95 RMSE   41.22  best   24.18 @1000  (101s)
+  step   2000  loss     7.538  val MAE   26.56 RMSE   43.28  best   24.18 @1000  (140s)
+  step   2500  loss     6.116  val MAE   36.90 RMSE   57.83  best   24.18 @1000  (179s)
+  step   3000  loss     5.895  val MAE   20.44 RMSE   30.49  best   20.44 @3000  (214s)
+  step   3500  loss     5.251  val MAE   27.30 RMSE   53.36  best   20.44 @3000  (249s)
+  step   4000  loss     5.063  val MAE   34.59 RMSE   49.08  best   20.44 @3000  (283s)
+  step   4500  loss     4.637  val MAE   16.55 RMSE   23.90  best   16.55 @4500  (317s)
+  step   5000  loss     4.272  val MAE   37.04 RMSE   58.40  best   16.55 @4500  (353s)
+  step   5500  loss     4.224  val MAE   22.03 RMSE   32.79  best   16.55 @4500  (391s)
+  step   6000  loss     4.021  val MAE   19.90 RMSE   33.65  best   16.55 @4500  (439s)
+  step   6500  loss     4.013  val MAE   27.31 RMSE   42.81  best   16.55 @4500  (486s)
+  step   7000  loss     3.773  val MAE   14.02 RMSE   20.76  best   14.02 @7000  (522s)
+  step   7500  loss     3.700  val MAE   19.39 RMSE   28.80  best   14.02 @7000  (558s)
+  step   8000  loss     3.663  val MAE   12.47 RMSE   19.19  best   12.47 @8000  (588s)
+  step   8500  loss     3.518  val MAE   25.00 RMSE   44.10  best   12.47 @8000  (618s)
+  step   9000  loss     3.542  val MAE   16.49 RMSE   23.53  best   12.47 @8000  (646s)
+  step   9500  loss     3.514  val MAE   19.27 RMSE   30.26  best   12.47 @8000  (674s)
+  step  10000  loss     3.422  val MAE   14.97 RMSE   23.08  best   12.47 @8000  (703s)
+DONE <project>\results\shb\evit_b1_fp32\s3  final val MAE 14.97 | lowest val MAE 12.47 at step 8000  (11.7 min)
+>> test <project>\results\shb\evit_b1_fp32\s3
+shb\evit_b1_fp32\s3 -> shb   MAE   16.52 RMSE   27.85 (316 images)
+>> train shb evit_b1 3 rerun
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 4.77M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    500  loss    49.756  val MAE   47.39 RMSE   77.39  best   47.39 @500  (29s)
+  step   1000  loss    12.159  val MAE   20.90 RMSE   37.29  best   20.90 @1000  (54s)
+  step   1500  loss     9.370  val MAE   52.24 RMSE   81.42  best   20.90 @1000  (79s)
+  step   2000  loss     7.456  val MAE   32.95 RMSE   62.61  best   20.90 @1000  (105s)
+  step   2500  loss     6.203  val MAE   39.87 RMSE   59.81  best   20.90 @1000  (130s)
+  step   3000  loss     5.814  val MAE   40.47 RMSE   62.16  best   20.90 @1000  (155s)
+  step   3500  loss     5.172  val MAE   33.00 RMSE   45.32  best   20.90 @1000  (181s)
+  step   4000  loss     5.023  val MAE   41.13 RMSE   58.96  best   20.90 @1000  (207s)
+  step   4500  loss     4.544  val MAE   20.48 RMSE   32.78  best   20.48 @4500  (233s)
+  step   5000  loss     4.183  val MAE   27.65 RMSE   40.92  best   20.48 @4500  (259s)
+  step   5500  loss     4.138  val MAE   16.11 RMSE   27.99  best   16.11 @5500  (283s)
+  step   6000  loss     3.960  val MAE   27.99 RMSE   51.42  best   16.11 @5500  (308s)
+  step   6500  loss     3.890  val MAE   15.29 RMSE   21.76  best   15.29 @6500  (332s)
+  step   7000  loss     3.723  val MAE   18.62 RMSE   28.52  best   15.29 @6500  (355s)
+  step   7500  loss     3.641  val MAE   31.42 RMSE   67.90  best   15.29 @6500  (379s)
+  step   8000  loss     3.600  val MAE   21.33 RMSE   46.16  best   15.29 @6500  (403s)
+  step   8500  loss     3.462  val MAE   21.26 RMSE   34.58  best   15.29 @6500  (426s)
+  step   9000  loss     3.464  val MAE   17.04 RMSE   24.78  best   15.29 @6500  (449s)
+  step   9500  loss     3.445  val MAE   66.68 RMSE  142.55  best   15.29 @6500  (474s)
+  step  10000  loss     3.360  val MAE   34.94 RMSE   80.63  best   15.29 @6500  (502s)
+DONE <project>\results\shb\evit_b1_rerun\s3  final val MAE 34.94 | lowest val MAE 15.29 at step 6500  (8.4 min)
+>> test <project>\results\shb\evit_b1_rerun\s3
+shb\evit_b1_rerun\s3 -> shb   MAE   45.27 RMSE  115.95 (316 images)
+>> train shb evit_b1 4 fp32
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 4.77M
+  step    500  loss    51.272  val MAE   46.54 RMSE   77.03  best   46.54 @500  (31s)
+  step   1000  loss    12.529  val MAE   47.92 RMSE   78.55  best   46.54 @500  (58s)
+  step   1500  loss     9.720  val MAE   29.49 RMSE   53.71  best   29.49 @1500  (85s)
+  step   2000  loss     8.199  val MAE   34.48 RMSE   55.09  best   29.49 @1500  (113s)
+  step   2500  loss     6.514  val MAE   36.30 RMSE   85.32  best   29.49 @1500  (142s)
+  step   3000  loss     5.911  val MAE   26.38 RMSE   58.99  best   26.38 @3000  (174s)
+  step   3500  loss     5.304  val MAE   41.46 RMSE   92.36  best   26.38 @3000  (205s)
+  step   4000  loss     5.057  val MAE  207.32 RMSE  293.98  best   26.38 @3000  (235s)
+  step   4500  loss     4.621  val MAE   35.44 RMSE   76.61  best   26.38 @3000  (265s)
+  step   5000  loss     4.449  val MAE    9.65 RMSE   15.61  best    9.65 @5000  (296s)
+  step   5500  loss     4.094  val MAE   14.31 RMSE   31.18  best    9.65 @5000  (325s)
+  step   6000  loss     3.977  val MAE   25.00 RMSE   57.90  best    9.65 @5000  (354s)
+  step   6500  loss     3.807  val MAE   22.76 RMSE   30.97  best    9.65 @5000  (383s)
+  step   7000  loss     3.862  val MAE   23.91 RMSE   48.98  best    9.65 @5000  (409s)
+  step   7500  loss     3.754  val MAE   22.51 RMSE   46.83  best    9.65 @5000  (438s)
+  step   8000  loss     3.610  val MAE   37.38 RMSE   78.72  best    9.65 @5000  (464s)
+  step   8500  loss     3.689  val MAE   31.82 RMSE   72.22  best    9.65 @5000  (491s)
+  step   9000  loss     3.490  val MAE   42.27 RMSE   91.80  best    9.65 @5000  (518s)
+  step   9500  loss     3.590  val MAE   33.99 RMSE   72.73  best    9.65 @5000  (546s)
+  step  10000  loss     3.599  val MAE   42.12 RMSE   86.00  best    9.65 @5000  (574s)
+DONE <project>\results\shb\evit_b1_fp32\s4  final val MAE 42.12 | lowest val MAE 9.65 at step 5000  (9.6 min)
+>> test <project>\results\shb\evit_b1_fp32\s4
+shb\evit_b1_fp32\s4 -> shb   MAE   45.98 RMSE   94.75 (316 images)
+>> train shb evit_b1 4 rerun
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 4.77M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step    500  loss    51.311  val MAE   47.11 RMSE   78.59  best   47.11 @500  (29s)
+  step   1000  loss    12.508  val MAE   45.93 RMSE   78.68  best   45.93 @1000  (56s)
+  step   1500  loss     9.697  val MAE   27.70 RMSE   51.37  best   27.70 @1500  (81s)
+  step   2000  loss     8.272  val MAE   16.07 RMSE   23.64  best   16.07 @2000  (103s)
+  step   2500  loss     6.830  val MAE   17.04 RMSE   33.64  best   16.07 @2000  (126s)
+  step   3000  loss     6.085  val MAE   34.27 RMSE   79.46  best   16.07 @2000  (148s)
+  step   3500  loss     5.421  val MAE   78.62 RMSE  207.85  best   16.07 @2000  (171s)
+  step   4000  loss     5.133  val MAE 1615.79 RMSE 1896.45  best   16.07 @2000  (193s)
+  step   4500  loss     4.750  val MAE   36.46 RMSE  106.39  best   16.07 @2000  (215s)
+  step   5000  loss     4.667  val MAE   40.44 RMSE  116.44  best   16.07 @2000  (238s)
+  step   5500  loss     4.268  val MAE   45.35 RMSE  130.54  best   16.07 @2000  (268s)
+  step   6000  loss     4.156  val MAE   92.53 RMSE  338.57  best   16.07 @2000  (324s)
+  step   6500  loss     3.935  val MAE   51.03 RMSE  158.17  best   16.07 @2000  (355s)
+  step   7000  loss     4.012  val MAE   61.72 RMSE  217.23  best   16.07 @2000  (381s)
+  step   7500  loss     3.918  val MAE  190.47 RMSE  677.52  best   16.07 @2000  (406s)
+  step   8000  loss     3.741  val MAE  214.97 RMSE  821.88  best   16.07 @2000  (431s)
+  step   8500  loss     3.837  val MAE  113.87 RMSE  403.12  best   16.07 @2000  (457s)
+  step   9000  loss     3.625  val MAE   92.02 RMSE  310.48  best   16.07 @2000  (481s)
+  step   9500  loss     3.755  val MAE  112.76 RMSE  428.68  best   16.07 @2000  (506s)
+  step  10000  loss     3.756  val MAE  139.25 RMSE  491.39  best   16.07 @2000  (534s)
+DONE <project>\results\shb\evit_b1_rerun\s4  final val MAE 139.25 | lowest val MAE 16.07 at step 2000  (8.9 min)
+>> test <project>\results\shb\evit_b1_rerun\s4
+shb\evit_b1_rerun\s4 -> shb   MAE  129.99 RMSE  462.44 (316 images)
+>> train sha mnv2 0 long30k
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 5080 | train 270 | val 30 | parameters 1.94M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step   1500  loss    94.237  val MAE  117.31 RMSE  227.63  best  117.31 @1500  (62s)
+  step   3000  loss    73.031  val MAE   86.29 RMSE  161.87  best   86.29 @3000  (104s)
+  step   4500  loss    64.649  val MAE   95.22 RMSE  181.55  best   86.29 @3000  (147s)
+  step   6000  loss    59.154  val MAE   95.67 RMSE  203.55  best   86.29 @3000  (188s)
+  step   7500  loss    56.190  val MAE  106.17 RMSE  184.18  best   86.29 @3000  (232s)
+  step   9000  loss    53.590  val MAE   90.52 RMSE  172.26  best   86.29 @3000  (289s)
+  step  10500  loss    50.993  val MAE   75.39 RMSE  130.21  best   75.39 @10500  (335s)
+  step  12000  loss    48.826  val MAE   90.50 RMSE  187.10  best   75.39 @10500  (378s)
+  step  13500  loss    46.874  val MAE   77.52 RMSE  172.18  best   75.39 @10500  (425s)
+  step  15000  loss    44.457  val MAE   70.30 RMSE  149.17  best   70.30 @15000  (482s)
+  step  16500  loss    42.445  val MAE   75.12 RMSE  160.52  best   70.30 @15000  (527s)
+  step  18000  loss    41.176  val MAE   78.01 RMSE  166.86  best   70.30 @15000  (573s)
+  step  19500  loss    39.145  val MAE   78.51 RMSE  170.09  best   70.30 @15000  (617s)
+  step  21000  loss    38.028  val MAE   78.44 RMSE  171.11  best   70.30 @15000  (754s)
+  step  22500  loss    36.493  val MAE   80.71 RMSE  171.79  best   70.30 @15000  (797s)
+  step  24000  loss    35.646  val MAE   78.53 RMSE  170.45  best   70.30 @15000  (838s)
+  step  25500  loss    34.923  val MAE   75.39 RMSE  159.14  best   70.30 @15000  (878s)
+  step  27000  loss    34.124  val MAE   76.29 RMSE  162.49  best   70.30 @15000  (919s)
+  step  28500  loss    33.909  val MAE   76.10 RMSE  163.05  best   70.30 @15000  (960s)
+  step  30000  loss    33.665  val MAE   76.40 RMSE  161.72  best   70.30 @15000  (1001s)
+DONE <project>\results\sha\mnv2_long30k\s0  final val MAE 76.40 | lowest val MAE 70.30 at step 15000  (16.7 min)
+>> test <project>\results\sha\mnv2_long30k\s0
+sha\mnv2_long30k\s0 -> sha   MAE   67.73 RMSE  110.59 (182 images)
+>> train sha fastvit 0 long30k
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 270 | val 30 | parameters 3.33M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step   1500  loss    88.631  val MAE  119.61 RMSE  256.07  best  119.61 @1500  (60s)
+  step   3000  loss    64.841  val MAE   76.06 RMSE  142.58  best   76.06 @3000  (200s)
+  step   4500  loss    52.695  val MAE   86.97 RMSE  181.82  best   76.06 @3000  (254s)
+  step   6000  loss    48.657  val MAE   90.04 RMSE  187.95  best   76.06 @3000  (307s)
+  step   7500  loss    41.130  val MAE   98.80 RMSE  169.44  best   76.06 @3000  (361s)
+  step   9000  loss    38.001  val MAE   98.21 RMSE  146.24  best   76.06 @3000  (415s)
+  step  10500  loss    38.462  val MAE   81.77 RMSE  164.85  best   76.06 @3000  (468s)
+  step  12000  loss    32.405  val MAE   72.46 RMSE  153.64  best   72.46 @12000  (524s)
+  step  13500  loss    30.333  val MAE   80.36 RMSE  156.50  best   72.46 @12000  (581s)
+  step  15000  loss    27.421  val MAE   79.63 RMSE  159.99  best   72.46 @12000  (737s)
+Traceback (most recent call last):
+  File "<project>\code\train.py", line 259, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\train.py", line 212, in main
+    scaler.scale(loss).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<project>\_env\venv\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<project>\_env\venv\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<project>\_env\venv\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+RuntimeError: cuDNN error: CUDNN_STATUS_EXECUTION_FAILED_CUDA_DRIVER
+>> train sha evit_b1 0 long30k
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 270 | val 30 | parameters 4.77M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step   1500  loss    85.138  val MAE  110.49 RMSE  220.27  best  110.49 @1500  (287s)
+  step   3000  loss    57.591  val MAE  110.89 RMSE  203.10  best  110.49 @1500  (348s)
+  step   4500  loss    49.912  val MAE   81.65 RMSE  160.86  best   81.65 @4500  (415s)
+  step   6000  loss    44.710  val MAE   72.17 RMSE  157.13  best   72.17 @6000  (483s)
+  step   7500  loss    39.727  val MAE  125.32 RMSE  172.01  best   72.17 @6000  (546s)
+  step   9000  loss    36.751  val MAE   82.88 RMSE  163.26  best   72.17 @6000  (616s)
+  step  10500  loss    33.501  val MAE   81.87 RMSE  151.72  best   72.17 @6000  (680s)
+  step  12000  loss    31.202  val MAE   77.62 RMSE  162.58  best   72.17 @6000  (744s)
+  step  13500  loss    29.118  val MAE   83.55 RMSE  169.02  best   72.17 @6000  (803s)
+  step  15000  loss    26.865  val MAE   77.31 RMSE  173.49  best   72.17 @6000  (859s)
+  step  16500  loss    24.902  val MAE   82.87 RMSE  166.50  best   72.17 @6000  (915s)
+  step  18000  loss    23.706  val MAE   83.60 RMSE  191.86  best   72.17 @6000  (970s)
+  step  19500  loss    21.921  val MAE   73.37 RMSE  158.28  best   72.17 @6000  (1025s)
+  step  21000  loss    21.003  val MAE   72.99 RMSE  158.33  best   72.17 @6000  (1080s)
+  step  22500  loss    19.902  val MAE   77.81 RMSE  168.62  best   72.17 @6000  (1134s)
+  step  24000  loss    19.322  val MAE   73.43 RMSE  159.60  best   72.17 @6000  (1189s)
+  step  25500  loss    18.723  val MAE   73.11 RMSE  162.31  best   72.17 @6000  (1244s)
+  step  27000  loss    18.269  val MAE   74.32 RMSE  165.43  best   72.17 @6000  (1299s)
+  step  28500  loss    18.036  val MAE   72.92 RMSE  162.51  best   72.17 @6000  (1354s)
+  step  30000  loss    17.987  val MAE   72.85 RMSE  161.95  best   72.17 @6000  (1408s)
+DONE <project>\results\sha\evit_b1_long30k\s0  final val MAE 72.85 | lowest val MAE 72.17 at step 6000  (23.5 min)
+>> test <project>\results\sha\evit_b1_long30k\s0
+sha\evit_b1_long30k\s0 -> sha   MAE   70.78 RMSE  120.12 (182 images)
+>> train shb mnv2 0 long30k
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 1.94M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step   1500  loss    13.586  val MAE   36.65 RMSE   55.50  best   36.65 @1500  (43s)
+  step   3000  loss     6.458  val MAE   30.79 RMSE   50.21  best   30.79 @3000  (81s)
+  step   4500  loss     5.835  val MAE   49.25 RMSE   75.57  best   30.79 @3000  (119s)
+  step   6000  loss     5.299  val MAE   34.17 RMSE   56.80  best   30.79 @3000  (158s)
+  step   7500  loss     4.930  val MAE   20.28 RMSE   33.24  best   20.28 @7500  (197s)
+  step   9000  loss     4.594  val MAE   13.32 RMSE   21.26  best   13.32 @9000  (235s)
+  step  10500  loss     4.533  val MAE    9.50 RMSE   13.02  best    9.50 @10500  (274s)
+  step  12000  loss     4.146  val MAE   16.46 RMSE   25.34  best    9.50 @10500  (312s)
+  step  13500  loss     3.999  val MAE    8.00 RMSE   12.90  best    8.00 @13500  (350s)
+  step  15000  loss     3.614  val MAE   12.76 RMSE   23.21  best    8.00 @13500  (388s)
+  step  16500  loss     3.429  val MAE   14.84 RMSE   23.44  best    8.00 @13500  (425s)
+  step  18000  loss     3.169  val MAE    8.91 RMSE   13.14  best    8.00 @13500  (463s)
+  step  19500  loss     3.028  val MAE   13.33 RMSE   21.08  best    8.00 @13500  (500s)
+  step  21000  loss     2.808  val MAE   16.71 RMSE   25.73  best    8.00 @13500  (538s)
+  step  22500  loss     2.732  val MAE   14.89 RMSE   23.00  best    8.00 @13500  (576s)
+  step  24000  loss     2.554  val MAE   13.16 RMSE   19.51  best    8.00 @13500  (613s)
+  step  25500  loss     2.485  val MAE   16.39 RMSE   23.67  best    8.00 @13500  (651s)
+  step  27000  loss     2.397  val MAE   14.83 RMSE   21.91  best    8.00 @13500  (688s)
+  step  28500  loss     2.411  val MAE   13.12 RMSE   18.88  best    8.00 @13500  (727s)
+  step  30000  loss     2.354  val MAE   13.71 RMSE   19.86  best    8.00 @13500  (764s)
+DONE <project>\results\shb\mnv2_long30k\s0  final val MAE 13.71 | lowest val MAE 8.00 at step 13500  (12.7 min)
+>> test <project>\results\shb\mnv2_long30k\s0
+shb\mnv2_long30k\s0 -> shb   MAE   11.54 RMSE   16.19 (316 images)
+>> train shb fastvit 0 long30k
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 3.33M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step   1500  loss    23.420  val MAE   36.09 RMSE   59.46  best   36.09 @1500  (53s)
+  step   3000  loss     7.777  val MAE   28.26 RMSE   44.43  best   28.26 @3000  (103s)
+  step   4500  loss     5.726  val MAE   17.05 RMSE   25.48  best   17.05 @4500  (152s)
+  step   6000  loss     4.576  val MAE   21.76 RMSE   34.03  best   17.05 @4500  (202s)
+  step   7500  loss     4.271  val MAE   18.81 RMSE   28.50  best   17.05 @4500  (252s)
+  step   9000  loss     3.830  val MAE   17.85 RMSE   34.11  best   17.05 @4500  (301s)
+  step  10500  loss     3.632  val MAE   50.94 RMSE  109.71  best   17.05 @4500  (350s)
+  step  12000  loss     3.409  val MAE   28.40 RMSE   65.91  best   17.05 @4500  (400s)
+  step  13500  loss     3.330  val MAE   57.90 RMSE  133.93  best   17.05 @4500  (449s)
+  step  15000  loss     3.078  val MAE   20.31 RMSE   37.35  best   17.05 @4500  (498s)
+  step  16500  loss     2.961  val MAE   22.81 RMSE   47.48  best   17.05 @4500  (547s)
+  step  18000  loss     2.792  val MAE   18.43 RMSE   40.42  best   17.05 @4500  (597s)
+  step  19500  loss     2.749  val MAE   74.08 RMSE  144.22  best   17.05 @4500  (646s)
+  step  21000  loss     2.603  val MAE   38.50 RMSE   82.81  best   17.05 @4500  (695s)
+  step  22500  loss     2.619  val MAE   14.45 RMSE   24.16  best   14.45 @22500  (745s)
+  step  24000  loss     2.491  val MAE   14.40 RMSE   24.42  best   14.40 @24000  (794s)
+  step  25500  loss     2.494  val MAE   25.66 RMSE   49.23  best   14.40 @24000  (843s)
+  step  27000  loss     2.444  val MAE   12.08 RMSE   18.63  best   12.08 @27000  (893s)
+  step  28500  loss     2.480  val MAE   14.44 RMSE   23.41  best   12.08 @27000  (942s)
+  step  30000  loss     2.434  val MAE   24.29 RMSE   46.30  best   12.08 @27000  (992s)
+DONE <project>\results\shb\fastvit_long30k\s0  final val MAE 24.29 | lowest val MAE 12.08 at step 27000  (16.5 min)
+>> test <project>\results\shb\fastvit_long30k\s0
+shb\fastvit_long30k\s0 -> shb   MAE   26.74 RMSE   46.19 (316 images)
+>> train shb evit_b1 0 long30k
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device cuda NVIDIA GeForce RTX 5080 | train 360 | val 40 | parameters 4.77M
+<project>\code\train.py:215: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  step   1500  loss    27.038  val MAE   49.70 RMSE   79.34  best   49.70 @1500  (59s)
+  step   3000  loss     6.771  val MAE   33.77 RMSE   52.90  best   33.77 @3000  (115s)
+  step   4500  loss     5.276  val MAE   71.86 RMSE   95.12  best   33.77 @3000  (171s)
+  step   6000  loss     4.610  val MAE   19.53 RMSE   29.87  best   19.53 @6000  (227s)
+  step   7500  loss     4.231  val MAE   14.59 RMSE   24.66  best   14.59 @7500  (282s)
+  step   9000  loss     4.112  val MAE   18.34 RMSE   25.98  best   14.59 @7500  (338s)
+  step  10500  loss     3.716  val MAE   89.10 RMSE  223.15  best   14.59 @7500  (394s)
+  step  12000  loss     3.558  val MAE   43.27 RMSE  105.26  best   14.59 @7500  (449s)
+  step  13500  loss     3.412  val MAE   39.66 RMSE   82.81  best   14.59 @7500  (505s)
+  step  15000  loss     3.208  val MAE   23.86 RMSE   43.34  best   14.59 @7500  (560s)
+  step  16500  loss     3.044  val MAE   38.62 RMSE   92.93  best   14.59 @7500  (616s)
+  step  18000  loss     2.921  val MAE   83.95 RMSE  252.78  best   14.59 @7500  (672s)
+  step  19500  loss     2.826  val MAE   82.20 RMSE  248.88  best   14.59 @7500  (728s)
+  step  21000  loss     2.675  val MAE   44.57 RMSE  143.16  best   14.59 @7500  (784s)
+  step  22500  loss     2.667  val MAE  126.23 RMSE  367.02  best   14.59 @7500  (839s)
+  step  24000  loss     2.541  val MAE   74.15 RMSE  220.48  best   14.59 @7500  (895s)
+  step  25500  loss     2.527  val MAE  104.71 RMSE  280.51  best   14.59 @7500  (951s)
+  step  27000  loss     2.465  val MAE   82.29 RMSE  249.69  best   14.59 @7500  (1006s)
+  step  28500  loss     2.491  val MAE   54.82 RMSE  162.73  best   14.59 @7500  (1062s)
+  step  30000  loss     2.462  val MAE  142.15 RMSE  399.42  best   14.59 @7500  (1117s)
+DONE <project>\results\shb\evit_b1_long30k\s0  final val MAE 142.15 | lowest val MAE 14.59 at step 7500  (18.6 min)
+>> test <project>\results\shb\evit_b1_long30k\s0
+shb\evit_b1_long30k\s0 -> shb   MAE  131.91 RMSE  355.19 (316 images)
+REVIEW EXTRAS DONE

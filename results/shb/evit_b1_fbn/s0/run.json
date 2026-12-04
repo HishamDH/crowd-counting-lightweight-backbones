@@ -1,0 +1,32 @@
+{
+ "data": "shb",
+ "model": "evit_b1",
+ "tag": "fbn",
+ "seed": 0,
+ "args": {
+  "data": "shb",
+  "model": "evit_b1",
+  "seed": 0,
+  "lr": 0.0001,
+  "wd": 0.0001,
+  "bs": 8,
+  "steps": 10000,
+  "warmup": 300,
+  "val_every": 500,
+  "loss": "bayes",
+  "aug": "std",
+  "width": 128,
+  "scratch": false,
+  "freeze_bn": true,
+  "tag": "fbn",
+  "no_ckpt": false,
+  "trace_test": true,
+  "cpu": false
+ },
+ "diverged": true,
+ "diverged_at_step": 349,
+ "history": [],
+ "best_val_mae": NaN,
+ "final_val_mae": NaN,
+ "train_seconds": 20.907109022140503
+}

@@ -1,0 +1,16 @@
+{
+ "run": "sha\\fastvit\\s1",
+ "steps": 1000,
+ "lr": 0.0001,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "completed_steps": 1000,
+ "val_mae_before": 80.32609888712565,
+ "test_mae_before": 69.0002322773357,
+ "val_mae": 80.11271629333496,
+ "test_mae": 68.99649307754014,
+ "test_bias": -13.22967302930224,
+ "final_loss": 24.129468898773194,
+ "seconds": 33.64746451377869
+}

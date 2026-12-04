@@ -1,0 +1,21 @@
+>> unpack.py mall
+extracting <project>\_data\mall\mall_dataset.zip
+mall unpacked: 2006 files
+>> prepare_data.py mall <project>\_data\mall\x
+200 images
+400 images
+600 images
+800 images
+1000 images
+1200 images
+1400 images
+1600 images
+1800 images
+2000 images
+DONE mall {'test': 2000} heads {'test': 62315} count range 13..53 resized 0 duplicates 0 min side 480
+>> unpack.py cc50
+extracting <project>\_data\cc50\UCFCrowdCountingDataset_CVPR13.rar
+cc50 unpacked: 101 files
+>> prepare_data.py cc50 <project>\_data\cc50\x
+DONE cc50 {'test': 50} heads {'test': 63974} count range 96..4633 resized 0 duplicates 0 min side 328
+PREP DONE mall cc50

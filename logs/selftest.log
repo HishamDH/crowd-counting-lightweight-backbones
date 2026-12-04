@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+PASS model mnv2     1.94M parameters (0.130M outside the backbone)
+Unexpected keys (classifier.bias, classifier.weight, conv_head.bias, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+PASS model mnv3     3.19M parameters (0.215M outside the backbone)
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+PASS model effb0    3.73M parameters (0.134M outside the backbone)
+Unexpected keys (norm_head.num_batches_tracked, classifier.bias, classifier.weight, conv_head.weight, norm_head.bias, norm_head.running_mean, norm_head.running_var, norm_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+PASS model mnv4     1.48M parameters (0.216M outside the backbone)
+PASS model mvit_xs  2.07M parameters (0.141M outside the backbone)
+PASS model mvit_s   5.12M parameters (0.184M outside the backbone)
+PASS model evit_b1  4.77M parameters (0.130M outside the backbone)
+PASS model fastvit  3.33M parameters (0.159M outside the backbone)
+PASS model vgg19    20.29M parameters (0.270M outside the backbone)
+PASS Bayesian loss of the ideal map is near zero 6.10e-32
+PASS Bayesian loss of an empty map equals the count 
+PASS mass far from every head is penalised 8.000 (3 missed heads + about 5 background)
+PASS Bayesian loss has a finite gradient, also for an empty crop 
+PASS Bayesian loss matches a brute-force computation for one cell 2.43515 vs 2.43515 (posteriors 0.818, 0.182)
+PASS density map sums to the count 2.9932
+PASS 27 corruption conditions keep shape and range and change the image 
+PASS corruptions are deterministic for a fixed generator 
+PASS the change grows with the severity for every corruption 
+RESULT: ALL CHECKS PASSED

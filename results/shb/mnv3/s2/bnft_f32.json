@@ -1,0 +1,16 @@
+{
+ "run": "shb\\mnv3\\s2",
+ "steps": 1000,
+ "lr": 2.9999999999999997e-05,
+ "lr_factor": 0.1,
+ "reestimate": false,
+ "fp32": true,
+ "completed_steps": 1000,
+ "val_mae_before": 153.4224629878998,
+ "test_mae_before": 172.6410490862931,
+ "val_mae": 25.7275279045105,
+ "test_mae": 20.099989963483207,
+ "test_bias": -19.690481342846834,
+ "final_loss": 2.8435358846187593,
+ "seconds": 28.78823494911194
+}

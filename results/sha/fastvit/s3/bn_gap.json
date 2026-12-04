@@ -1,0 +1,21 @@
+{
+ "run": "sha\\fastvit\\s3",
+ "n_bn_layers": 79,
+ "n_crops": 320,
+ "crop_ratio_batch_stats": 0.981814511763076,
+ "crop_mae_batch_stats": 5.975364528596401,
+ "crop_ratio_stored_stats": 0.9864855656725916,
+ "crop_mae_stored_stats": 5.008306153863669,
+ "val_mae_stored_stats": 75.99881343841552,
+ "val_ratio_stored_stats": 0.9106850782661409,
+ "val_mae_reestimated": [
+  75.79913113911947,
+  75.97232602437337,
+  75.33867066701254
+ ],
+ "val_ratio_reestimated": [
+  0.9154624027659662,
+  0.9160521090046037,
+  0.9137914481723985
+ ]
+}

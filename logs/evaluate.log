@@ -1,0 +1,1461 @@
+
+>> evaluate.py --run <project>\results\sha\mnv2\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s0 -> sha   MAE   90.14 RMSE  137.34 (182 images)
+sha\mnv2\s0 -> shb   MAE   29.62 RMSE   41.24 (316 images)
+sha\mnv2\s0 -> qnrf  MAE  187.46 RMSE  318.91 (334 images)
+sha\mnv2\s0 -> jhu   MAE  123.61 RMSE  357.30 (1600 images)
+sha\mnv2\s0 -> mall  MAE   18.94 RMSE   19.64 (2000 images)
+sha\mnv2\s0 -> cc50  MAE  336.67 RMSE  528.91 (50 images)
+sha\mnv2\s0 -> hajj  MAE  198.43 RMSE  311.22 (383 images)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s0 -> sha   MAE   71.71 RMSE  117.02 (182 images)
+sha\mnv2\s0 -> shb   MAE   25.00 RMSE   35.44 (316 images)
+sha\mnv2\s0 -> qnrf  MAE  143.78 RMSE  267.55 (334 images)
+sha\mnv2\s0 -> jhu   MAE   96.18 RMSE  314.86 (1600 images)
+sha\mnv2\s0 -> mall  MAE   17.64 RMSE   18.34 (2000 images)
+sha\mnv2\s0 -> cc50  MAE  310.29 RMSE  469.15 (50 images)
+sha\mnv2\s0 -> hajj  MAE  172.31 RMSE  223.65 (383 images)
+sha\mnv2\s0 corrupted sha   mean MAE over 27 conditions  172.70 (worst noise_3 853.20)
+
+>> evaluate.py --run <project>\results\sha\mnv3\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv3\s0 -> sha   MAE   72.44 RMSE  118.46 (182 images)
+sha\mnv3\s0 -> shb   MAE   19.59 RMSE   30.27 (316 images)
+sha\mnv3\s0 -> qnrf  MAE  146.38 RMSE  261.46 (334 images)
+sha\mnv3\s0 -> jhu   MAE  102.45 RMSE  338.26 (1600 images)
+sha\mnv3\s0 -> mall  MAE   16.54 RMSE   17.01 (2000 images)
+sha\mnv3\s0 -> cc50  MAE  359.63 RMSE  526.11 (50 images)
+sha\mnv3\s0 -> hajj  MAE  158.79 RMSE  221.02 (383 images)
+sha\mnv3\s0 corrupted sha   mean MAE over 27 conditions  147.82 (worst defocus_3 423.77)
+
+>> evaluate.py --run <project>\results\sha\effb0\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+
+>> evaluate.py --run <project>\results\sha\effb0\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\effb0\s0 -> sha   MAE   71.63 RMSE  118.51 (182 images)
+sha\effb0\s0 -> shb   MAE   18.81 RMSE   28.14 (316 images)
+sha\effb0\s0 -> qnrf  MAE  132.69 RMSE  236.13 (334 images)
+sha\effb0\s0 -> jhu   MAE   99.15 RMSE  347.00 (1600 images)
+sha\effb0\s0 -> mall  MAE   16.17 RMSE   16.75 (2000 images)
+sha\effb0\s0 -> cc50  MAE  358.05 RMSE  541.88 (50 images)
+sha\effb0\s0 -> hajj  MAE  397.66 RMSE 4193.22 (383 images)
+sha\effb0\s0 corrupted sha   mean MAE over 27 conditions  148.16 (worst low_light_3 424.10)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s0 -> sha   MAE   72.35 RMSE  115.73 (182 images)
+sha\mnv4\s0 -> shb   MAE   27.12 RMSE   40.66 (316 images)
+sha\mnv4\s0 -> qnrf  MAE  150.24 RMSE  277.11 (334 images)
+sha\mnv4\s0 -> jhu   MAE   97.16 RMSE  328.59 (1600 images)
+sha\mnv4\s0 -> mall  MAE   21.14 RMSE   21.75 (2000 images)
+sha\mnv4\s0 -> cc50  MAE  320.27 RMSE  463.03 (50 images)
+sha\mnv4\s0 -> hajj  MAE  186.37 RMSE  281.41 (383 images)
+sha\mnv4\s0 corrupted sha   mean MAE over 27 conditions  160.32 (worst low_light_3 376.69)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s0 -> sha   MAE   86.90 RMSE  148.05 (182 images)
+sha\mvit_xs\s0 -> shb   MAE   33.58 RMSE   43.94 (316 images)
+sha\mvit_xs\s0 -> qnrf  MAE  157.02 RMSE  269.18 (334 images)
+sha\mvit_xs\s0 -> jhu   MAE  110.54 RMSE  326.25 (1600 images)
+sha\mvit_xs\s0 -> mall  MAE   13.00 RMSE   13.66 (2000 images)
+sha\mvit_xs\s0 -> cc50  MAE  371.82 RMSE  537.92 (50 images)
+sha\mvit_xs\s0 -> hajj  MAE  143.18 RMSE  188.51 (383 images)
+sha\mvit_xs\s0 corrupted sha   mean MAE over 27 conditions  177.13 (worst noise_3 354.15)
+
+>> evaluate.py --run <project>\results\sha\mvit_s\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_s\s0 -> sha   MAE  104.34 RMSE  167.22 (182 images)
+sha\mvit_s\s0 -> shb   MAE   38.11 RMSE   49.69 (316 images)
+sha\mvit_s\s0 -> qnrf  MAE  194.47 RMSE  318.29 (334 images)
+sha\mvit_s\s0 -> jhu   MAE  115.49 RMSE  354.37 (1600 images)
+sha\mvit_s\s0 -> mall  MAE   12.48 RMSE   13.21 (2000 images)
+sha\mvit_s\s0 -> cc50  MAE  414.93 RMSE  620.40 (50 images)
+sha\mvit_s\s0 -> hajj  MAE  128.59 RMSE  195.47 (383 images)
+sha\mvit_s\s0 corrupted sha   mean MAE over 27 conditions  193.82 (worst motion_3 387.26)
+
+>> evaluate.py --run <project>\results\sha\evit_b1\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\evit_b1\s0 -> sha   MAE   72.05 RMSE  120.75 (182 images)
+sha\evit_b1\s0 -> shb   MAE   25.05 RMSE   34.97 (316 images)
+sha\evit_b1\s0 -> qnrf  MAE  149.22 RMSE  252.12 (334 images)
+sha\evit_b1\s0 -> jhu   MAE   91.25 RMSE  305.29 (1600 images)
+sha\evit_b1\s0 -> mall  MAE    6.36 RMSE    7.33 (2000 images)
+sha\evit_b1\s0 -> cc50  MAE  363.35 RMSE  528.81 (50 images)
+sha\evit_b1\s0 -> hajj  MAE  801.38 RMSE 12647.31 (383 images)
+sha\evit_b1\s0 corrupted sha   mean MAE over 27 conditions  140.48 (worst motion_3 359.11)
+
+>> evaluate.py --run <project>\results\sha\fastvit\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\fastvit\s0 -> sha   MAE   72.12 RMSE  122.20 (182 images)
+sha\fastvit\s0 -> shb   MAE   23.60 RMSE   34.22 (316 images)
+sha\fastvit\s0 -> qnrf  MAE  149.17 RMSE  272.96 (334 images)
+sha\fastvit\s0 -> jhu   MAE   97.60 RMSE  347.01 (1600 images)
+sha\fastvit\s0 -> mall  MAE   17.79 RMSE   18.25 (2000 images)
+sha\fastvit\s0 -> cc50  MAE  368.28 RMSE  551.34 (50 images)
+sha\fastvit\s0 -> hajj  MAE  188.03 RMSE  250.71 (383 images)
+sha\fastvit\s0 corrupted sha   mean MAE over 27 conditions  149.30 (worst low_light_3 419.66)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s0 -> sha   MAE   68.32 RMSE  113.18 (182 images)
+sha\mnv2\s0 -> shb   MAE   21.10 RMSE   31.11 (316 images)
+sha\mnv2\s0 -> qnrf  MAE  134.83 RMSE  242.06 (334 images)
+sha\mnv2\s0 -> jhu   MAE   98.47 RMSE  315.37 (1600 images)
+sha\mnv2\s0 -> mall  MAE   20.15 RMSE   20.71 (2000 images)
+sha\mnv2\s0 -> cc50  MAE  323.79 RMSE  485.44 (50 images)
+sha\mnv2\s0 -> hajj  MAE  184.23 RMSE  247.25 (383 images)
+sha\mnv2\s0 corrupted sha   mean MAE over 27 conditions  147.06 (worst motion_3 389.71)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s0 -> sha   MAE   75.45 RMSE  120.59 (182 images)
+sha\mnv4\s0 -> shb   MAE   29.36 RMSE   47.62 (316 images)
+sha\mnv4\s0 -> qnrf  MAE  168.30 RMSE  289.66 (334 images)
+sha\mnv4\s0 -> jhu   MAE  109.93 RMSE  366.68 (1600 images)
+sha\mnv4\s0 -> mall  MAE   24.25 RMSE   24.85 (2000 images)
+sha\mnv4\s0 -> cc50  MAE  312.73 RMSE  482.04 (50 images)
+sha\mnv4\s0 -> hajj  MAE  191.70 RMSE  270.81 (383 images)
+sha\mnv4\s0 corrupted sha   mean MAE over 27 conditions  175.15 (worst motion_3 411.47)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s0 -> sha   MAE   70.91 RMSE  116.33 (182 images)
+sha\mvit_xs\s0 -> shb   MAE   26.55 RMSE   37.73 (316 images)
+sha\mvit_xs\s0 -> qnrf  MAE  158.47 RMSE  253.47 (334 images)
+sha\mvit_xs\s0 -> jhu   MAE  103.39 RMSE  328.21 (1600 images)
+sha\mvit_xs\s0 -> mall  MAE    8.72 RMSE    9.68 (2000 images)
+sha\mvit_xs\s0 -> cc50  MAE  337.44 RMSE  494.06 (50 images)
+sha\mvit_xs\s0 -> hajj  MAE  116.54 RMSE  161.45 (383 images)
+sha\mvit_xs\s0 corrupted sha   mean MAE over 27 conditions  156.49 (worst motion_3 384.26)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s0 -> sha   MAE   63.27 RMSE  101.82 (182 images)
+sha\mnv2\s0 -> shb   MAE   26.20 RMSE   37.25 (316 images)
+sha\mnv2\s0 -> qnrf  MAE  158.77 RMSE  325.53 (334 images)
+sha\mnv2\s0 -> jhu   MAE   99.21 RMSE  326.03 (1600 images)
+sha\mnv2\s0 -> mall  MAE   22.06 RMSE   22.68 (2000 images)
+sha\mnv2\s0 -> cc50  MAE  329.61 RMSE  483.60 (50 images)
+sha\mnv2\s0 -> hajj  MAE  141.67 RMSE  206.35 (383 images)
+sha\mnv2\s0 corrupted sha   mean MAE over 27 conditions  161.26 (worst motion_3 412.34)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s0 -> sha   MAE   80.99 RMSE  126.27 (182 images)
+sha\mnv4\s0 -> shb   MAE   24.65 RMSE   38.22 (316 images)
+sha\mnv4\s0 -> qnrf  MAE  179.66 RMSE  324.57 (334 images)
+sha\mnv4\s0 -> jhu   MAE  123.61 RMSE  388.89 (1600 images)
+sha\mnv4\s0 -> mall  MAE   22.02 RMSE   22.68 (2000 images)
+sha\mnv4\s0 -> cc50  MAE  308.37 RMSE  435.93 (50 images)
+sha\mnv4\s0 -> hajj  MAE  155.73 RMSE  212.23 (383 images)
+sha\mnv4\s0 corrupted sha   mean MAE over 27 conditions  178.61 (worst motion_3 417.44)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s0 -> sha   MAE   67.41 RMSE  108.09 (182 images)
+sha\mvit_xs\s0 -> shb   MAE   30.86 RMSE   41.68 (316 images)
+sha\mvit_xs\s0 -> qnrf  MAE  168.27 RMSE  287.11 (334 images)
+sha\mvit_xs\s0 -> jhu   MAE  109.22 RMSE  372.02 (1600 images)
+sha\mvit_xs\s0 -> mall  MAE   21.34 RMSE   21.92 (2000 images)
+sha\mvit_xs\s0 -> cc50  MAE  353.81 RMSE  503.29 (50 images)
+sha\mvit_xs\s0 -> hajj  MAE  131.73 RMSE  180.12 (383 images)
+sha\mvit_xs\s0 corrupted sha   mean MAE over 27 conditions  176.54 (worst motion_3 429.24)
+
+>> evaluate.py --run <project>\results\sha\mvit_s\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_s\s0 -> sha   MAE   81.20 RMSE  135.53 (182 images)
+sha\mvit_s\s0 -> shb   MAE   25.25 RMSE   34.75 (316 images)
+sha\mvit_s\s0 -> qnrf  MAE  147.77 RMSE  254.12 (334 images)
+sha\mvit_s\s0 -> jhu   MAE  101.44 RMSE  322.43 (1600 images)
+sha\mvit_s\s0 -> mall  MAE    9.89 RMSE   10.89 (2000 images)
+sha\mvit_s\s0 -> cc50  MAE  381.91 RMSE  611.24 (50 images)
+sha\mvit_s\s0 -> hajj  MAE  123.33 RMSE  181.53 (383 images)
+sha\mvit_s\s0 corrupted sha   mean MAE over 27 conditions  153.33 (worst defocus_3 360.91)
+
+>> evaluate.py --run <project>\results\sha\evit_b1\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\evit_b1\s0 -> sha   MAE   69.68 RMSE  117.86 (182 images)
+sha\evit_b1\s0 -> shb   MAE   22.31 RMSE   32.02 (316 images)
+sha\evit_b1\s0 -> qnrf  MAE  142.78 RMSE  252.67 (334 images)
+sha\evit_b1\s0 -> jhu   MAE   90.34 RMSE  315.14 (1600 images)
+sha\evit_b1\s0 -> mall  MAE    8.24 RMSE    9.13 (2000 images)
+sha\evit_b1\s0 -> cc50  MAE  375.69 RMSE  573.98 (50 images)
+sha\evit_b1\s0 -> hajj  MAE  199.90 RMSE 1360.35 (383 images)
+sha\evit_b1\s0 corrupted sha   mean MAE over 27 conditions  132.83 (worst defocus_3 313.60)
+
+>> evaluate.py --run <project>\results\sha\fastvit\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\fastvit\s0 -> sha   MAE   68.17 RMSE  113.03 (182 images)
+sha\fastvit\s0 -> shb   MAE   29.22 RMSE   43.13 (316 images)
+sha\fastvit\s0 -> qnrf  MAE  157.77 RMSE  283.94 (334 images)
+sha\fastvit\s0 -> jhu   MAE   99.84 RMSE  350.69 (1600 images)
+sha\fastvit\s0 -> mall  MAE   19.62 RMSE   20.24 (2000 images)
+sha\fastvit\s0 -> cc50  MAE  338.69 RMSE  506.61 (50 images)
+sha\fastvit\s0 -> hajj  MAE  167.81 RMSE  242.95 (383 images)
+sha\fastvit\s0 corrupted sha   mean MAE over 27 conditions  157.59 (worst low_light_3 409.59)
+
+>> evaluate.py --run <project>\results\shb\mnv2\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2\s0 -> sha   MAE  155.77 RMSE  265.13 (182 images)
+shb\mnv2\s0 -> shb   MAE   13.47 RMSE   20.89 (316 images)
+shb\mnv2\s0 -> qnrf  MAE  250.53 RMSE  417.58 (334 images)
+shb\mnv2\s0 -> jhu   MAE  147.14 RMSE  473.03 (1600 images)
+shb\mnv2\s0 -> mall  MAE   16.48 RMSE   17.30 (2000 images)
+shb\mnv2\s0 -> cc50  MAE  734.63 RMSE 1032.59 (50 images)
+shb\mnv2\s0 -> hajj  MAE  175.88 RMSE  217.28 (383 images)
+shb\mnv2\s0 corrupted shb   mean MAE over 27 conditions   64.70 (worst haze_3 124.07)
+
+>> evaluate.py --run <project>\results\shb\mnv3\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv3\s0 -> sha   MAE  166.61 RMSE  272.29 (182 images)
+shb\mnv3\s0 -> shb   MAE   20.91 RMSE   29.11 (316 images)
+shb\mnv3\s0 -> qnrf  MAE  240.72 RMSE  362.79 (334 images)
+shb\mnv3\s0 -> jhu   MAE  139.08 RMSE  418.86 (1600 images)
+shb\mnv3\s0 -> mall  MAE   18.61 RMSE   19.08 (2000 images)
+shb\mnv3\s0 -> cc50  MAE  760.30 RMSE 1125.98 (50 images)
+shb\mnv3\s0 -> hajj  MAE  181.57 RMSE  254.58 (383 images)
+shb\mnv3\s0 corrupted shb   mean MAE over 27 conditions   62.98 (worst low_light_3 124.03)
+
+>> evaluate.py --run <project>\results\shb\effb0\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\effb0\s0 -> sha   MAE  188.95 RMSE  302.23 (182 images)
+shb\effb0\s0 -> shb   MAE   21.39 RMSE   34.03 (316 images)
+shb\effb0\s0 -> qnrf  MAE  299.31 RMSE  471.63 (334 images)
+shb\effb0\s0 -> jhu   MAE  162.97 RMSE  493.03 (1600 images)
+shb\effb0\s0 -> mall  MAE   13.92 RMSE   14.71 (2000 images)
+shb\effb0\s0 -> cc50  MAE  849.82 RMSE 1180.96 (50 images)
+shb\effb0\s0 -> hajj  MAE  122.57 RMSE  165.22 (383 images)
+shb\effb0\s0 corrupted shb   mean MAE over 27 conditions   54.28 (worst low_light_3 123.98)
+
+>> evaluate.py --run <project>\results\shb\mnv4\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv4\s0 -> sha   MAE  433.82 RMSE  559.76 (182 images)
+shb\mnv4\s0 -> shb   MAE  123.79 RMSE  156.07 (316 images)
+shb\mnv4\s0 -> qnrf  MAE  717.78 RMSE 1035.80 (334 images)
+shb\mnv4\s0 -> jhu   MAE  325.58 RMSE  792.57 (1600 images)
+shb\mnv4\s0 -> mall  MAE   31.16 RMSE   31.92 (2000 images)
+shb\mnv4\s0 -> cc50  MAE 1279.48 RMSE 1594.06 (50 images)
+shb\mnv4\s0 -> hajj  MAE  319.55 RMSE  605.34 (383 images)
+shb\mnv4\s0 corrupted shb   mean MAE over 27 conditions  123.87 (worst low_light_1 124.08)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs\s0 -> sha   MAE  433.90 RMSE  559.81 (182 images)
+shb\mvit_xs\s0 -> shb   MAE  124.08 RMSE  156.37 (316 images)
+shb\mvit_xs\s0 -> qnrf  MAE  718.93 RMSE 1036.51 (334 images)
+shb\mvit_xs\s0 -> jhu   MAE  326.15 RMSE  793.23 (1600 images)
+shb\mvit_xs\s0 -> mall  MAE   31.16 RMSE   31.92 (2000 images)
+shb\mvit_xs\s0 -> cc50  MAE 1279.48 RMSE 1594.06 (50 images)
+shb\mvit_xs\s0 -> hajj  MAE  319.55 RMSE  605.34 (383 images)
+shb\mvit_xs\s0 corrupted shb   mean MAE over 27 conditions  124.08 (worst low_light_2 124.08)
+
+>> evaluate.py --run <project>\results\shb\mvit_s\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_s\s0 -> sha   MAE  188.95 RMSE  319.73 (182 images)
+shb\mvit_s\s0 -> shb   MAE   16.50 RMSE   23.03 (316 images)
+shb\mvit_s\s0 -> qnrf  MAE  267.11 RMSE  443.09 (334 images)
+shb\mvit_s\s0 -> jhu   MAE  158.79 RMSE  473.77 (1600 images)
+shb\mvit_s\s0 -> mall  MAE   13.51 RMSE   14.59 (2000 images)
+shb\mvit_s\s0 -> cc50  MAE  983.12 RMSE 1264.19 (50 images)
+shb\mvit_s\s0 -> hajj  MAE  186.27 RMSE  322.99 (383 images)
+shb\mvit_s\s0 corrupted shb   mean MAE over 27 conditions   53.70 (worst noise_3 123.36)
+
+>> evaluate.py --run <project>\results\shb\evit_b1\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\evit_b1\s0 -> sha   MAE  485.38 RMSE  970.61 (182 images)
+shb\evit_b1\s0 -> shb   MAE   82.82 RMSE  233.17 (316 images)
+shb\evit_b1\s0 -> qnrf  MAE  448.06 RMSE 1090.92 (334 images)
+shb\evit_b1\s0 -> jhu   MAE  294.18 RMSE  994.91 (1600 images)
+shb\evit_b1\s0 -> mall  MAE    9.18 RMSE   10.42 (2000 images)
+shb\evit_b1\s0 -> cc50  MAE 1013.62 RMSE 1337.10 (50 images)
+shb\evit_b1\s0 -> hajj  MAE  333.63 RMSE  541.26 (383 images)
+shb\evit_b1\s0 corrupted shb   mean MAE over 27 conditions   73.77 (worst low_light_3 123.42)
+
+>> evaluate.py --run <project>\results\sha\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\vgg19\s0 -> sha   MAE   66.96 RMSE  105.71 (182 images)
+sha\vgg19\s0 -> shb   MAE   24.97 RMSE   34.83 (316 images)
+[W1117 08:33:10.000000000 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 968884224 bytes (free: 0, total: 4294443008).
+sha\vgg19\s0 -> qnrf  MAE  160.05 RMSE  295.20 (334 images)
+sha\vgg19\s0 -> jhu   MAE   93.07 RMSE  334.05 (1600 images)
+sha\vgg19\s0 -> mall  MAE   13.17 RMSE   13.84 (2000 images)
+sha\vgg19\s0 -> cc50  MAE  399.44 RMSE  608.54 (50 images)
+sha\vgg19\s0 -> hajj  MAE  133.24 RMSE  212.03 (383 images)
+sha\vgg19\s0 corrupted sha   mean MAE over 27 conditions  178.07 (worst motion_3 425.40)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s0 -> sha   MAE   65.40 RMSE  109.21 (182 images)
+sha\mnv2\s0 -> shb   MAE   26.17 RMSE   37.90 (316 images)
+sha\mnv2\s0 -> qnrf  MAE  150.20 RMSE  271.79 (334 images)
+sha\mnv2\s0 -> jhu   MAE  100.46 RMSE  328.91 (1600 images)
+sha\mnv2\s0 -> mall  MAE   23.58 RMSE   24.18 (2000 images)
+sha\mnv2\s0 -> cc50  MAE  315.35 RMSE  461.28 (50 images)
+sha\mnv2\s0 -> hajj  MAE  145.66 RMSE  202.08 (383 images)
+sha\mnv2\s0 corrupted sha   mean MAE over 27 conditions  152.00 (worst motion_3 405.97)
+
+>> evaluate.py --run <project>\results\sha\mnv3\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv3\s0 -> sha   MAE   72.38 RMSE  120.40 (182 images)
+sha\mnv3\s0 -> shb   MAE   20.50 RMSE   29.96 (316 images)
+sha\mnv3\s0 -> qnrf  MAE  138.68 RMSE  257.51 (334 images)
+sha\mnv3\s0 -> jhu   MAE  105.22 RMSE  346.59 (1600 images)
+sha\mnv3\s0 -> mall  MAE   15.84 RMSE   16.41 (2000 images)
+sha\mnv3\s0 -> cc50  MAE  368.33 RMSE  572.74 (50 images)
+sha\mnv3\s0 -> hajj  MAE  147.27 RMSE  215.67 (383 images)
+sha\mnv3\s0 corrupted sha   mean MAE over 27 conditions  150.68 (worst motion_3 380.91)
+
+>> evaluate.py --run <project>\results\sha\effb0\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\effb0\s0 -> sha   MAE   71.08 RMSE  115.21 (182 images)
+sha\effb0\s0 -> shb   MAE   19.85 RMSE   30.48 (316 images)
+sha\effb0\s0 -> qnrf  MAE  133.37 RMSE  244.44 (334 images)
+sha\effb0\s0 -> jhu   MAE   95.72 RMSE  325.38 (1600 images)
+sha\effb0\s0 -> mall  MAE   18.38 RMSE   18.88 (2000 images)
+sha\effb0\s0 -> cc50  MAE  324.15 RMSE  489.84 (50 images)
+sha\effb0\s0 -> hajj  MAE  176.44 RMSE  248.46 (383 images)
+sha\effb0\s0 corrupted sha   mean MAE over 27 conditions  146.30 (worst low_light_3 387.94)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s0 -> sha   MAE   71.81 RMSE  116.21 (182 images)
+sha\mnv4\s0 -> shb   MAE   25.16 RMSE   35.34 (316 images)
+sha\mnv4\s0 -> qnrf  MAE  144.45 RMSE  263.63 (334 images)
+sha\mnv4\s0 -> jhu   MAE  101.41 RMSE  331.48 (1600 images)
+sha\mnv4\s0 -> mall  MAE   21.08 RMSE   21.67 (2000 images)
+sha\mnv4\s0 -> cc50  MAE  320.58 RMSE  485.58 (50 images)
+sha\mnv4\s0 -> hajj  MAE  186.45 RMSE  272.96 (383 images)
+sha\mnv4\s0 corrupted sha   mean MAE over 27 conditions  163.04 (worst motion_3 403.47)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s0 -> sha   MAE   67.58 RMSE  113.94 (182 images)
+sha\mvit_xs\s0 -> shb   MAE   28.69 RMSE   38.80 (316 images)
+sha\mvit_xs\s0 -> qnrf  MAE  161.51 RMSE  279.91 (334 images)
+sha\mvit_xs\s0 -> jhu   MAE  100.28 RMSE  318.04 (1600 images)
+sha\mvit_xs\s0 -> mall  MAE   17.78 RMSE   18.40 (2000 images)
+sha\mvit_xs\s0 -> cc50  MAE  308.39 RMSE  464.37 (50 images)
+sha\mvit_xs\s0 -> hajj  MAE  134.00 RMSE  205.93 (383 images)
+sha\mvit_xs\s0 corrupted sha   mean MAE over 27 conditions  150.59 (worst motion_3 374.83)
+
+>> evaluate.py --run <project>\results\sha\mvit_s\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_s\s0 -> sha   MAE   82.75 RMSE  138.08 (182 images)
+sha\mvit_s\s0 -> shb   MAE   23.21 RMSE   32.30 (316 images)
+sha\mvit_s\s0 -> qnrf  MAE  139.02 RMSE  237.05 (334 images)
+sha\mvit_s\s0 -> jhu   MAE  103.00 RMSE  318.40 (1600 images)
+sha\mvit_s\s0 -> mall  MAE    8.84 RMSE    9.66 (2000 images)
+sha\mvit_s\s0 -> cc50  MAE  386.35 RMSE  585.20 (50 images)
+sha\mvit_s\s0 -> hajj  MAE  114.52 RMSE  179.45 (383 images)
+sha\mvit_s\s0 corrupted sha   mean MAE over 27 conditions  158.33 (worst low_light_3 389.21)
+
+>> evaluate.py --run <project>\results\sha\evit_b1\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\evit_b1\s0 -> sha   MAE   69.41 RMSE  114.89 (182 images)
+sha\evit_b1\s0 -> shb   MAE   27.63 RMSE   37.08 (316 images)
+sha\evit_b1\s0 -> qnrf  MAE  157.93 RMSE  283.05 (334 images)
+sha\evit_b1\s0 -> jhu   MAE   97.82 RMSE  324.42 (1600 images)
+sha\evit_b1\s0 -> mall  MAE   11.20 RMSE   11.96 (2000 images)
+sha\evit_b1\s0 -> cc50  MAE  337.29 RMSE  494.46 (50 images)
+sha\evit_b1\s0 -> hajj  MAE  135.40 RMSE  213.05 (383 images)
+sha\evit_b1\s0 corrupted sha   mean MAE over 27 conditions  141.68 (worst motion_3 353.50)
+
+>> evaluate.py --run <project>\results\sha\fastvit\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\fastvit\s0 -> sha   MAE   68.25 RMSE  111.85 (182 images)
+sha\fastvit\s0 -> shb   MAE   23.28 RMSE   36.56 (316 images)
+sha\fastvit\s0 -> qnrf  MAE  149.70 RMSE  267.75 (334 images)
+sha\fastvit\s0 -> jhu   MAE   95.63 RMSE  332.85 (1600 images)
+sha\fastvit\s0 -> mall  MAE   18.29 RMSE   18.83 (2000 images)
+sha\fastvit\s0 -> cc50  MAE  362.21 RMSE  535.16 (50 images)
+sha\fastvit\s0 -> hajj  MAE  150.96 RMSE  220.01 (383 images)
+sha\fastvit\s0 corrupted sha   mean MAE over 27 conditions  154.47 (worst motion_3 392.21)
+
+>> evaluate.py --run <project>\results\sha\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\vgg19\s0 -> sha   MAE   67.36 RMSE  106.22 (182 images)
+sha\vgg19\s0 -> shb   MAE   23.90 RMSE   33.11 (316 images)
+sha\vgg19\s0 -> qnrf  MAE  162.45 RMSE  304.33 (334 images)
+sha\vgg19\s0 -> jhu   MAE   93.04 RMSE  331.87 (1600 images)
+sha\vgg19\s0 -> mall  MAE   13.53 RMSE   14.17 (2000 images)
+sha\vgg19\s0 -> cc50  MAE  392.61 RMSE  594.99 (50 images)
+sha\vgg19\s0 -> hajj  MAE  128.38 RMSE  198.20 (383 images)
+sha\vgg19\s0 corrupted sha   mean MAE over 27 conditions  176.00 (worst motion_3 423.73)
+
+>> evaluate.py --run <project>\results\shb\mnv2\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2\s0 -> sha   MAE  178.81 RMSE  316.93 (182 images)
+shb\mnv2\s0 -> shb   MAE   11.72 RMSE   16.46 (316 images)
+shb\mnv2\s0 -> qnrf  MAE  244.04 RMSE  441.43 (334 images)
+shb\mnv2\s0 -> jhu   MAE  149.73 RMSE  486.57 (1600 images)
+shb\mnv2\s0 -> mall  MAE   14.91 RMSE   15.80 (2000 images)
+shb\mnv2\s0 -> cc50  MAE  767.14 RMSE 1067.76 (50 images)
+shb\mnv2\s0 -> hajj  MAE  102.52 RMSE  146.67 (383 images)
+shb\mnv2\s0 corrupted shb   mean MAE over 27 conditions   59.93 (worst noise_3 123.99)
+
+>> evaluate.py --run <project>\results\shb\mnv3\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv3\s0 -> sha   MAE  170.54 RMSE  286.10 (182 images)
+shb\mnv3\s0 -> shb   MAE   23.84 RMSE   33.92 (316 images)
+shb\mnv3\s0 -> qnrf  MAE  302.17 RMSE  469.77 (334 images)
+shb\mnv3\s0 -> jhu   MAE  152.62 RMSE  487.84 (1600 images)
+shb\mnv3\s0 -> mall  MAE   19.23 RMSE   19.65 (2000 images)
+shb\mnv3\s0 -> cc50  MAE 1129.59 RMSE 1491.15 (50 images)
+shb\mnv3\s0 -> hajj  MAE  212.97 RMSE  385.99 (383 images)
+shb\mnv3\s0 corrupted shb   mean MAE over 27 conditions   66.93 (worst low_light_3 124.05)
+
+>> evaluate.py --run <project>\results\shb\effb0\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\effb0\s0 -> sha   MAE  228.32 RMSE  444.13 (182 images)
+shb\effb0\s0 -> shb   MAE   17.24 RMSE   25.00 (316 images)
+shb\effb0\s0 -> qnrf  MAE  244.98 RMSE  427.69 (334 images)
+shb\effb0\s0 -> jhu   MAE  191.02 RMSE  641.58 (1600 images)
+shb\effb0\s0 -> mall  MAE    8.25 RMSE    9.82 (2000 images)
+shb\effb0\s0 -> cc50  MAE 1087.85 RMSE 1976.01 (50 images)
+shb\effb0\s0 -> hajj  MAE  159.04 RMSE  229.78 (383 images)
+shb\effb0\s0 corrupted shb   mean MAE over 27 conditions   48.65 (worst noise_3 123.95)
+
+>> evaluate.py --run <project>\results\shb\mnv4\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv4\s0 -> sha   MAE  171.86 RMSE  284.96 (182 images)
+shb\mnv4\s0 -> shb   MAE   18.81 RMSE   29.94 (316 images)
+shb\mnv4\s0 -> qnrf  MAE  290.71 RMSE  491.97 (334 images)
+shb\mnv4\s0 -> jhu   MAE  167.46 RMSE  530.59 (1600 images)
+shb\mnv4\s0 -> mall  MAE   28.58 RMSE   29.25 (2000 images)
+shb\mnv4\s0 -> cc50  MAE  733.08 RMSE 1022.01 (50 images)
+shb\mnv4\s0 -> hajj  MAE  158.13 RMSE  190.79 (383 images)
+shb\mnv4\s0 corrupted shb   mean MAE over 27 conditions   69.34 (worst haze_3 124.07)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs\s0 -> sha   MAE  204.36 RMSE  318.93 (182 images)
+shb\mvit_xs\s0 -> shb   MAE   17.20 RMSE   23.33 (316 images)
+shb\mvit_xs\s0 -> qnrf  MAE  292.71 RMSE  473.22 (334 images)
+shb\mvit_xs\s0 -> jhu   MAE  175.42 RMSE  484.78 (1600 images)
+shb\mvit_xs\s0 -> mall  MAE    6.32 RMSE    7.59 (2000 images)
+shb\mvit_xs\s0 -> cc50  MAE  869.78 RMSE 1245.50 (50 images)
+shb\mvit_xs\s0 -> hajj  MAE  225.21 RMSE  402.18 (383 images)
+shb\mvit_xs\s0 corrupted shb   mean MAE over 27 conditions   60.23 (worst defocus_3 121.07)
+
+>> evaluate.py --run <project>\results\shb\mvit_s\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_s\s0 -> sha   MAE  166.83 RMSE  293.43 (182 images)
+shb\mvit_s\s0 -> shb   MAE   13.54 RMSE   19.01 (316 images)
+shb\mvit_s\s0 -> qnrf  MAE  238.71 RMSE  390.28 (334 images)
+shb\mvit_s\s0 -> jhu   MAE  154.69 RMSE  469.69 (1600 images)
+shb\mvit_s\s0 -> mall  MAE   12.70 RMSE   13.99 (2000 images)
+shb\mvit_s\s0 -> cc50  MAE  830.90 RMSE 1145.22 (50 images)
+shb\mvit_s\s0 -> hajj  MAE  195.96 RMSE  321.54 (383 images)
+shb\mvit_s\s0 corrupted shb   mean MAE over 27 conditions   53.29 (worst noise_3 123.49)
+
+>> evaluate.py --run <project>\results\shb\evit_b1\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\evit_b1\s0 -> sha   MAE  166.14 RMSE  309.56 (182 images)
+shb\evit_b1\s0 -> shb   MAE   16.84 RMSE   24.58 (316 images)
+shb\evit_b1\s0 -> qnrf  MAE  263.53 RMSE  458.69 (334 images)
+shb\evit_b1\s0 -> jhu   MAE  144.00 RMSE  512.46 (1600 images)
+shb\evit_b1\s0 -> mall  MAE   12.47 RMSE   13.37 (2000 images)
+shb\evit_b1\s0 -> cc50  MAE  970.72 RMSE 1315.95 (50 images)
+shb\evit_b1\s0 -> hajj  MAE  235.68 RMSE  477.82 (383 images)
+shb\evit_b1\s0 corrupted shb   mean MAE over 27 conditions   48.24 (worst low_light_3 121.52)
+
+>> evaluate.py --run <project>\results\shb\fastvit\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\fastvit\s0 -> sha   MAE  166.82 RMSE  287.61 (182 images)
+shb\fastvit\s0 -> shb   MAE   14.08 RMSE   24.36 (316 images)
+shb\fastvit\s0 -> qnrf  MAE  256.26 RMSE  458.80 (334 images)
+shb\fastvit\s0 -> jhu   MAE  135.83 RMSE  482.35 (1600 images)
+shb\fastvit\s0 -> mall  MAE   15.67 RMSE   16.32 (2000 images)
+shb\fastvit\s0 -> cc50  MAE 1206.89 RMSE 1523.00 (50 images)
+shb\fastvit\s0 -> hajj  MAE  214.72 RMSE  360.40 (383 images)
+shb\fastvit\s0 corrupted shb   mean MAE over 27 conditions   50.68 (worst low_light_3 120.58)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s1 -> sha   MAE   67.39 RMSE  111.28 (182 images)
+sha\mnv2\s1 -> shb   MAE   24.45 RMSE   35.48 (316 images)
+sha\mnv2\s1 -> qnrf  MAE  146.90 RMSE  257.53 (334 images)
+sha\mnv2\s1 -> jhu   MAE  101.48 RMSE  349.78 (1600 images)
+sha\mnv2\s1 -> mall  MAE   24.00 RMSE   24.59 (2000 images)
+sha\mnv2\s1 -> cc50  MAE  333.63 RMSE  491.32 (50 images)
+sha\mnv2\s1 -> hajj  MAE  146.40 RMSE  203.63 (383 images)
+sha\mnv2\s1 corrupted sha   mean MAE over 27 conditions  163.05 (worst motion_3 411.83)
+
+>> evaluate.py --run <project>\results\sha\mnv3\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv3\s1 -> sha   MAE   72.98 RMSE  118.84 (182 images)
+sha\mnv3\s1 -> shb   MAE   21.70 RMSE   31.78 (316 images)
+sha\mnv3\s1 -> qnrf  MAE  145.76 RMSE  270.71 (334 images)
+sha\mnv3\s1 -> jhu   MAE  100.11 RMSE  345.74 (1600 images)
+sha\mnv3\s1 -> mall  MAE   19.14 RMSE   19.69 (2000 images)
+sha\mnv3\s1 -> cc50  MAE  359.29 RMSE  538.10 (50 images)
+sha\mnv3\s1 -> hajj  MAE  170.94 RMSE  236.73 (383 images)
+sha\mnv3\s1 corrupted sha   mean MAE over 27 conditions  169.72 (worst noise_3 685.17)
+
+>> evaluate.py --run <project>\results\sha\effb0\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\effb0\s1 -> sha   MAE   70.56 RMSE  117.22 (182 images)
+sha\effb0\s1 -> shb   MAE   21.36 RMSE   32.78 (316 images)
+sha\effb0\s1 -> qnrf  MAE  136.52 RMSE  249.80 (334 images)
+sha\effb0\s1 -> jhu   MAE   96.21 RMSE  330.17 (1600 images)
+sha\effb0\s1 -> mall  MAE   14.75 RMSE   15.31 (2000 images)
+sha\effb0\s1 -> cc50  MAE  321.38 RMSE  490.52 (50 images)
+sha\effb0\s1 -> hajj  MAE  165.81 RMSE  236.68 (383 images)
+sha\effb0\s1 corrupted sha   mean MAE over 27 conditions  141.90 (worst motion_3 371.07)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s1 -> sha   MAE   73.62 RMSE  120.61 (182 images)
+sha\mnv4\s1 -> shb   MAE   22.25 RMSE   32.68 (316 images)
+sha\mnv4\s1 -> qnrf  MAE  155.01 RMSE  293.49 (334 images)
+sha\mnv4\s1 -> jhu   MAE   98.59 RMSE  356.30 (1600 images)
+sha\mnv4\s1 -> mall  MAE   22.58 RMSE   23.13 (2000 images)
+sha\mnv4\s1 -> cc50  MAE  336.11 RMSE  527.09 (50 images)
+sha\mnv4\s1 -> hajj  MAE  194.08 RMSE  281.96 (383 images)
+sha\mnv4\s1 corrupted sha   mean MAE over 27 conditions  162.06 (worst low_light_3 374.46)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s1 -> sha   MAE   70.73 RMSE  119.20 (182 images)
+sha\mvit_xs\s1 -> shb   MAE   31.58 RMSE   42.66 (316 images)
+sha\mvit_xs\s1 -> qnrf  MAE  163.70 RMSE  292.39 (334 images)
+sha\mvit_xs\s1 -> jhu   MAE  101.30 RMSE  340.16 (1600 images)
+sha\mvit_xs\s1 -> mall  MAE   17.08 RMSE   17.76 (2000 images)
+sha\mvit_xs\s1 -> cc50  MAE  354.61 RMSE  556.40 (50 images)
+sha\mvit_xs\s1 -> hajj  MAE  123.20 RMSE  183.66 (383 images)
+sha\mvit_xs\s1 corrupted sha   mean MAE over 27 conditions  162.30 (worst low_light_3 403.49)
+
+>> evaluate.py --run <project>\results\sha\mvit_s\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_s\s1 -> sha   MAE   84.62 RMSE  150.58 (182 images)
+sha\mvit_s\s1 -> shb   MAE   26.44 RMSE   36.70 (316 images)
+sha\mvit_s\s1 -> qnrf  MAE  153.59 RMSE  265.68 (334 images)
+sha\mvit_s\s1 -> jhu   MAE  101.58 RMSE  333.75 (1600 images)
+sha\mvit_s\s1 -> mall  MAE    6.68 RMSE    7.67 (2000 images)
+sha\mvit_s\s1 -> cc50  MAE  399.55 RMSE  622.38 (50 images)
+sha\mvit_s\s1 -> hajj  MAE  139.78 RMSE  191.83 (383 images)
+sha\mvit_s\s1 corrupted sha   mean MAE over 27 conditions  152.50 (worst defocus_3 339.40)
+
+>> evaluate.py --run <project>\results\sha\evit_b1\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\evit_b1\s1 -> sha   MAE   70.73 RMSE  122.19 (182 images)
+sha\evit_b1\s1 -> shb   MAE   26.73 RMSE   36.60 (316 images)
+sha\evit_b1\s1 -> qnrf  MAE  156.15 RMSE  276.11 (334 images)
+sha\evit_b1\s1 -> jhu   MAE   90.83 RMSE  323.43 (1600 images)
+sha\evit_b1\s1 -> mall  MAE   12.08 RMSE   12.85 (2000 images)
+sha\evit_b1\s1 -> cc50  MAE  351.93 RMSE  533.48 (50 images)
+sha\evit_b1\s1 -> hajj  MAE  158.02 RMSE  249.83 (383 images)
+sha\evit_b1\s1 corrupted sha   mean MAE over 27 conditions  146.52 (worst motion_3 389.69)
+
+>> evaluate.py --run <project>\results\sha\fastvit\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\fastvit\s1 -> sha   MAE   69.00 RMSE  119.59 (182 images)
+sha\fastvit\s1 -> shb   MAE   25.21 RMSE   36.50 (316 images)
+sha\fastvit\s1 -> qnrf  MAE  155.91 RMSE  279.92 (334 images)
+sha\fastvit\s1 -> jhu   MAE   98.44 RMSE  347.73 (1600 images)
+sha\fastvit\s1 -> mall  MAE   20.70 RMSE   21.26 (2000 images)
+sha\fastvit\s1 -> cc50  MAE  349.08 RMSE  520.85 (50 images)
+sha\fastvit\s1 -> hajj  MAE  148.27 RMSE  212.08 (383 images)
+sha\fastvit\s1 corrupted sha   mean MAE over 27 conditions  152.66 (worst motion_3 388.36)
+
+>> evaluate.py --run <project>\results\shb\mnv2\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2\s1 -> sha   MAE  163.54 RMSE  271.49 (182 images)
+shb\mnv2\s1 -> shb   MAE   15.51 RMSE   22.98 (316 images)
+shb\mnv2\s1 -> qnrf  MAE  247.33 RMSE  417.86 (334 images)
+shb\mnv2\s1 -> jhu   MAE  149.85 RMSE  476.59 (1600 images)
+shb\mnv2\s1 -> mall  MAE   15.04 RMSE   15.66 (2000 images)
+shb\mnv2\s1 -> cc50  MAE  851.44 RMSE 1257.39 (50 images)
+shb\mnv2\s1 -> hajj  MAE  102.24 RMSE  150.67 (383 images)
+shb\mnv2\s1 corrupted shb   mean MAE over 27 conditions   63.53 (worst noise_3 123.86)
+
+>> evaluate.py --run <project>\results\shb\mnv3\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv3\s1 -> sha   MAE  240.11 RMSE  388.78 (182 images)
+shb\mnv3\s1 -> shb   MAE   36.78 RMSE  103.51 (316 images)
+shb\mnv3\s1 -> qnrf  MAE  301.67 RMSE  458.04 (334 images)
+shb\mnv3\s1 -> jhu   MAE  187.90 RMSE  504.68 (1600 images)
+shb\mnv3\s1 -> mall  MAE   18.58 RMSE   18.96 (2000 images)
+shb\mnv3\s1 -> cc50  MAE  928.10 RMSE 1336.62 (50 images)
+shb\mnv3\s1 -> hajj  MAE  157.25 RMSE  231.30 (383 images)
+shb\mnv3\s1 corrupted shb   mean MAE over 27 conditions   65.28 (worst low_light_3 124.01)
+
+>> evaluate.py --run <project>\results\shb\effb0\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\effb0\s1 -> sha   MAE  161.83 RMSE  273.16 (182 images)
+shb\effb0\s1 -> shb   MAE   20.81 RMSE   29.21 (316 images)
+shb\effb0\s1 -> qnrf  MAE  252.97 RMSE  423.37 (334 images)
+shb\effb0\s1 -> jhu   MAE  152.30 RMSE  497.14 (1600 images)
+shb\effb0\s1 -> mall  MAE   20.23 RMSE   20.79 (2000 images)
+shb\effb0\s1 -> cc50  MAE  642.95 RMSE  929.88 (50 images)
+shb\effb0\s1 -> hajj  MAE   84.61 RMSE  118.29 (383 images)
+shb\effb0\s1 corrupted shb   mean MAE over 27 conditions   54.81 (worst noise_3 124.08)
+
+>> evaluate.py --run <project>\results\shb\mnv4\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv4\s1 -> sha   MAE  243.09 RMSE  454.93 (182 images)
+shb\mnv4\s1 -> shb   MAE  490.26 RMSE 1479.44 (316 images)
+shb\mnv4\s1 -> qnrf  MAE 3644.73 RMSE 10212.82 (334 images)
+shb\mnv4\s1 -> jhu   MAE 2407.48 RMSE 9521.94 (1600 images)
+shb\mnv4\s1 -> mall  MAE   25.25 RMSE   26.02 (2000 images)
+shb\mnv4\s1 -> cc50  MAE  808.54 RMSE 1074.56 (50 images)
+shb\mnv4\s1 -> hajj  MAE  296.87 RMSE  503.42 (383 images)
+shb\mnv4\s1 corrupted shb   mean MAE over 27 conditions  489.93 (worst defocus_3 1259.38)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs\s1 -> sha   MAE  166.76 RMSE  254.98 (182 images)
+shb\mvit_xs\s1 -> shb   MAE   15.97 RMSE   24.43 (316 images)
+shb\mvit_xs\s1 -> qnrf  MAE  240.17 RMSE  377.95 (334 images)
+shb\mvit_xs\s1 -> jhu   MAE  148.91 RMSE  430.77 (1600 images)
+shb\mvit_xs\s1 -> mall  MAE    6.34 RMSE    7.70 (2000 images)
+shb\mvit_xs\s1 -> cc50  MAE  776.77 RMSE 1127.55 (50 images)
+shb\mvit_xs\s1 -> hajj  MAE  124.63 RMSE  187.53 (383 images)
+shb\mvit_xs\s1 corrupted shb   mean MAE over 27 conditions   50.51 (worst defocus_3 118.70)
+
+>> evaluate.py --run <project>\results\shb\mvit_s\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_s\s1 -> sha   MAE  183.37 RMSE  332.39 (182 images)
+shb\mvit_s\s1 -> shb   MAE   15.63 RMSE   20.95 (316 images)
+shb\mvit_s\s1 -> qnrf  MAE  276.02 RMSE  437.04 (334 images)
+shb\mvit_s\s1 -> jhu   MAE  177.55 RMSE  554.87 (1600 images)
+shb\mvit_s\s1 -> mall  MAE   11.14 RMSE   12.22 (2000 images)
+shb\mvit_s\s1 -> cc50  MAE  940.58 RMSE 1406.34 (50 images)
+shb\mvit_s\s1 -> hajj  MAE  129.36 RMSE  198.90 (383 images)
+shb\mvit_s\s1 corrupted shb   mean MAE over 27 conditions   52.18 (worst defocus_3 122.14)
+
+>> evaluate.py --run <project>\results\shb\evit_b1\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\evit_b1\s1 -> sha   MAE  169.60 RMSE  327.97 (182 images)
+shb\evit_b1\s1 -> shb   MAE   14.45 RMSE   22.02 (316 images)
+shb\evit_b1\s1 -> qnrf  MAE  245.63 RMSE  449.60 (334 images)
+shb\evit_b1\s1 -> jhu   MAE  145.88 RMSE  516.21 (1600 images)
+shb\evit_b1\s1 -> mall  MAE   12.53 RMSE   13.30 (2000 images)
+shb\evit_b1\s1 -> cc50  MAE 1190.08 RMSE 1531.05 (50 images)
+shb\evit_b1\s1 -> hajj  MAE  268.51 RMSE  594.77 (383 images)
+shb\evit_b1\s1 corrupted shb   mean MAE over 27 conditions   52.17 (worst defocus_3 119.44)
+
+>> evaluate.py --run <project>\results\shb\fastvit\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\fastvit\s1 -> sha   MAE  198.73 RMSE  339.74 (182 images)
+shb\fastvit\s1 -> shb   MAE   16.78 RMSE   29.76 (316 images)
+shb\fastvit\s1 -> qnrf  MAE  317.10 RMSE  546.22 (334 images)
+shb\fastvit\s1 -> jhu   MAE  162.82 RMSE  548.50 (1600 images)
+shb\fastvit\s1 -> mall  MAE   16.21 RMSE   16.71 (2000 images)
+shb\fastvit\s1 -> cc50  MAE 1220.21 RMSE 1531.70 (50 images)
+shb\fastvit\s1 -> hajj  MAE  241.83 RMSE  548.78 (383 images)
+shb\fastvit\s1 corrupted shb   mean MAE over 27 conditions   68.74 (worst noise_3 502.36)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s2 -> sha   MAE   64.94 RMSE  111.10 (182 images)
+sha\mnv2\s2 -> shb   MAE   25.84 RMSE   38.51 (316 images)
+sha\mnv2\s2 -> qnrf  MAE  154.37 RMSE  281.14 (334 images)
+sha\mnv2\s2 -> jhu   MAE   98.67 RMSE  333.21 (1600 images)
+sha\mnv2\s2 -> mall  MAE   22.09 RMSE   22.73 (2000 images)
+sha\mnv2\s2 -> cc50  MAE  333.14 RMSE  490.88 (50 images)
+sha\mnv2\s2 -> hajj  MAE  144.32 RMSE  202.10 (383 images)
+sha\mnv2\s2 corrupted sha   mean MAE over 27 conditions  162.87 (worst motion_3 418.61)
+
+>> evaluate.py --run <project>\results\sha\mnv3\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv3\s2 -> sha   MAE   73.71 RMSE  123.44 (182 images)
+sha\mnv3\s2 -> shb   MAE   22.04 RMSE   31.75 (316 images)
+sha\mnv3\s2 -> qnrf  MAE  142.91 RMSE  259.74 (334 images)
+sha\mnv3\s2 -> jhu   MAE  104.09 RMSE  346.25 (1600 images)
+sha\mnv3\s2 -> mall  MAE   15.11 RMSE   15.60 (2000 images)
+sha\mnv3\s2 -> cc50  MAE  362.35 RMSE  539.26 (50 images)
+sha\mnv3\s2 -> hajj  MAE  134.43 RMSE  198.49 (383 images)
+sha\mnv3\s2 corrupted sha   mean MAE over 27 conditions  186.12 (worst noise_3 1187.92)
+
+>> evaluate.py --run <project>\results\sha\effb0\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\effb0\s2 -> sha   MAE   70.94 RMSE  117.79 (182 images)
+sha\effb0\s2 -> shb   MAE   20.84 RMSE   32.44 (316 images)
+sha\effb0\s2 -> qnrf  MAE  136.20 RMSE  246.49 (334 images)
+sha\effb0\s2 -> jhu   MAE   95.18 RMSE  316.80 (1600 images)
+sha\effb0\s2 -> mall  MAE   15.67 RMSE   16.22 (2000 images)
+sha\effb0\s2 -> cc50  MAE  334.74 RMSE  493.54 (50 images)
+sha\effb0\s2 -> hajj  MAE  172.00 RMSE  257.17 (383 images)
+sha\effb0\s2 corrupted sha   mean MAE over 27 conditions  148.55 (worst noise_3 434.12)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s2 -> sha   MAE   73.59 RMSE  120.73 (182 images)
+sha\mnv4\s2 -> shb   MAE   24.82 RMSE   35.66 (316 images)
+sha\mnv4\s2 -> qnrf  MAE  154.66 RMSE  289.76 (334 images)
+sha\mnv4\s2 -> jhu   MAE   97.39 RMSE  349.72 (1600 images)
+sha\mnv4\s2 -> mall  MAE   22.82 RMSE   23.42 (2000 images)
+sha\mnv4\s2 -> cc50  MAE  350.15 RMSE  532.79 (50 images)
+sha\mnv4\s2 -> hajj  MAE  183.57 RMSE  287.62 (383 images)
+sha\mnv4\s2 corrupted sha   mean MAE over 27 conditions  148.04 (worst motion_3 371.78)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s2 -> sha   MAE   71.51 RMSE  120.86 (182 images)
+sha\mvit_xs\s2 -> shb   MAE   27.33 RMSE   39.46 (316 images)
+sha\mvit_xs\s2 -> qnrf  MAE  162.85 RMSE  263.45 (334 images)
+sha\mvit_xs\s2 -> jhu   MAE  102.87 RMSE  325.15 (1600 images)
+sha\mvit_xs\s2 -> mall  MAE   14.84 RMSE   15.70 (2000 images)
+sha\mvit_xs\s2 -> cc50  MAE  327.20 RMSE  490.64 (50 images)
+sha\mvit_xs\s2 -> hajj  MAE  111.30 RMSE  158.45 (383 images)
+sha\mvit_xs\s2 corrupted sha   mean MAE over 27 conditions  159.72 (worst motion_3 399.07)
+
+>> evaluate.py --run <project>\results\sha\mvit_s\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_s\s2 -> sha   MAE   80.56 RMSE  134.04 (182 images)
+sha\mvit_s\s2 -> shb   MAE   24.91 RMSE   35.84 (316 images)
+sha\mvit_s\s2 -> qnrf  MAE  142.56 RMSE  243.66 (334 images)
+sha\mvit_s\s2 -> jhu   MAE  102.37 RMSE  319.81 (1600 images)
+sha\mvit_s\s2 -> mall  MAE    6.99 RMSE    8.20 (2000 images)
+sha\mvit_s\s2 -> cc50  MAE  357.08 RMSE  543.63 (50 images)
+sha\mvit_s\s2 -> hajj  MAE  126.99 RMSE  193.54 (383 images)
+sha\mvit_s\s2 corrupted sha   mean MAE over 27 conditions  154.14 (worst low_light_3 384.79)
+
+>> evaluate.py --run <project>\results\sha\evit_b1\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\evit_b1\s2 -> sha   MAE   71.69 RMSE  117.86 (182 images)
+sha\evit_b1\s2 -> shb   MAE   24.73 RMSE   34.17 (316 images)
+sha\evit_b1\s2 -> qnrf  MAE  146.60 RMSE  253.26 (334 images)
+sha\evit_b1\s2 -> jhu   MAE   93.40 RMSE  327.00 (1600 images)
+sha\evit_b1\s2 -> mall  MAE   11.42 RMSE   12.06 (2000 images)
+sha\evit_b1\s2 -> cc50  MAE  317.70 RMSE  470.69 (50 images)
+sha\evit_b1\s2 -> hajj  MAE  157.09 RMSE  230.04 (383 images)
+sha\evit_b1\s2 corrupted sha   mean MAE over 27 conditions  140.44 (worst low_light_3 339.20)
+
+>> evaluate.py --run <project>\results\sha\fastvit\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\fastvit\s2 -> sha   MAE   70.23 RMSE  115.06 (182 images)
+sha\fastvit\s2 -> shb   MAE   25.15 RMSE   37.69 (316 images)
+sha\fastvit\s2 -> qnrf  MAE  157.78 RMSE  292.27 (334 images)
+sha\fastvit\s2 -> jhu   MAE   96.83 RMSE  334.49 (1600 images)
+sha\fastvit\s2 -> mall  MAE   17.41 RMSE   17.93 (2000 images)
+sha\fastvit\s2 -> cc50  MAE  345.71 RMSE  522.38 (50 images)
+sha\fastvit\s2 -> hajj  MAE  166.01 RMSE  232.43 (383 images)
+sha\fastvit\s2 corrupted sha   mean MAE over 27 conditions  146.10 (worst low_light_3 386.07)
+
+>> evaluate.py --run <project>\results\shb\mnv2\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2\s2 -> sha   MAE  174.02 RMSE  292.32 (182 images)
+shb\mnv2\s2 -> shb   MAE   11.97 RMSE   17.28 (316 images)
+shb\mnv2\s2 -> qnrf  MAE  229.79 RMSE  401.46 (334 images)
+shb\mnv2\s2 -> jhu   MAE  143.10 RMSE  457.74 (1600 images)
+shb\mnv2\s2 -> mall  MAE   19.45 RMSE   20.08 (2000 images)
+shb\mnv2\s2 -> cc50  MAE  810.14 RMSE 1122.66 (50 images)
+shb\mnv2\s2 -> hajj  MAE  156.47 RMSE  204.84 (383 images)
+shb\mnv2\s2 corrupted shb   mean MAE over 27 conditions   61.18 (worst noise_3 124.05)
+
+>> evaluate.py --run <project>\results\shb\mnv3\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv3\s2 -> sha   MAE  473.38 RMSE 1978.53 (182 images)
+shb\mnv3\s2 -> shb   MAE  172.64 RMSE 1405.68 (316 images)
+shb\mnv3\s2 -> qnrf  MAE 2857.83 RMSE 12259.26 (334 images)
+shb\mnv3\s2 -> jhu   MAE 2318.59 RMSE 11249.02 (1600 images)
+shb\mnv3\s2 -> mall  MAE    5.98 RMSE    6.92 (2000 images)
+shb\mnv3\s2 -> cc50  MAE 1867.51 RMSE 7070.27 (50 images)
+shb\mnv3\s2 -> hajj  MAE 10310.37 RMSE 20136.51 (383 images)
+shb\mnv3\s2 corrupted shb   mean MAE over 27 conditions 1774.93 (worst defocus_3 16957.94)
+
+>> evaluate.py --run <project>\results\shb\effb0\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\effb0\s2 -> sha   MAE  194.30 RMSE  327.47 (182 images)
+shb\effb0\s2 -> shb   MAE   15.66 RMSE   23.70 (316 images)
+shb\effb0\s2 -> qnrf  MAE  262.25 RMSE  447.65 (334 images)
+shb\effb0\s2 -> jhu   MAE  160.35 RMSE  512.60 (1600 images)
+shb\effb0\s2 -> mall  MAE   23.77 RMSE   24.27 (2000 images)
+shb\effb0\s2 -> cc50  MAE  974.54 RMSE 1261.30 (50 images)
+shb\effb0\s2 -> hajj  MAE  145.24 RMSE  225.08 (383 images)
+shb\effb0\s2 corrupted shb   mean MAE over 27 conditions   61.56 (worst low_light_3 124.07)
+
+>> evaluate.py --run <project>\results\shb\mnv4\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv4\s2 -> sha   MAE  173.80 RMSE  307.37 (182 images)
+shb\mnv4\s2 -> shb   MAE   13.25 RMSE   20.71 (316 images)
+shb\mnv4\s2 -> qnrf  MAE  261.53 RMSE  433.94 (334 images)
+shb\mnv4\s2 -> jhu   MAE  153.26 RMSE  525.43 (1600 images)
+shb\mnv4\s2 -> mall  MAE   21.73 RMSE   22.37 (2000 images)
+shb\mnv4\s2 -> cc50  MAE  823.37 RMSE 1131.66 (50 images)
+shb\mnv4\s2 -> hajj  MAE  228.73 RMSE  335.10 (383 images)
+shb\mnv4\s2 corrupted shb   mean MAE over 27 conditions   58.20 (worst haze_3 124.07)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs\s2 -> sha   MAE  178.04 RMSE  334.41 (182 images)
+shb\mvit_xs\s2 -> shb   MAE   22.60 RMSE   32.41 (316 images)
+shb\mvit_xs\s2 -> qnrf  MAE  268.79 RMSE  461.43 (334 images)
+shb\mvit_xs\s2 -> jhu   MAE  167.95 RMSE  550.04 (1600 images)
+shb\mvit_xs\s2 -> mall  MAE    5.29 RMSE    6.76 (2000 images)
+shb\mvit_xs\s2 -> cc50  MAE 1006.57 RMSE 1372.90 (50 images)
+shb\mvit_xs\s2 -> hajj  MAE  238.29 RMSE  517.06 (383 images)
+shb\mvit_xs\s2 corrupted shb   mean MAE over 27 conditions   51.05 (worst defocus_3 122.56)
+
+>> evaluate.py --run <project>\results\shb\mvit_s\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_s\s2 -> sha   MAE  172.36 RMSE  316.48 (182 images)
+shb\mvit_s\s2 -> shb   MAE   17.58 RMSE   24.09 (316 images)
+shb\mvit_s\s2 -> qnrf  MAE  278.10 RMSE  424.81 (334 images)
+shb\mvit_s\s2 -> jhu   MAE  163.57 RMSE  508.41 (1600 images)
+shb\mvit_s\s2 -> mall  MAE    8.90 RMSE   10.07 (2000 images)
+shb\mvit_s\s2 -> cc50  MAE  820.93 RMSE 1104.42 (50 images)
+shb\mvit_s\s2 -> hajj  MAE  174.52 RMSE  292.58 (383 images)
+shb\mvit_s\s2 corrupted shb   mean MAE over 27 conditions   62.13 (worst low_contrast_3 123.96)
+
+>> evaluate.py --run <project>\results\shb\evit_b1\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\evit_b1\s2 -> sha   MAE  165.94 RMSE  300.81 (182 images)
+shb\evit_b1\s2 -> shb   MAE   23.34 RMSE   33.95 (316 images)
+shb\evit_b1\s2 -> qnrf  MAE  273.35 RMSE  454.25 (334 images)
+shb\evit_b1\s2 -> jhu   MAE  133.57 RMSE  474.96 (1600 images)
+shb\evit_b1\s2 -> mall  MAE    9.61 RMSE   10.62 (2000 images)
+shb\evit_b1\s2 -> cc50  MAE 1156.25 RMSE 1502.55 (50 images)
+shb\evit_b1\s2 -> hajj  MAE  282.89 RMSE  593.95 (383 images)
+shb\evit_b1\s2 corrupted shb   mean MAE over 27 conditions   48.86 (worst defocus_3 116.23)
+
+>> evaluate.py --run <project>\results\shb\fastvit\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\fastvit\s2 -> sha   MAE  162.51 RMSE  292.96 (182 images)
+shb\fastvit\s2 -> shb   MAE   12.26 RMSE   21.75 (316 images)
+shb\fastvit\s2 -> qnrf  MAE  238.59 RMSE  421.46 (334 images)
+shb\fastvit\s2 -> jhu   MAE  133.89 RMSE  480.02 (1600 images)
+shb\fastvit\s2 -> mall  MAE   14.73 RMSE   15.26 (2000 images)
+shb\fastvit\s2 -> cc50  MAE 1056.49 RMSE 1387.18 (50 images)
+shb\fastvit\s2 -> hajj  MAE  303.66 RMSE 1509.09 (383 images)
+shb\fastvit\s2 corrupted shb   mean MAE over 27 conditions   51.34 (worst noise_3 251.10)
+
+>> evaluate.py --run <project>\results\sha\mnv3_w64\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj
+sha\mnv3_w64\s0 -> sha   MAE   73.90 RMSE  117.90 (182 images)
+sha\mnv3_w64\s0 -> shb   MAE   25.53 RMSE   35.40 (316 images)
+sha\mnv3_w64\s0 -> qnrf  MAE  141.47 RMSE  263.67 (334 images)
+sha\mnv3_w64\s0 -> jhu   MAE  101.46 RMSE  343.75 (1600 images)
+sha\mnv3_w64\s0 -> mall  MAE   17.20 RMSE   17.70 (2000 images)
+sha\mnv3_w64\s0 -> cc50  MAE  350.33 RMSE  535.47 (50 images)
+sha\mnv3_w64\s0 -> hajj  MAE  173.54 RMSE  238.32 (383 images)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs_w64\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj
+sha\mvit_xs_w64\s0 -> sha   MAE   72.56 RMSE  118.99 (182 images)
+sha\mvit_xs_w64\s0 -> shb   MAE   29.93 RMSE   39.48 (316 images)
+sha\mvit_xs_w64\s0 -> qnrf  MAE  169.17 RMSE  311.51 (334 images)
+sha\mvit_xs_w64\s0 -> jhu   MAE  113.08 RMSE  378.80 (1600 images)
+sha\mvit_xs_w64\s0 -> mall  MAE   19.57 RMSE   20.16 (2000 images)
+sha\mvit_xs_w64\s0 -> cc50  MAE  352.56 RMSE  502.10 (50 images)
+sha\mvit_xs_w64\s0 -> hajj  MAE  129.49 RMSE  186.44 (383 images)
+
+>> evaluate.py --run <project>\results\sha\evit_b1_w64\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj
+sha\evit_b1_w64\s0 -> sha   MAE   73.66 RMSE  121.19 (182 images)
+sha\evit_b1_w64\s0 -> shb   MAE   23.08 RMSE   33.08 (316 images)
+sha\evit_b1_w64\s0 -> qnrf  MAE  149.31 RMSE  261.78 (334 images)
+sha\evit_b1_w64\s0 -> jhu   MAE   91.74 RMSE  312.44 (1600 images)
+sha\evit_b1_w64\s0 -> mall  MAE   13.87 RMSE   14.64 (2000 images)
+sha\evit_b1_w64\s0 -> cc50  MAE  343.53 RMSE  503.36 (50 images)
+sha\evit_b1_w64\s0 -> hajj  MAE  156.86 RMSE  233.94 (383 images)
+
+>> evaluate.py --run <project>\results\shb\mnv2_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj
+shb\mnv2_fbn\s0 -> sha   MAE  182.39 RMSE  300.63 (182 images)
+shb\mnv2_fbn\s0 -> shb   MAE   19.73 RMSE   28.83 (316 images)
+shb\mnv2_fbn\s0 -> qnrf  MAE  347.71 RMSE  561.32 (334 images)
+shb\mnv2_fbn\s0 -> jhu   MAE  163.76 RMSE  508.22 (1600 images)
+shb\mnv2_fbn\s0 -> mall  MAE   20.86 RMSE   21.56 (2000 images)
+shb\mnv2_fbn\s0 -> cc50  MAE  601.35 RMSE  843.54 (50 images)
+shb\mnv2_fbn\s0 -> hajj  MAE  139.63 RMSE  200.19 (383 images)
+
+>> evaluate.py --run <project>\results\shb\mnv2_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2_fbn\s0 corrupted shb   mean MAE over 27 conditions   71.21 (worst low_contrast_3 124.08)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs_fbn\s0 -> sha   MAE  174.88 RMSE  276.32 (182 images)
+shb\mvit_xs_fbn\s0 -> shb   MAE   27.02 RMSE   34.45 (316 images)
+shb\mvit_xs_fbn\s0 -> qnrf  MAE  324.35 RMSE  511.92 (334 images)
+shb\mvit_xs_fbn\s0 -> jhu   MAE  180.52 RMSE  518.23 (1600 images)
+shb\mvit_xs_fbn\s0 -> mall  MAE   13.90 RMSE   14.56 (2000 images)
+shb\mvit_xs_fbn\s0 -> cc50  MAE  991.40 RMSE 1301.45 (50 images)
+shb\mvit_xs_fbn\s0 -> hajj  MAE  297.00 RMSE  556.78 (383 images)
+shb\mvit_xs_fbn\s0 corrupted shb   mean MAE over 27 conditions   70.47 (worst low_contrast_3 123.98)
+
+>> evaluate.py --run <project>\results\shb\evit_b1_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\evit_b1_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\evit_b1_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\evit_b1_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\mnv3_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv3_fbn\s0 -> sha   MAE  136.11 RMSE  213.56 (182 images)
+shb\mnv3_fbn\s0 -> shb   MAE   24.32 RMSE   32.24 (316 images)
+shb\mnv3_fbn\s0 -> qnrf  MAE  237.02 RMSE  361.18 (334 images)
+shb\mnv3_fbn\s0 -> jhu   MAE  129.80 RMSE  423.23 (1600 images)
+shb\mnv3_fbn\s0 -> mall  MAE    9.88 RMSE   10.70 (2000 images)
+shb\mnv3_fbn\s0 -> cc50  MAE  646.46 RMSE  981.00 (50 images)
+shb\mnv3_fbn\s0 -> hajj  MAE  108.74 RMSE  188.05 (383 images)
+shb\mnv3_fbn\s0 corrupted shb   mean MAE over 27 conditions   55.47 (worst low_light_3 123.37)
+
+>> evaluate.py --run <project>\results\shb\effb0_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\effb0_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\effb0_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\effb0_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\mnv4_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\mnv4_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\mnv4_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\mnv4_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\mvit_s_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_s_fbn\s0 -> sha   MAE  147.18 RMSE  261.42 (182 images)
+shb\mvit_s_fbn\s0 -> shb   MAE   15.39 RMSE   23.57 (316 images)
+shb\mvit_s_fbn\s0 -> qnrf  MAE  275.66 RMSE  471.17 (334 images)
+shb\mvit_s_fbn\s0 -> jhu   MAE  153.64 RMSE  534.14 (1600 images)
+shb\mvit_s_fbn\s0 -> mall  MAE   15.72 RMSE   16.57 (2000 images)
+shb\mvit_s_fbn\s0 -> cc50  MAE 1039.50 RMSE 1342.91 (50 images)
+shb\mvit_s_fbn\s0 -> hajj  MAE  242.95 RMSE  479.89 (383 images)
+shb\mvit_s_fbn\s0 corrupted shb   mean MAE over 27 conditions   56.91 (worst low_contrast_3 124.04)
+
+>> evaluate.py --run <project>\results\shb\fastvit_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\fastvit_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\fastvit_fbn\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\fastvit_fbn\\s0\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\mnv2_fbn\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2_fbn\s1 -> sha   MAE  178.88 RMSE  308.85 (182 images)
+shb\mnv2_fbn\s1 -> shb   MAE   20.11 RMSE   29.27 (316 images)
+shb\mnv2_fbn\s1 -> qnrf  MAE  319.37 RMSE  525.38 (334 images)
+shb\mnv2_fbn\s1 -> jhu   MAE  157.00 RMSE  494.55 (1600 images)
+shb\mnv2_fbn\s1 -> mall  MAE   16.53 RMSE   17.38 (2000 images)
+shb\mnv2_fbn\s1 -> cc50  MAE  704.08 RMSE  983.37 (50 images)
+shb\mnv2_fbn\s1 -> hajj  MAE  156.54 RMSE  235.02 (383 images)
+shb\mnv2_fbn\s1 corrupted shb   mean MAE over 27 conditions   71.54 (worst low_contrast_3 124.06)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs_fbn\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs_fbn\s1 -> sha   MAE  155.01 RMSE  243.06 (182 images)
+shb\mvit_xs_fbn\s1 -> shb   MAE   28.50 RMSE   37.36 (316 images)
+shb\mvit_xs_fbn\s1 -> qnrf  MAE  309.90 RMSE  509.46 (334 images)
+shb\mvit_xs_fbn\s1 -> jhu   MAE  160.80 RMSE  506.53 (1600 images)
+shb\mvit_xs_fbn\s1 -> mall  MAE   13.38 RMSE   14.12 (2000 images)
+shb\mvit_xs_fbn\s1 -> cc50  MAE  853.10 RMSE 1209.41 (50 images)
+shb\mvit_xs_fbn\s1 -> hajj  MAE  223.89 RMSE  389.86 (383 images)
+shb\mvit_xs_fbn\s1 corrupted shb   mean MAE over 27 conditions   66.17 (worst haze_3 123.94)
+
+>> evaluate.py --run <project>\results\shb\evit_b1_fbn\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\evit_b1_fbn\\s1\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\evit_b1_fbn\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+Traceback (most recent call last):
+  File "<project>\code\evaluate.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\evaluate.py", line 83, in main
+    model, info = load_run(run, dev)
+                  ~~~~~~~~^^^^^^^^^^
+  File "<project>\code\evaluate.py", line 27, in load_run
+    model.load_state_dict(torch.load(os.path.join(run, 'last.pt'), map_location='cpu'))
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 1565, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "<project>\_env\venv\Lib\site-packages\torch\serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\results\\shb\\evit_b1_fbn\\s1\\last.pt'
+
+>> evaluate.py --run <project>\results\shb\vgg19\s0 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\vgg19\s0 -> sha   MAE  156.04 RMSE  246.33 (182 images)
+shb\vgg19\s0 -> shb   MAE   12.24 RMSE   19.46 (316 images)
+shb\vgg19\s0 -> qnrf  MAE  285.45 RMSE  488.73 (334 images)
+shb\vgg19\s0 -> jhu   MAE  150.96 RMSE  502.68 (1600 images)
+shb\vgg19\s0 -> mall  MAE   12.37 RMSE   13.15 (2000 images)
+shb\vgg19\s0 -> cc50  MAE  920.36 RMSE 1219.05 (50 images)
+shb\vgg19\s0 -> hajj  MAE  175.79 RMSE  347.82 (383 images)
+shb\vgg19\s0 corrupted shb   mean MAE over 27 conditions   67.24 (worst defocus_3 123.10)
+
+>> evaluate.py --run <project>\results\sha\vgg19\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\vgg19\s1 -> sha   MAE   65.46 RMSE  104.73 (182 images)
+sha\vgg19\s1 -> shb   MAE   19.67 RMSE   30.09 (316 images)
+sha\vgg19\s1 -> qnrf  MAE  148.53 RMSE  283.68 (334 images)
+sha\vgg19\s1 -> jhu   MAE   92.55 RMSE  330.27 (1600 images)
+sha\vgg19\s1 -> mall  MAE   11.21 RMSE   11.93 (2000 images)
+sha\vgg19\s1 -> cc50  MAE  398.63 RMSE  602.93 (50 images)
+sha\vgg19\s1 -> hajj  MAE  141.52 RMSE  215.40 (383 images)
+sha\vgg19\s1 corrupted sha   mean MAE over 27 conditions  170.73 (worst motion_3 419.43)
+
+>> evaluate.py --run <project>\results\shb\vgg19\s1 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\vgg19\s1 -> sha   MAE  164.24 RMSE  268.89 (182 images)
+shb\vgg19\s1 -> shb   MAE   21.35 RMSE   31.72 (316 images)
+shb\vgg19\s1 -> qnrf  MAE  289.31 RMSE  476.29 (334 images)
+shb\vgg19\s1 -> jhu   MAE  146.03 RMSE  500.94 (1600 images)
+shb\vgg19\s1 -> mall  MAE   15.95 RMSE   16.48 (2000 images)
+shb\vgg19\s1 -> cc50  MAE 1003.16 RMSE 1306.42 (50 images)
+shb\vgg19\s1 -> hajj  MAE  180.05 RMSE  345.05 (383 images)
+shb\vgg19\s1 corrupted shb   mean MAE over 27 conditions   66.34 (worst low_light_3 120.63)
+
+>> evaluate.py --run <project>\results\sha\vgg19\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\vgg19\s2 -> sha   MAE   65.82 RMSE  103.11 (182 images)
+sha\vgg19\s2 -> shb   MAE   20.13 RMSE   29.82 (316 images)
+sha\vgg19\s2 -> qnrf  MAE  148.11 RMSE  285.22 (334 images)
+sha\vgg19\s2 -> jhu   MAE   96.31 RMSE  337.17 (1600 images)
+sha\vgg19\s2 -> mall  MAE   10.04 RMSE   10.72 (2000 images)
+sha\vgg19\s2 -> cc50  MAE  374.09 RMSE  589.46 (50 images)
+sha\vgg19\s2 -> hajj  MAE  137.57 RMSE  212.58 (383 images)
+sha\vgg19\s2 corrupted sha   mean MAE over 27 conditions  172.71 (worst motion_3 419.76)
+
+>> evaluate.py --run <project>\results\shb\vgg19\s2 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\vgg19\s2 -> sha   MAE  168.08 RMSE  264.79 (182 images)
+shb\vgg19\s2 -> shb   MAE   14.90 RMSE   21.96 (316 images)
+shb\vgg19\s2 -> qnrf  MAE  301.71 RMSE  514.77 (334 images)
+shb\vgg19\s2 -> jhu   MAE  153.38 RMSE  512.27 (1600 images)
+shb\vgg19\s2 -> mall  MAE   13.81 RMSE   14.54 (2000 images)
+shb\vgg19\s2 -> cc50  MAE 1041.86 RMSE 1336.08 (50 images)
+shb\vgg19\s2 -> hajj  MAE  193.42 RMSE  400.62 (383 images)
+shb\vgg19\s2 corrupted shb   mean MAE over 27 conditions   67.05 (worst low_light_3 122.26)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s3 -> sha   MAE   65.38 RMSE  112.48 (182 images)
+sha\mnv2\s3 -> shb   MAE   27.96 RMSE   42.13 (316 images)
+sha\mnv2\s3 -> qnrf  MAE  149.30 RMSE  257.82 (334 images)
+sha\mnv2\s3 -> jhu   MAE   99.57 RMSE  335.84 (1600 images)
+sha\mnv2\s3 -> mall  MAE   20.45 RMSE   21.02 (2000 images)
+sha\mnv2\s3 -> cc50  MAE  357.14 RMSE  542.98 (50 images)
+sha\mnv2\s3 -> hajj  MAE  164.29 RMSE  244.77 (383 images)
+sha\mnv2\s3 corrupted sha   mean MAE over 27 conditions  150.67 (worst motion_3 404.14)
+
+>> evaluate.py --run <project>\results\sha\mnv3\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv3\s3 -> sha   MAE   75.23 RMSE  122.06 (182 images)
+sha\mnv3\s3 -> shb   MAE   19.65 RMSE   30.73 (316 images)
+sha\mnv3\s3 -> qnrf  MAE  141.23 RMSE  261.51 (334 images)
+sha\mnv3\s3 -> jhu   MAE  104.43 RMSE  335.27 (1600 images)
+sha\mnv3\s3 -> mall  MAE   15.87 RMSE   16.46 (2000 images)
+sha\mnv3\s3 -> cc50  MAE  380.68 RMSE  588.56 (50 images)
+sha\mnv3\s3 -> hajj  MAE  144.80 RMSE  229.87 (383 images)
+sha\mnv3\s3 corrupted sha   mean MAE over 27 conditions  171.67 (worst noise_3 980.02)
+
+>> evaluate.py --run <project>\results\sha\effb0\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\effb0\s3 -> sha   MAE   69.90 RMSE  115.81 (182 images)
+sha\effb0\s3 -> shb   MAE   19.94 RMSE   30.90 (316 images)
+sha\effb0\s3 -> qnrf  MAE  127.17 RMSE  231.72 (334 images)
+sha\effb0\s3 -> jhu   MAE   96.66 RMSE  336.54 (1600 images)
+sha\effb0\s3 -> mall  MAE   11.81 RMSE   12.49 (2000 images)
+sha\effb0\s3 -> cc50  MAE  335.70 RMSE  508.59 (50 images)
+sha\effb0\s3 -> hajj  MAE  172.19 RMSE  253.64 (383 images)
+sha\effb0\s3 corrupted sha   mean MAE over 27 conditions  142.98 (worst low_light_3 386.76)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s3 -> sha   MAE   70.87 RMSE  120.18 (182 images)
+sha\mnv4\s3 -> shb   MAE   24.77 RMSE   36.27 (316 images)
+sha\mnv4\s3 -> qnrf  MAE  155.46 RMSE  284.84 (334 images)
+sha\mnv4\s3 -> jhu   MAE   97.26 RMSE  344.17 (1600 images)
+sha\mnv4\s3 -> mall  MAE   22.23 RMSE   22.79 (2000 images)
+sha\mnv4\s3 -> cc50  MAE  354.37 RMSE  524.54 (50 images)
+sha\mnv4\s3 -> hajj  MAE  186.87 RMSE  269.77 (383 images)
+sha\mnv4\s3 corrupted sha   mean MAE over 27 conditions  160.68 (worst motion_3 394.38)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s3 -> sha   MAE   70.85 RMSE  118.20 (182 images)
+sha\mvit_xs\s3 -> shb   MAE   27.54 RMSE   36.78 (316 images)
+sha\mvit_xs\s3 -> qnrf  MAE  154.95 RMSE  256.91 (334 images)
+sha\mvit_xs\s3 -> jhu   MAE   99.18 RMSE  328.17 (1600 images)
+sha\mvit_xs\s3 -> mall  MAE   12.72 RMSE   13.49 (2000 images)
+sha\mvit_xs\s3 -> cc50  MAE  406.64 RMSE  600.96 (50 images)
+sha\mvit_xs\s3 -> hajj  MAE  119.62 RMSE  166.95 (383 images)
+sha\mvit_xs\s3 corrupted sha   mean MAE over 27 conditions  163.57 (worst motion_3 413.84)
+
+>> evaluate.py --run <project>\results\sha\mvit_s\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_s\s3 -> sha   MAE   83.76 RMSE  142.96 (182 images)
+sha\mvit_s\s3 -> shb   MAE   25.60 RMSE   35.94 (316 images)
+sha\mvit_s\s3 -> qnrf  MAE  144.51 RMSE  251.35 (334 images)
+sha\mvit_s\s3 -> jhu   MAE  111.15 RMSE  343.69 (1600 images)
+sha\mvit_s\s3 -> mall  MAE    8.77 RMSE    9.93 (2000 images)
+sha\mvit_s\s3 -> cc50  MAE  377.09 RMSE  592.19 (50 images)
+sha\mvit_s\s3 -> hajj  MAE  119.35 RMSE  170.41 (383 images)
+sha\mvit_s\s3 corrupted sha   mean MAE over 27 conditions  149.25 (worst low_light_3 324.42)
+
+>> evaluate.py --run <project>\results\sha\evit_b1\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\evit_b1\s3 -> sha   MAE   75.32 RMSE  123.95 (182 images)
+sha\evit_b1\s3 -> shb   MAE   21.68 RMSE   30.36 (316 images)
+sha\evit_b1\s3 -> qnrf  MAE  144.34 RMSE  259.09 (334 images)
+sha\evit_b1\s3 -> jhu   MAE   94.14 RMSE  318.61 (1600 images)
+sha\evit_b1\s3 -> mall  MAE   13.08 RMSE   13.79 (2000 images)
+sha\evit_b1\s3 -> cc50  MAE  330.75 RMSE  490.41 (50 images)
+sha\evit_b1\s3 -> hajj  MAE  146.74 RMSE  225.93 (383 images)
+sha\evit_b1\s3 corrupted sha   mean MAE over 27 conditions  146.36 (worst motion_3 372.30)
+
+>> evaluate.py --run <project>\results\sha\fastvit\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\fastvit\s3 -> sha   MAE   67.80 RMSE  115.68 (182 images)
+sha\fastvit\s3 -> shb   MAE   23.57 RMSE   35.76 (316 images)
+sha\fastvit\s3 -> qnrf  MAE  146.97 RMSE  268.60 (334 images)
+sha\fastvit\s3 -> jhu   MAE   94.74 RMSE  333.46 (1600 images)
+sha\fastvit\s3 -> mall  MAE   15.63 RMSE   16.18 (2000 images)
+sha\fastvit\s3 -> cc50  MAE  354.69 RMSE  527.43 (50 images)
+sha\fastvit\s3 -> hajj  MAE  175.45 RMSE  256.51 (383 images)
+sha\fastvit\s3 corrupted sha   mean MAE over 27 conditions  148.38 (worst low_light_3 426.97)
+
+>> evaluate.py --run <project>\results\shb\mnv2\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2\s3 -> sha   MAE  200.48 RMSE  326.33 (182 images)
+shb\mnv2\s3 -> shb   MAE   12.42 RMSE   17.46 (316 images)
+shb\mnv2\s3 -> qnrf  MAE  255.69 RMSE  462.23 (334 images)
+shb\mnv2\s3 -> jhu   MAE  159.99 RMSE  495.30 (1600 images)
+shb\mnv2\s3 -> mall  MAE   12.61 RMSE   13.55 (2000 images)
+shb\mnv2\s3 -> cc50  MAE  958.42 RMSE 1325.10 (50 images)
+shb\mnv2\s3 -> hajj  MAE  141.24 RMSE  221.66 (383 images)
+shb\mnv2\s3 corrupted shb   mean MAE over 27 conditions   58.24 (worst noise_3 124.07)
+
+>> evaluate.py --run <project>\results\shb\mnv3\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv3\s3 -> sha   MAE  238.22 RMSE  395.63 (182 images)
+shb\mnv3\s3 -> shb   MAE   29.28 RMSE   61.23 (316 images)
+shb\mnv3\s3 -> qnrf  MAE  346.44 RMSE  687.42 (334 images)
+shb\mnv3\s3 -> jhu   MAE  193.43 RMSE  639.79 (1600 images)
+shb\mnv3\s3 -> mall  MAE   12.47 RMSE   13.41 (2000 images)
+shb\mnv3\s3 -> cc50  MAE  872.78 RMSE 1204.57 (50 images)
+shb\mnv3\s3 -> hajj  MAE  161.93 RMSE  224.65 (383 images)
+shb\mnv3\s3 corrupted shb   mean MAE over 27 conditions   76.94 (worst defocus_3 201.29)
+
+>> evaluate.py --run <project>\results\shb\effb0\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\effb0\s3 -> sha   MAE  149.44 RMSE  253.66 (182 images)
+shb\effb0\s3 -> shb   MAE   17.13 RMSE   26.06 (316 images)
+shb\effb0\s3 -> qnrf  MAE  235.33 RMSE  386.17 (334 images)
+shb\effb0\s3 -> jhu   MAE  142.49 RMSE  462.71 (1600 images)
+shb\effb0\s3 -> mall  MAE   11.87 RMSE   12.78 (2000 images)
+shb\effb0\s3 -> cc50  MAE  690.40 RMSE 1056.17 (50 images)
+shb\effb0\s3 -> hajj  MAE  134.20 RMSE  207.76 (383 images)
+shb\effb0\s3 corrupted shb   mean MAE over 27 conditions   55.52 (worst noise_3 123.56)
+
+>> evaluate.py --run <project>\results\shb\mnv4\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv4\s3 -> sha   MAE  165.81 RMSE  276.21 (182 images)
+shb\mnv4\s3 -> shb   MAE   17.84 RMSE   26.48 (316 images)
+shb\mnv4\s3 -> qnrf  MAE  276.90 RMSE  448.51 (334 images)
+shb\mnv4\s3 -> jhu   MAE  158.73 RMSE  490.68 (1600 images)
+shb\mnv4\s3 -> mall  MAE   23.17 RMSE   23.82 (2000 images)
+shb\mnv4\s3 -> cc50  MAE  803.89 RMSE 1191.90 (50 images)
+shb\mnv4\s3 -> hajj  MAE  165.88 RMSE  213.92 (383 images)
+shb\mnv4\s3 corrupted shb   mean MAE over 27 conditions   61.45 (worst haze_3 124.02)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs\s3 -> sha   MAE  194.32 RMSE  351.28 (182 images)
+shb\mvit_xs\s3 -> shb   MAE   16.57 RMSE   27.79 (316 images)
+shb\mvit_xs\s3 -> qnrf  MAE  274.02 RMSE  478.70 (334 images)
+shb\mvit_xs\s3 -> jhu   MAE  178.81 RMSE  581.01 (1600 images)
+shb\mvit_xs\s3 -> mall  MAE    4.77 RMSE    6.26 (2000 images)
+shb\mvit_xs\s3 -> cc50  MAE 1055.75 RMSE 1423.11 (50 images)
+shb\mvit_xs\s3 -> hajj  MAE  227.36 RMSE  475.66 (383 images)
+shb\mvit_xs\s3 corrupted shb   mean MAE over 27 conditions   48.47 (worst defocus_3 122.75)
+
+>> evaluate.py --run <project>\results\shb\mvit_s\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_s\s3 -> sha   MAE  139.51 RMSE  241.97 (182 images)
+shb\mvit_s\s3 -> shb   MAE   14.85 RMSE   21.42 (316 images)
+shb\mvit_s\s3 -> qnrf  MAE  219.69 RMSE  345.65 (334 images)
+shb\mvit_s\s3 -> jhu   MAE  149.22 RMSE  419.61 (1600 images)
+shb\mvit_s\s3 -> mall  MAE    6.48 RMSE    8.07 (2000 images)
+shb\mvit_s\s3 -> cc50  MAE  596.04 RMSE 1020.69 (50 images)
+shb\mvit_s\s3 -> hajj  MAE  225.03 RMSE  266.29 (383 images)
+shb\mvit_s\s3 corrupted shb   mean MAE over 27 conditions   54.83 (worst defocus_3 124.00)
+
+>> evaluate.py --run <project>\results\shb\evit_b1\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\evit_b1\s3 -> sha   MAE  355.90 RMSE  652.23 (182 images)
+shb\evit_b1\s3 -> shb   MAE   47.17 RMSE  119.72 (316 images)
+shb\evit_b1\s3 -> qnrf  MAE  415.00 RMSE  918.36 (334 images)
+shb\evit_b1\s3 -> jhu   MAE  245.75 RMSE  786.61 (1600 images)
+shb\evit_b1\s3 -> mall  MAE    6.13 RMSE    7.38 (2000 images)
+shb\evit_b1\s3 -> cc50  MAE 1100.36 RMSE 1464.60 (50 images)
+shb\evit_b1\s3 -> hajj  MAE  368.02 RMSE  639.00 (383 images)
+shb\evit_b1\s3 corrupted shb   mean MAE over 27 conditions   57.15 (worst low_light_3 117.45)
+
+>> evaluate.py --run <project>\results\shb\fastvit\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\fastvit\s3 -> sha   MAE  168.97 RMSE  284.05 (182 images)
+shb\fastvit\s3 -> shb   MAE   13.97 RMSE   25.70 (316 images)
+shb\fastvit\s3 -> qnrf  MAE  248.50 RMSE  425.20 (334 images)
+shb\fastvit\s3 -> jhu   MAE  128.59 RMSE  458.55 (1600 images)
+shb\fastvit\s3 -> mall  MAE   15.42 RMSE   15.96 (2000 images)
+shb\fastvit\s3 -> cc50  MAE 1144.90 RMSE 1457.98 (50 images)
+shb\fastvit\s3 -> hajj  MAE  220.96 RMSE  413.40 (383 images)
+shb\fastvit\s3 corrupted shb   mean MAE over 27 conditions   53.33 (worst noise_3 264.99)
+
+>> evaluate.py --run <project>\results\sha\mnv2\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv2\s4 -> sha   MAE   65.52 RMSE  110.12 (182 images)
+sha\mnv2\s4 -> shb   MAE   26.30 RMSE   39.34 (316 images)
+sha\mnv2\s4 -> qnrf  MAE  161.23 RMSE  305.00 (334 images)
+sha\mnv2\s4 -> jhu   MAE  104.69 RMSE  342.85 (1600 images)
+sha\mnv2\s4 -> mall  MAE   22.64 RMSE   23.24 (2000 images)
+sha\mnv2\s4 -> cc50  MAE  321.74 RMSE  483.19 (50 images)
+sha\mnv2\s4 -> hajj  MAE  148.84 RMSE  213.89 (383 images)
+sha\mnv2\s4 corrupted sha   mean MAE over 27 conditions  163.33 (worst motion_3 401.68)
+
+>> evaluate.py --run <project>\results\sha\mnv3\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv3\s4 -> sha   MAE   76.39 RMSE  119.32 (182 images)
+sha\mnv3\s4 -> shb   MAE   20.98 RMSE   30.53 (316 images)
+sha\mnv3\s4 -> qnrf  MAE  135.21 RMSE  251.69 (334 images)
+sha\mnv3\s4 -> jhu   MAE  104.37 RMSE  342.47 (1600 images)
+sha\mnv3\s4 -> mall  MAE   18.91 RMSE   19.48 (2000 images)
+sha\mnv3\s4 -> cc50  MAE  352.90 RMSE  523.44 (50 images)
+sha\mnv3\s4 -> hajj  MAE  158.03 RMSE  240.74 (383 images)
+sha\mnv3\s4 corrupted sha   mean MAE over 27 conditions  155.38 (worst noise_3 488.48)
+
+>> evaluate.py --run <project>\results\sha\effb0\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\effb0\s4 -> sha   MAE   69.58 RMSE  117.23 (182 images)
+sha\effb0\s4 -> shb   MAE   20.34 RMSE   30.38 (316 images)
+sha\effb0\s4 -> qnrf  MAE  135.77 RMSE  248.53 (334 images)
+sha\effb0\s4 -> jhu   MAE  100.09 RMSE  343.13 (1600 images)
+sha\effb0\s4 -> mall  MAE   11.81 RMSE   12.58 (2000 images)
+sha\effb0\s4 -> cc50  MAE  338.69 RMSE  506.97 (50 images)
+sha\effb0\s4 -> hajj  MAE  166.73 RMSE  230.86 (383 images)
+sha\effb0\s4 corrupted sha   mean MAE over 27 conditions  150.15 (worst low_light_3 422.06)
+
+>> evaluate.py --run <project>\results\sha\mnv4\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mnv4\s4 -> sha   MAE   74.74 RMSE  121.36 (182 images)
+sha\mnv4\s4 -> shb   MAE   25.09 RMSE   35.28 (316 images)
+sha\mnv4\s4 -> qnrf  MAE  150.15 RMSE  263.21 (334 images)
+sha\mnv4\s4 -> jhu   MAE   95.17 RMSE  327.84 (1600 images)
+sha\mnv4\s4 -> mall  MAE   23.69 RMSE   24.24 (2000 images)
+sha\mnv4\s4 -> cc50  MAE  339.02 RMSE  502.24 (50 images)
+sha\mnv4\s4 -> hajj  MAE  184.65 RMSE  271.25 (383 images)
+sha\mnv4\s4 corrupted sha   mean MAE over 27 conditions  162.86 (worst motion_3 408.96)
+
+>> evaluate.py --run <project>\results\sha\mvit_xs\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_xs\s4 -> sha   MAE   67.43 RMSE  112.21 (182 images)
+sha\mvit_xs\s4 -> shb   MAE   28.77 RMSE   39.36 (316 images)
+sha\mvit_xs\s4 -> qnrf  MAE  152.53 RMSE  263.75 (334 images)
+sha\mvit_xs\s4 -> jhu   MAE  101.21 RMSE  325.97 (1600 images)
+sha\mvit_xs\s4 -> mall  MAE   16.26 RMSE   16.97 (2000 images)
+sha\mvit_xs\s4 -> cc50  MAE  344.22 RMSE  534.20 (50 images)
+sha\mvit_xs\s4 -> hajj  MAE  143.74 RMSE  199.43 (383 images)
+sha\mvit_xs\s4 corrupted sha   mean MAE over 27 conditions  155.66 (worst defocus_3 396.71)
+
+>> evaluate.py --run <project>\results\sha\mvit_s\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\mvit_s\s4 -> sha   MAE   83.42 RMSE  138.25 (182 images)
+sha\mvit_s\s4 -> shb   MAE   21.97 RMSE   31.39 (316 images)
+sha\mvit_s\s4 -> qnrf  MAE  143.22 RMSE  242.41 (334 images)
+sha\mvit_s\s4 -> jhu   MAE  103.72 RMSE  325.27 (1600 images)
+sha\mvit_s\s4 -> mall  MAE    6.00 RMSE    7.20 (2000 images)
+sha\mvit_s\s4 -> cc50  MAE  373.68 RMSE  546.30 (50 images)
+sha\mvit_s\s4 -> hajj  MAE  120.45 RMSE  184.75 (383 images)
+sha\mvit_s\s4 corrupted sha   mean MAE over 27 conditions  145.81 (worst defocus_3 320.85)
+
+>> evaluate.py --run <project>\results\sha\evit_b1\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\evit_b1\s4 -> sha   MAE   72.73 RMSE  120.72 (182 images)
+sha\evit_b1\s4 -> shb   MAE   27.79 RMSE   37.41 (316 images)
+sha\evit_b1\s4 -> qnrf  MAE  157.22 RMSE  269.81 (334 images)
+sha\evit_b1\s4 -> jhu   MAE   91.91 RMSE  325.54 (1600 images)
+sha\evit_b1\s4 -> mall  MAE   18.16 RMSE   18.74 (2000 images)
+sha\evit_b1\s4 -> cc50  MAE  327.79 RMSE  484.92 (50 images)
+sha\evit_b1\s4 -> hajj  MAE  134.84 RMSE  216.76 (383 images)
+sha\evit_b1\s4 corrupted sha   mean MAE over 27 conditions  139.64 (worst motion_3 336.03)
+
+>> evaluate.py --run <project>\results\sha\fastvit\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\fastvit\s4 -> sha   MAE   68.81 RMSE  115.61 (182 images)
+sha\fastvit\s4 -> shb   MAE   24.17 RMSE   38.01 (316 images)
+sha\fastvit\s4 -> qnrf  MAE  154.93 RMSE  278.13 (334 images)
+sha\fastvit\s4 -> jhu   MAE   91.27 RMSE  321.91 (1600 images)
+sha\fastvit\s4 -> mall  MAE   17.32 RMSE   17.85 (2000 images)
+sha\fastvit\s4 -> cc50  MAE  351.23 RMSE  523.26 (50 images)
+sha\fastvit\s4 -> hajj  MAE  183.08 RMSE  462.42 (383 images)
+sha\fastvit\s4 corrupted sha   mean MAE over 27 conditions  159.07 (worst low_light_3 432.25)
+
+>> evaluate.py --run <project>\results\shb\mnv2\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv2\s4 -> sha   MAE  182.62 RMSE  305.57 (182 images)
+shb\mnv2\s4 -> shb   MAE   12.71 RMSE   17.31 (316 images)
+shb\mnv2\s4 -> qnrf  MAE  222.35 RMSE  383.75 (334 images)
+shb\mnv2\s4 -> jhu   MAE  148.11 RMSE  488.71 (1600 images)
+shb\mnv2\s4 -> mall  MAE   10.21 RMSE   11.33 (2000 images)
+shb\mnv2\s4 -> cc50  MAE  813.60 RMSE 1123.49 (50 images)
+shb\mnv2\s4 -> hajj  MAE  169.54 RMSE  282.58 (383 images)
+shb\mnv2\s4 corrupted shb   mean MAE over 27 conditions   58.92 (worst noise_3 123.95)
+
+>> evaluate.py --run <project>\results\shb\mnv3\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv3\s4 -> sha   MAE  160.91 RMSE  278.35 (182 images)
+shb\mnv3\s4 -> shb   MAE   25.63 RMSE   41.15 (316 images)
+shb\mnv3\s4 -> qnrf  MAE  300.45 RMSE  522.61 (334 images)
+shb\mnv3\s4 -> jhu   MAE  145.35 RMSE  457.71 (1600 images)
+shb\mnv3\s4 -> mall  MAE   20.08 RMSE   22.10 (2000 images)
+shb\mnv3\s4 -> cc50  MAE  918.38 RMSE 1264.20 (50 images)
+shb\mnv3\s4 -> hajj  MAE  263.40 RMSE  524.59 (383 images)
+shb\mnv3\s4 corrupted shb   mean MAE over 27 conditions   67.59 (worst low_light_3 123.30)
+
+>> evaluate.py --run <project>\results\shb\effb0\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\effb0\s4 -> sha   MAE  154.11 RMSE  261.20 (182 images)
+shb\effb0\s4 -> shb   MAE   20.06 RMSE   29.98 (316 images)
+shb\effb0\s4 -> qnrf  MAE  263.03 RMSE  419.15 (334 images)
+shb\effb0\s4 -> jhu   MAE  148.68 RMSE  479.71 (1600 images)
+shb\effb0\s4 -> mall  MAE   15.55 RMSE   16.28 (2000 images)
+shb\effb0\s4 -> cc50  MAE  689.89 RMSE  976.78 (50 images)
+shb\effb0\s4 -> hajj  MAE  127.19 RMSE  210.42 (383 images)
+shb\effb0\s4 corrupted shb   mean MAE over 27 conditions   56.89 (worst noise_3 124.05)
+
+>> evaluate.py --run <project>\results\shb\mnv4\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mnv4\s4 -> sha   MAE  182.67 RMSE  321.13 (182 images)
+shb\mnv4\s4 -> shb   MAE   17.79 RMSE   28.88 (316 images)
+shb\mnv4\s4 -> qnrf  MAE  284.40 RMSE  466.59 (334 images)
+shb\mnv4\s4 -> jhu   MAE  166.89 RMSE  547.25 (1600 images)
+shb\mnv4\s4 -> mall  MAE   22.92 RMSE   23.57 (2000 images)
+shb\mnv4\s4 -> cc50  MAE  770.46 RMSE 1028.23 (50 images)
+shb\mnv4\s4 -> hajj  MAE  217.20 RMSE  322.07 (383 images)
+shb\mnv4\s4 corrupted shb   mean MAE over 27 conditions   60.75 (worst haze_3 124.07)
+
+>> evaluate.py --run <project>\results\shb\mvit_xs\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_xs\s4 -> sha   MAE  132.92 RMSE  233.57 (182 images)
+shb\mvit_xs\s4 -> shb   MAE   19.01 RMSE   28.23 (316 images)
+shb\mvit_xs\s4 -> qnrf  MAE  214.78 RMSE  352.10 (334 images)
+shb\mvit_xs\s4 -> jhu   MAE  138.00 RMSE  423.66 (1600 images)
+shb\mvit_xs\s4 -> mall  MAE    4.11 RMSE    5.33 (2000 images)
+shb\mvit_xs\s4 -> cc50  MAE  748.03 RMSE 1091.60 (50 images)
+shb\mvit_xs\s4 -> hajj  MAE  202.98 RMSE  324.02 (383 images)
+shb\mvit_xs\s4 corrupted shb   mean MAE over 27 conditions   48.20 (worst defocus_3 118.99)
+
+>> evaluate.py --run <project>\results\shb\mvit_s\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\mvit_s\s4 -> sha   MAE  150.23 RMSE  238.34 (182 images)
+shb\mvit_s\s4 -> shb   MAE   15.27 RMSE   21.05 (316 images)
+shb\mvit_s\s4 -> qnrf  MAE  229.70 RMSE  361.37 (334 images)
+shb\mvit_s\s4 -> jhu   MAE  155.88 RMSE  452.28 (1600 images)
+shb\mvit_s\s4 -> mall  MAE    7.42 RMSE    8.90 (2000 images)
+shb\mvit_s\s4 -> cc50  MAE  929.29 RMSE 1447.80 (50 images)
+shb\mvit_s\s4 -> hajj  MAE  164.08 RMSE  258.51 (383 images)
+shb\mvit_s\s4 corrupted shb   mean MAE over 27 conditions   50.31 (worst low_light_3 123.56)
+
+>> evaluate.py --run <project>\results\shb\evit_b1\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\evit_b1\s4 -> sha   MAE  391.47 RMSE  719.39 (182 images)
+shb\evit_b1\s4 -> shb   MAE   74.84 RMSE  213.96 (316 images)
+shb\evit_b1\s4 -> qnrf  MAE  522.40 RMSE 1186.62 (334 images)
+shb\evit_b1\s4 -> jhu   MAE  288.42 RMSE 1094.05 (1600 images)
+shb\evit_b1\s4 -> mall  MAE   11.48 RMSE   12.19 (2000 images)
+shb\evit_b1\s4 -> cc50  MAE 1120.63 RMSE 1487.72 (50 images)
+shb\evit_b1\s4 -> hajj  MAE  286.74 RMSE  573.95 (383 images)
+shb\evit_b1\s4 corrupted shb   mean MAE over 27 conditions   65.33 (worst noise_2 157.29)
+
+>> evaluate.py --run <project>\results\shb\fastvit\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\fastvit\s4 -> sha   MAE  171.60 RMSE  301.69 (182 images)
+shb\fastvit\s4 -> shb   MAE   12.82 RMSE   22.90 (316 images)
+shb\fastvit\s4 -> qnrf  MAE  257.59 RMSE  464.43 (334 images)
+shb\fastvit\s4 -> jhu   MAE  137.80 RMSE  480.85 (1600 images)
+shb\fastvit\s4 -> mall  MAE   14.29 RMSE   14.88 (2000 images)
+shb\fastvit\s4 -> cc50  MAE 1159.48 RMSE 1490.82 (50 images)
+shb\fastvit\s4 -> hajj  MAE  216.87 RMSE  439.51 (383 images)
+shb\fastvit\s4 corrupted shb   mean MAE over 27 conditions   61.15 (worst noise_3 397.44)
+
+>> evaluate.py --run <project>\results\sha\vgg19\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\vgg19\s3 -> sha   MAE   70.25 RMSE  108.90 (182 images)
+sha\vgg19\s3 -> shb   MAE   26.49 RMSE   36.76 (316 images)
+sha\vgg19\s3 -> qnrf  MAE  171.30 RMSE  311.06 (334 images)
+sha\vgg19\s3 -> jhu   MAE   95.04 RMSE  343.70 (1600 images)
+sha\vgg19\s3 -> mall  MAE   13.12 RMSE   13.76 (2000 images)
+sha\vgg19\s3 -> cc50  MAE  404.66 RMSE  627.49 (50 images)
+sha\vgg19\s3 -> hajj  MAE  134.34 RMSE  207.21 (383 images)
+sha\vgg19\s3 corrupted sha   mean MAE over 27 conditions  180.02 (worst motion_3 418.17)
+
+>> evaluate.py --run <project>\results\shb\vgg19\s3 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\vgg19\s3 -> sha   MAE  152.84 RMSE  242.58 (182 images)
+shb\vgg19\s3 -> shb   MAE   14.58 RMSE   20.93 (316 images)
+shb\vgg19\s3 -> qnrf  MAE  279.80 RMSE  480.55 (334 images)
+shb\vgg19\s3 -> jhu   MAE  146.49 RMSE  483.52 (1600 images)
+shb\vgg19\s3 -> mall  MAE   14.05 RMSE   14.78 (2000 images)
+shb\vgg19\s3 -> cc50  MAE  995.49 RMSE 1300.31 (50 images)
+shb\vgg19\s3 -> hajj  MAE  187.36 RMSE  385.05 (383 images)
+shb\vgg19\s3 corrupted shb   mean MAE over 27 conditions   67.04 (worst low_light_3 122.74)
+
+>> evaluate.py --run <project>\results\sha\vgg19\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt sha
+sha\vgg19\s4 -> sha   MAE   72.50 RMSE  114.68 (182 images)
+sha\vgg19\s4 -> shb   MAE   26.01 RMSE   38.12 (316 images)
+sha\vgg19\s4 -> qnrf  MAE  176.34 RMSE  315.26 (334 images)
+sha\vgg19\s4 -> jhu   MAE   94.33 RMSE  346.91 (1600 images)
+sha\vgg19\s4 -> mall  MAE   14.59 RMSE   15.25 (2000 images)
+sha\vgg19\s4 -> cc50  MAE  402.66 RMSE  627.20 (50 images)
+sha\vgg19\s4 -> hajj  MAE  143.48 RMSE  238.44 (383 images)
+sha\vgg19\s4 corrupted sha   mean MAE over 27 conditions  184.01 (worst motion_3 421.58)
+
+>> evaluate.py --run <project>\results\shb\vgg19\s4 --targets sha,shb,qnrf,jhu,mall,cc50,hajj --corrupt shb
+shb\vgg19\s4 -> sha   MAE  149.64 RMSE  235.47 (182 images)
+shb\vgg19\s4 -> shb   MAE   10.94 RMSE   16.82 (316 images)
+shb\vgg19\s4 -> qnrf  MAE  277.43 RMSE  475.36 (334 images)
+shb\vgg19\s4 -> jhu   MAE  147.68 RMSE  485.50 (1600 images)
+shb\vgg19\s4 -> mall  MAE   14.60 RMSE   15.28 (2000 images)
+shb\vgg19\s4 -> cc50  MAE  947.06 RMSE 1247.98 (50 images)
+shb\vgg19\s4 -> hajj  MAE  186.19 RMSE  374.97 (383 images)
+shb\vgg19\s4 corrupted shb   mean MAE over 27 conditions   64.65 (worst defocus_3 121.83)

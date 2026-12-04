@@ -1,0 +1,10 @@
+device cuda NVIDIA GeForce RTX 5080 | torch 2.14.1+cu130
+shb / mnv2 (trained on the laptop, 316 test images, 0.06 s per image here)
+MAE here 13.489 | MAE stored by the laptop 13.474
+predicted count, this machine against the laptop: largest difference 0.0690, mean 0.01937 people
+cells add up to the predicted count: largest gap 0.00009
+cells add up to the annotated count: True
+GAME(0) 13.49
+GAME(1) 14.87
+GAME(2) 18.01
+GAME(3) 24.88

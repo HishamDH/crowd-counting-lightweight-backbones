@@ -1,0 +1,42 @@
+{
+ "mnv2": {
+  "lr": "3e-3",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ },
+ "mnv3": {
+  "lr": "3e-4",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ },
+ "effb0": {
+  "lr": "1e-3",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ },
+ "mnv4": {
+  "lr": "1e-3",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ },
+ "mvit_xs": {
+  "lr": "1e-4",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ },
+ "mvit_s": {
+  "lr": "1e-3",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ },
+ "evit_b1": {
+  "lr": "1e-4",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ },
+ "fastvit": {
+  "lr": "1e-4",
+  "action": "grid run copied to the main run",
+  "previous_main_rate": null
+ }
+}

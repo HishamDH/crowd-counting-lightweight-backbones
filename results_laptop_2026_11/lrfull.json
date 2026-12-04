@@ -1,0 +1,36 @@
+{
+ "mnv2": {
+  "rates": {
+   "3e-4": {
+    "end_val_mae": 88.2542552947998,
+    "last_half_val_mae": 87.10063014348347,
+    "chosen": true
+   },
+   "1e-4": {
+    "end_val_mae": 78.23598217434353,
+    "last_half_val_mae": 77.32907388051352,
+    "chosen": false
+   }
+  },
+  "chosen": "3e-4",
+  "best_full_length": "1e-4",
+  "short_check_confirmed": false
+ },
+ "mvit_s": {
+  "rates": {
+   "3e-5": {
+    "end_val_mae": 102.35884844462078,
+    "last_half_val_mae": 101.69689268747966,
+    "chosen": true
+   },
+   "1e-4": {
+    "end_val_mae": 100.53139633602565,
+    "last_half_val_mae": 99.72306060791016,
+    "chosen": false
+   }
+  },
+  "chosen": "3e-5",
+  "best_full_length": "1e-4",
+  "short_check_confirmed": false
+ }
+}

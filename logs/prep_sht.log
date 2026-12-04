@@ -1,0 +1,46 @@
+>> unpack.py sht
+extracting <project>\_data\sht\ShanghaiTech_Crowd_Counting_Dataset.zip
+sht unpacked: 2396 files
+>> prepare_data.py sha <project>\_data\sht\x
+Traceback (most recent call last):
+  File "<user folder>\AppData\Roaming\Python\Python314\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+           ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\_data\\sht\\x\\part_A_final\\train_data\\ground-truth\\GT_IMG_1.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>\code\prepare_data.py", line 164, in <module>
+    main()
+    ~~~~^^
+  File "<project>\code\prepare_data.py", line 121, in main
+    for rid, f, pts, split, extra in readers(name, src):
+                                     ~~~~~~~^^^^^^^^^^^
+  File "<project>\code\prepare_data.py", line 49, in readers
+    m = loadmat(os.path.join(base, sub, 'ground-truth', 'GT_%s.mat' % stem))
+  File "<user folder>\AppData\Roaming\Python\Python314\site-packages\scipy\io\matlab\_mio.py", line 234, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<user folder>\AppData\Roaming\Python\Python314\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<user folder>\AppData\Roaming\Python\Python314\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+           ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<project>\\_data\\sht\\x\\part_A_final\\train_data\\ground-truth\\GT_IMG_1.mat'
+STEP FAILED
+>> unpack.py sht
+sht already unpacked
+>> prepare_data.py sha <project>\_data\sht\x
+200 images
+400 images
+DONE sha {'test': 182, 'train': 270, 'val': 30} heads {'test': 78970, 'train': 151070, 'val': 11637} count range 33..3139 resized 0 duplicates 1 min side 182
+>> prepare_data.py shb <project>\_data\sht\x
+200 images
+400 images
+600 images
+DONE shb {'test': 316, 'train': 360, 'val': 40} heads {'test': 39208, 'train': 44193, 'val': 5087} count range 9..578 resized 0 duplicates 0 min side 768
+PREP DONE sht

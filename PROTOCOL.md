@@ -514,3 +514,18 @@ code) read the complete paper. Their main points and what is done about them (no
   silent-failure signature, all repaired (EfficientViT-B1 30k steps 131.9 -> 15.0, its 16-bit repetition 130.0 -> 18.5,
   FastViT-T8 at 3e-4 120.3 -> 13.6, MobileNetV4-S at 3e-4 111.4 -> 14.2). No held-out run that had not failed fails after.
   Verification passes; private repository updated (commit f2eeec1).
+
+## 2026-12-05 — Declarations completed and an animated presentation (researcher's requests)
+
+- *Declarations (Hesham Alsenani in the chat).* Corresponding author Hesham Alsenani (university e-mail, ORCID
+  0009-0007-1373-9006; Abdullah Aloufi has no ORCID yet), no funding, no competing interests, equal contributions. The
+  manuscript (author block and "Statements and Declarations"), the title page and the cover letter now contain no
+  placeholder; the cover letter is dated on the day it is built and the sentence inviting suggested reviewers was removed.
+- *Presentation, version 2 (`slides/v2/build_deck_v2.py`).* Asked for a better-looking deck with motion, like the
+  AdFactory defense deck but with other colours and shapes, in English and Arabic, for presenters whose English is weak.
+  New identity (violet ink, coral, mint, gold; Segoe UI; hexagons; a synthetic crowd density-map background, no real
+  image); 15 main slides + 2 backup slides; every number read from the summary through the paper's own helpers;
+  animations through PowerPoint (`animate_v2.py`: fade, wipe, zoom, rise, fly, pulse; checked by
+  `check_animation_v2.py`: 30 clicks, 0 mismatches in both decks); speech in short simple sentences planned at 90 words a
+  minute (742 words, about 8:15), with the Arabic under each passage and a pronunciation table of hard words
+  (`SPEECH_EN_AR.md`); motion previews `ANIMATION_PREVIEW_EN/AR.mp4`. The first, static deck stays in the working folder.

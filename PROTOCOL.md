@@ -506,3 +506,11 @@ code) read the complete paper. Their main points and what is done about them (no
   "Statements and Declarations" section in the manuscript; references in Springer style with the peer-reviewed versions;
   figures in Arial at 8.5 pt or more, Fig. 4 stacked, label overlaps removed; title ends "Silent Failures Linked to Batch
   Normalization".
+- *Results of the two checks (run 19:35 to 21:33, 171 runs, no error; `logs/review3.log`).* Control (training mode): the four
+  failed runs go to 156.8, 212.7, 22.5 and 57.8 against thresholds 58.6, 35.7, 46.7 and 46.7, so one of four is repaired
+  (EfficientViT-B1 seed 4, the run just above its threshold); test mode repairs all four. By the reading fixed above, the test
+  mode is needed for three of the four repairs. Held-out: 91 runs; 17 fail before the phase, all on Part B: 9 near-zero
+  outputs at high rates (unchanged), 4 at the lowest rate 3e-5 (under-training; 3 end below the threshold), and 4 with the
+  silent-failure signature, all repaired (EfficientViT-B1 30k steps 131.9 -> 15.0, its 16-bit repetition 130.0 -> 18.5,
+  FastViT-T8 at 3e-4 120.3 -> 13.6, MobileNetV4-S at 3e-4 111.4 -> 14.2). No held-out run that had not failed fails after.
+  Verification passes; private repository updated (commit f2eeec1).

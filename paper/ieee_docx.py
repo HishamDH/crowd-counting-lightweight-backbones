@@ -189,10 +189,14 @@ class Paper:
 
     def authors(self, people, per_row=None):
         if SPRINGER:
-            names = ' · '.join('%s^{%d}' % (p['name'], i) for i, p in enumerate(people, 1))
+            names = ' · '.join('%s^{%d%s}' % (p['name'], i, '*' if p.get('corresponding') else '') for i, p in enumerate(people, 1))
             self.P('<w:pPr><w:spacing w:after="120"/></w:pPr>%s' % self.runs(names, size=22, bold=True))
             for i, p in enumerate(people, 1):
                 self.P('<w:pPr><w:spacing w:after="0"/></w:pPr>%s' % self.runs('^{%d} %s, %s' % (i, ', '.join(p['affil']), p['email']), size=18))
+            for p in people:
+                if p.get('corresponding'):
+                    self.P('<w:pPr><w:spacing w:after="0"/></w:pPr>%s' % self.runs('*Corresponding author: %s (%s)%s' % (
+                        p['name'], p['email'], ('; ORCID %s' % p['orcid']) if p.get('orcid') else ''), size=18))
             self.P('<w:pPr><w:spacing w:after="200"/></w:pPr>')
             return
         per_row = per_row or len(people)

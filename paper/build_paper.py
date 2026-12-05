@@ -26,8 +26,14 @@ TITLE = ('Lightweight Backbones for Crowd Counting Under One Protocol: Accuracy,
 AUTHORS = [
     {'name': 'Abdullah Ahmed Aloufi', 'affil': ['Dept. of Computer Science', 'Taibah University', 'Madinah, Saudi Arabia'], 'email': 'tu4714396@taibahu.edu.sa'},
     {'name': 'Hesham Alsenani', 'affil': ['Dept. of Information Technology', 'Islamic University of Madinah', 'Madinah, Saudi Arabia'],
-     'email': '461021556@stu.iu.edu.sa'},
+     'email': '461021556@stu.iu.edu.sa', 'corresponding': True, 'orcid': '0009-0007-1373-9006'},
 ]
+# Declarations decided by the authors on 2026-12-05 (Hesham Alsenani, in the chat): no funding, no competing interests,
+# equal contributions, Hesham Alsenani is the corresponding author.
+FUNDING = 'No funding was received for conducting this study.'
+COMPETING = 'The authors have no competing interests to declare that are relevant to the content of this article.'
+CONTRIBUTIONS = ('Both authors contributed equally to the conception and design of the study, the experiments, the analysis and the '
+                 'writing of the manuscript. Both authors read and approved the final manuscript.')
 CORE = ['mnv2', 'mnv3', 'effb0', 'mnv4', 'mvit_xs', 'mvit_s', 'evit_b1', 'fastvit']
 REF = 'vgg19'
 CITE = {'mnv2': 'mnv2', 'mnv3': 'mnv3', 'effb0': 'effnet', 'mnv4': 'mnv4', 'mvit_xs': 'mobilevit', 'mvit_s': 'mobilevit', 'evit_b1': 'efficientvit',

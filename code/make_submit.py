@@ -13,7 +13,10 @@ PROJECT = os.path.dirname(ROOT)
 SUBMIT = os.path.join(PROJECT, '1_SUBMIT')
 CODE = os.path.join(PROJECT, '2_CODE_IF_REQUESTED')
 FILES = ['Crowd_Density_Paper_PAA.docx', 'Crowd_Density_Paper_PAA.pdf', 'Title_Page_and_Declarations_PAA.docx', 'Cover_Letter_PAA.docx',
-         'Crowd_Density_Paper.docx', 'Crowd_Density_Paper.pdf', 'Crowd_Density_Presentation.pptx', 'Crowd_Density_Presentation.pdf']
+         'Crowd_Density_Paper.docx', 'Crowd_Density_Paper.pdf']
+# the animated presentation (slides/v2/build_deck_v2.py), English and Arabic, with the speech and the motion previews
+PRESENTATION = ['Crowd_Density_Presentation_EN.pptx', 'Crowd_Density_Presentation_EN.pdf', 'Crowd_Density_Presentation_AR.pptx',
+                'Crowd_Density_Presentation_AR.pdf', 'SPEECH_EN_AR.md', 'ANIMATION_PREVIEW_EN.mp4', 'ANIMATION_PREVIEW_AR.mp4']
 # the _PAA files are the manuscript for Pattern Analysis and Applications (Springer layout); the other paper files keep the IEEE layout
 
 os.makedirs(SUBMIT, exist_ok=True)
@@ -21,6 +24,13 @@ os.makedirs(CODE, exist_ok=True)
 for f in FILES:
     shutil.copy2(os.path.join(ROOT, f), os.path.join(SUBMIT, f))
     print('copied', f, os.path.getsize(os.path.join(SUBMIT, f)))
+os.makedirs(os.path.join(SUBMIT, 'Presentation'), exist_ok=True)
+for f in PRESENTATION:
+    shutil.copy2(os.path.join(ROOT, f), os.path.join(SUBMIT, 'Presentation', f))
+    print('copied Presentation/' + f, os.path.getsize(os.path.join(SUBMIT, 'Presentation', f)))
+for old in ('Crowd_Density_Presentation.pptx', 'Crowd_Density_Presentation.pdf'):      # the first, static deck (kept in the working folder)
+    if os.path.exists(os.path.join(SUBMIT, old)):
+        os.remove(os.path.join(SUBMIT, old))
 
 KEEP_DIRS = ['code', 'paper', 'slides', 'results', 'results_laptop_2026_11', 'figures', 'logs']      # the laptop results back the repetition paragraph
 SKIP_DIRS = {'__pycache__', '_render', '_render_slides', 'onnx_shb', 'onnx_sha', '_probe'}
@@ -70,7 +80,7 @@ with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for f in fn:
                 if os.path.splitext(f)[1].lower() in SKIP_EXT or f in SKIP_FILES:
                     continue
-                if d == 'logs' and os.path.splitext(f)[1].lower() in ('.jpg', '.jpeg', '.png'):
+                if d in ('logs', 'slides') and os.path.splitext(f)[1].lower() in ('.jpg', '.jpeg', '.png', '.mp4', '.pptx', '.pdf'):
                     continue          # contact sheets of dataset images (one shows HAJJv2 frames with faces) never leave the working folder
                 full = os.path.join(dp, f)
                 add(full, os.path.relpath(full, ROOT))

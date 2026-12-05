@@ -1,0 +1,1462 @@
+{
+ "1": [
+  {
+   "names": [
+    "b0001"
+   ],
+   "effect": "fade",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0002"
+   ],
+   "effect": "rise",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.8,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0003",
+    "b0004",
+    "b0005"
+   ],
+   "effect": "wipe",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0006"
+   ],
+   "effect": "fade",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0007",
+    "b0008",
+    "b0009",
+    "b0010",
+    "b0011",
+    "b0012"
+   ],
+   "effect": "fade",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0013",
+    "b0014",
+    "b0015"
+   ],
+   "effect": "zoom",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "2": [
+  {
+   "names": [
+    "b0016",
+    "b0017",
+    "b0018",
+    "b0019",
+    "b0020"
+   ],
+   "effect": "zoom",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0021",
+    "b0022",
+    "b0023",
+    "b0024",
+    "b0025",
+    "b0026"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0027",
+    "b0028",
+    "b0029",
+    "b0030",
+    "b0031",
+    "b0032"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0033",
+    "b0034",
+    "b0035"
+   ],
+   "effect": "rise",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "3": [
+  {
+   "names": [
+    "b0036",
+    "b0037",
+    "b0038",
+    "b0039",
+    "b0040"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": "bottom",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0041",
+    "b0042",
+    "b0043",
+    "b0044",
+    "b0045"
+   ],
+   "effect": "fly",
+   "on": "with",
+   "delay": 0.25,
+   "dur": 0.6,
+   "dir": "bottom",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0046",
+    "b0047",
+    "b0048",
+    "b0049",
+    "b0050"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": "bottom",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0051",
+    "b0052",
+    "b0053",
+    "b0054",
+    "b0055"
+   ],
+   "effect": "fly",
+   "on": "with",
+   "delay": 0.25,
+   "dur": 0.6,
+   "dir": "bottom",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0056",
+    "b0057",
+    "b0058"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "4": [
+  {
+   "names": [
+    "b0059",
+    "b0060"
+   ],
+   "effect": "fade",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0061",
+    "b0062",
+    "b0063",
+    "b0064"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.15,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0065",
+    "b0066",
+    "b0067",
+    "b0068"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.3,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0069",
+    "b0070",
+    "b0071",
+    "b0072"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.44999999999999996,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0073",
+    "b0074",
+    "b0075",
+    "b0076"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0077",
+    "b0078"
+   ],
+   "effect": "fade",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0079",
+    "b0080",
+    "b0081",
+    "b0082"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.15,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0083",
+    "b0084",
+    "b0085",
+    "b0086"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.3,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0087",
+    "b0088",
+    "b0089",
+    "b0090"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.44999999999999996,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0091",
+    "b0092",
+    "b0093",
+    "b0094"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0095",
+    "b0096"
+   ],
+   "effect": "fade",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "5": [
+  {
+   "names": [
+    "b0097",
+    "b0098",
+    "b0099",
+    "b0100"
+   ],
+   "effect": "wipe",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0101",
+    "b0102",
+    "b0103",
+    "b0104",
+    "b0105"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.35,
+   "dur": 0.6,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0106",
+    "b0107",
+    "b0108",
+    "b0109",
+    "b0110"
+   ],
+   "effect": "wipe",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0111",
+    "b0112",
+    "b0113",
+    "b0114",
+    "b0115"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.35,
+   "dur": 0.6,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0116"
+   ],
+   "effect": "fade",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.4,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0117",
+    "b0118",
+    "b0119"
+   ],
+   "effect": "rise",
+   "on": "with",
+   "delay": 0.15,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0120",
+    "b0121",
+    "b0122"
+   ],
+   "effect": "rise",
+   "on": "with",
+   "delay": 0.3,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0123",
+    "b0124",
+    "b0125"
+   ],
+   "effect": "rise",
+   "on": "with",
+   "delay": 0.44999999999999996,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0126",
+    "b0127",
+    "b0128"
+   ],
+   "effect": "rise",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "6": [
+  {
+   "names": [
+    "b0129",
+    "b0130"
+   ],
+   "effect": "wipe",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0131",
+    "b0132"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.12,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0133",
+    "b0134"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.24,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0135",
+    "b0136"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.36,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0137",
+    "b0138"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.48,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0139",
+    "b0140"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0141",
+    "b0142"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.72,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0143",
+    "b0144"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.84,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0145",
+    "b0146",
+    "b0147"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0148",
+    "b0149",
+    "b0150"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "7": [
+  {
+   "names": [
+    "b0151",
+    "b0152"
+   ],
+   "effect": "fade",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.4,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0153",
+    "b0154"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.2,
+   "dur": 0.9,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0155",
+    "b0156"
+   ],
+   "effect": "fade",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.4,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0157",
+    "b0158"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.2,
+   "dur": 0.9,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0159",
+    "b0160",
+    "b0161"
+   ],
+   "effect": "rise",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "8": [
+  {
+   "names": [
+    "b0162",
+    "b0163",
+    "b0164",
+    "b0165"
+   ],
+   "effect": "zoom",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0166",
+    "b0167",
+    "b0168",
+    "b0169"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0170",
+    "b0171",
+    "b0172"
+   ],
+   "effect": "rise",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "9": [
+  {
+   "names": [
+    "b0173",
+    "b0174",
+    "b0175"
+   ],
+   "effect": "zoom",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.45,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0176",
+    "b0177",
+    "b0178"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.12,
+   "dur": 0.45,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0179",
+    "b0180",
+    "b0181"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.24,
+   "dur": 0.45,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0182",
+    "b0183",
+    "b0184"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.36,
+   "dur": 0.45,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0185",
+    "b0186",
+    "b0187"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.48,
+   "dur": 0.45,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0188",
+    "b0189",
+    "b0190"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.45,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0191",
+    "b0192",
+    "b0193",
+    "b0194"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0195",
+    "b0196",
+    "b0197"
+   ],
+   "effect": "rise",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "10": [
+  {
+   "names": [
+    "b0198",
+    "b0199"
+   ],
+   "effect": "wipe",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0200",
+    "b0201"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.12,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0202",
+    "b0203"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.24,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0204",
+    "b0205"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.36,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0206",
+    "b0207"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.48,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0208",
+    "b0209"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0210",
+    "b0211"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.72,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0212",
+    "b0213"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.84,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0214",
+    "b0215"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.96,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0216",
+    "b0217",
+    "b0218",
+    "b0219"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "11": [
+  {
+   "names": [
+    "b0220",
+    "b0221"
+   ],
+   "effect": "wipe",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0222",
+    "b0223"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.12,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0224",
+    "b0225"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.24,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0226",
+    "b0227"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.36,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0228",
+    "b0229"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.48,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0230",
+    "b0231"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0232",
+    "b0233"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.72,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0234",
+    "b0235"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.84,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0236",
+    "b0237"
+   ],
+   "effect": "wipe",
+   "on": "with",
+   "delay": 0.96,
+   "dur": 0.7,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0238",
+    "b0239",
+    "b0240"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "right",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0241",
+    "b0242",
+    "b0243"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "right",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0244",
+    "b0245",
+    "b0246"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "right",
+   "stagger": 0.0
+  }
+ ],
+ "12": [
+  {
+   "names": [
+    "b0247",
+    "b0248",
+    "b0249",
+    "b0250",
+    "b0251"
+   ],
+   "effect": "zoom",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0252",
+    "b0253",
+    "b0254",
+    "b0255",
+    "b0256"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.08,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0257",
+    "b0258",
+    "b0259",
+    "b0260",
+    "b0261"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.16,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0262",
+    "b0263",
+    "b0264",
+    "b0265",
+    "b0266"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.24,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0267",
+    "b0268",
+    "b0269",
+    "b0270",
+    "b0271"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.32,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0272",
+    "b0273",
+    "b0274",
+    "b0275",
+    "b0276"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.4,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0277",
+    "b0278",
+    "b0279",
+    "b0280",
+    "b0281"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.48,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0282",
+    "b0283",
+    "b0284",
+    "b0285",
+    "b0286"
+   ],
+   "effect": "zoom",
+   "on": "with",
+   "delay": 0.56,
+   "dur": 0.35,
+   "dir": null,
+   "stagger": 0.04
+  },
+  {
+   "names": [
+    "b0254",
+    "b0263",
+    "b0280",
+    "b0281"
+   ],
+   "effect": "pulse",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0287"
+   ],
+   "effect": "fade",
+   "on": "with",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0288",
+    "b0289",
+    "b0290"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "bottom",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0291",
+    "b0292",
+    "b0293"
+   ],
+   "effect": "fly",
+   "on": "with",
+   "delay": 0.3,
+   "dur": 0.5,
+   "dir": "bottom",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0294",
+    "b0295",
+    "b0296"
+   ],
+   "effect": "fly",
+   "on": "with",
+   "delay": 0.6,
+   "dur": 0.5,
+   "dir": "bottom",
+   "stagger": 0.0
+  }
+ ],
+ "13": [
+  {
+   "names": [
+    "b0297",
+    "b0298",
+    "b0299",
+    "b0300",
+    "b0301",
+    "b0302",
+    "b0303",
+    "b0304",
+    "b0305",
+    "b0306",
+    "b0307",
+    "b0308",
+    "b0309",
+    "b0310",
+    "b0311",
+    "b0312",
+    "b0313",
+    "b0314",
+    "b0315",
+    "b0316"
+   ],
+   "effect": "fade",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": null,
+   "stagger": 0.2
+  },
+  {
+   "names": [
+    "b0317",
+    "b0318",
+    "b0319"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0320",
+    "b0321",
+    "b0322"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0323",
+    "b0324",
+    "b0325"
+   ],
+   "effect": "zoom",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ],
+ "14": [
+  {
+   "names": [
+    "b0326",
+    "b0327",
+    "b0328"
+   ],
+   "effect": "fly",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0329",
+    "b0330",
+    "b0331"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0332",
+    "b0333",
+    "b0334"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0335",
+    "b0336",
+    "b0337"
+   ],
+   "effect": "fly",
+   "on": "click",
+   "delay": 0.0,
+   "dur": 0.5,
+   "dir": "left",
+   "stagger": 0.0
+  }
+ ],
+ "15": [
+  {
+   "names": [
+    "b0338"
+   ],
+   "effect": "rise",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.8,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0339",
+    "b0340",
+    "b0341"
+   ],
+   "effect": "wipe",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": "left",
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0342",
+    "b0343"
+   ],
+   "effect": "fade",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.6,
+   "dir": null,
+   "stagger": 0.0
+  },
+  {
+   "names": [
+    "b0344",
+    "b0345",
+    "b0346"
+   ],
+   "effect": "zoom",
+   "on": "after",
+   "delay": 0.0,
+   "dur": 0.7,
+   "dir": null,
+   "stagger": 0.0
+  }
+ ]
+}

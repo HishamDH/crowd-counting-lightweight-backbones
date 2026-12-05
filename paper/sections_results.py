@@ -1361,8 +1361,8 @@ REPO = 'https://github.com/HishamDH/crowd-counting-lightweight-backbones'
 def declarations(p, S, H):
     p.h1('Statements and Declarations', numbered=False)
     for head, text in [
-            ('Funding', '[To be completed by the authors.]'),
-            ('Competing interests', '[To be completed by the authors.]'),
+            ('Funding', H.FUNDING),
+            ('Competing interests', H.COMPETING),
             ('Ethics approval and consent', 'Not applicable. The study uses only public image datasets released by their authors for '
                                             'research; no new images of people were collected and no person is identified.'),
             ('Data availability', 'All datasets analyzed in this study are public and were obtained from their authors: ShanghaiTech '
@@ -1370,5 +1370,5 @@ def declarations(p, S, H):
                                   '{cite:mall} and the HAJJv2 videos {cite:hajjv2} with the per-second totals of {cite:hajjcount}.'),
             ('Code availability', 'The code, the dated protocol, the per-image predictions of every run and the verification script are '
                                   'available at %s.' % REPO),
-            ('Author contributions', '[To be completed by the authors.]')]:
+            ('Author contributions', H.CONTRIBUTIONS)]:
         p.par(text, lead=head + '.')

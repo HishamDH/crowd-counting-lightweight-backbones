@@ -10,7 +10,11 @@ import os
 import docx
 from docx.shared import Pt
 
-from build_paper import AUTHORS, ROOT, TITLE
+import datetime
+
+from build_paper import AUTHORS, COMPETING, CONTRIBUTIONS, FUNDING, ROOT, TITLE
+
+CORR = next(a for a in AUTHORS if a.get('corresponding'))
 
 JOURNAL = 'Pattern Analysis and Applications'
 
@@ -41,14 +45,13 @@ def title_page():
     for i, a in enumerate(AUTHORS, 1):
         para(d, '(%d) %s' % (i, ', '.join(a['affil'])), after=0)
     para(d, '')
-    para(d, 'Corresponding author: [to be confirmed by the authors] – e-mail: [address]', after=0)
+    para(d, 'Corresponding author: %s – e-mail: %s' % (CORR['name'], CORR['email']), after=0)
     para(d, 'E-mail addresses: ' + '; '.join('%s: %s' % (a['name'], a['email']) for a in AUTHORS), after=0)
-    para(d, 'ORCID: [16-digit ORCID of each author, if available]', after=12)
+    para(d, 'ORCID: ' + '; '.join('%s: %s' % (a['name'], a['orcid']) for a in AUTHORS if a.get('orcid')), after=12)
     para(d, 'Statements and Declarations', bold=True, size=13, after=6)
     items = [
-        ('Funding', '[To be completed by the authors, e.g. "No funding was received for conducting this study."]'),
-        ('Competing interests', '[To be completed by the authors, e.g. "The authors have no competing interests to declare that are '
-                                'relevant to the content of this article."]'),
+        ('Funding', FUNDING),
+        ('Competing interests', COMPETING),
         ('Ethics approval', 'Not applicable. The study uses only public image datasets released by their authors for research, under '
                             'their terms of use; no new images of people were collected and no person is identified.'),
         ('Consent to participate and to publish', 'Not applicable.'),
@@ -57,8 +60,7 @@ def title_page():
                               'the corresponding references are given in the manuscript.'),
         ('Code availability', 'The code, the dated protocol, the per-image predictions of every run and the verification script are '
                               'available at https://github.com/HishamDH/crowd-counting-lightweight-backbones.'),
-        ('Author contributions', '[To be completed by the authors, e.g. with the CRediT taxonomy: Conceptualization; Methodology; '
-                                 'Software; Formal analysis; Writing – original draft; Writing – review and editing; Supervision.]'),
+        ('Author contributions', CONTRIBUTIONS),
         ('Use of AI tools', 'An AI assistant (Claude, Anthropic) helped to write the experiment code, the analysis scripts and the first '
                             'draft of the text under the direction of the authors; it also proposed changes to the protocol, which the '
                             'authors approved, and separate instances of it reviewed drafts. This is documented in Section 3.10 of the '
@@ -80,7 +82,7 @@ def title_page():
 
 def cover_letter():
     d = doc_base()
-    para(d, '[Date]', after=12)
+    para(d, datetime.date.today().strftime('%d %B %Y').lstrip('0'), after=12)
     para(d, 'The Editor-in-Chief', after=0)
     para(d, JOURNAL, after=12)
     para(d, 'Dear Editor,', after=10)
@@ -108,13 +110,14 @@ def cover_letter():
         'backbone fixed, repeats every run over five seeds and adds transfer between datasets and CPU deployment.',
         'The protocol of the study was written before the first run and amended during it; every change is dated with its reason and '
         'reported in the manuscript, and an independent script recomputes every reported number from the stored predictions. The manuscript has not been published and is not under '
-        'consideration elsewhere, and all authors have approved its submission. [The authors may suggest reviewers here.]',
+        'consideration elsewhere, and all authors have approved its submission.',
         'Thank you for considering our work.',
     ]
     for t in body:
         para(d, t, after=10)
     para(d, 'Sincerely,', after=0)
-    para(d, '[Name of the corresponding author], on behalf of all authors', after=0)
+    para(d, '%s, on behalf of all authors' % CORR['name'], after=0)
+    para(d, '%s, %s' % (', '.join(CORR['affil']), CORR['email']), after=0)
     cp = d.core_properties
     cp.title, cp.author, cp.last_modified_by = 'Cover letter', '; '.join(a['name'] for a in AUTHORS), AUTHORS[0]['name']
     cp.comments = cp.subject = cp.keywords = cp.category = ''

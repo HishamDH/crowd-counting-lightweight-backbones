@@ -34,6 +34,12 @@ FUNDING = 'No funding was received for conducting this study.'
 COMPETING = 'The authors have no competing interests to declare that are relevant to the content of this article.'
 CONTRIBUTIONS = ('Both authors contributed equally to the conception and design of the study, the experiments, the analysis and the '
                  'writing of the manuscript. Both authors read and approved the final manuscript.')
+# Statement on the use of AI tools, in the end matter only (authors' wording of 2026-12-09, modeled on the acknowledgments of
+# J. Cybersecur. Priv. 2026, 6, 208). It names every kind of help the assistant gave, not language editing alone.
+AI_USE = ('During the preparation of this work, the authors used Claude (Anthropic) as a supervised research-support tool. It assisted '
+          'with software engineering, the analysis scripts, analytical checks, and drafting and language editing of the manuscript. The '
+          'authors reviewed and edited the output, approved the protocol and every change to it, and take full responsibility for the '
+          'content of this article.')
 CORE = ['mnv2', 'mnv3', 'effb0', 'mnv4', 'mvit_xs', 'mvit_s', 'evit_b1', 'fastvit']
 REF = 'vgg19'
 CITE = {'mnv2': 'mnv2', 'mnv3': 'mnv3', 'effb0': 'effnet', 'mnv4': 'mnv4', 'mvit_xs': 'mobilevit', 'mvit_s': 'mobilevit', 'evit_b1': 'efficientvit',
@@ -99,14 +105,14 @@ def datasets(p, S):
     assert b['distinct_sizes'] == 1 and (b['max_side'], b['min_side']) == (1024, 768)
     for k in ('qnrf', 'jhu', 'cc50', 'mall', 'hajj'):
         need(k in D, 'dataset %s is not prepared' % k)
-    p.par('Table %s compares the datasets. Models are trained on the two parts of ShanghaiTech {cite:mcnn}, for three reasons. '
-          'ASFNet, FFNet and ZIP, among others, report their results on it {cite:asfnet,ffnet,zip}, so our numbers can be set '
-          'beside published ones. Its two parts are different regimes: Part A holds %d images of dense crowds collected from '
-          'the Internet, with %s to %s annotated heads per image, and Part B holds %d street images of %d × %d pixels (height × width) '
-          'with %d to %d heads. And with %d and %d training images, one training run of 10,000 steps takes %.0f to %.0f minutes on a '
-          'single consumer GPU, which is what makes six learning rates and five seeds for eight backbones affordable. The official training images of each '
-          'part are split once, at random with a fixed seed, into %d%% for validation and the rest for training; the official '
-          'test images are used for testing only.'
+    p.par('Table %s compares the datasets. We trained on the two parts of ShanghaiTech {cite:mcnn} for three reasons. First, '
+          'ASFNet, FFNet and ZIP, among others, report their results on it {cite:asfnet,ffnet,zip}, so our numbers can be set beside '
+          'published ones. Second, its two parts are different regimes. Part A holds %d images of dense crowds collected from the '
+          'Internet, with %s to %s annotated heads per image; Part B holds %d street images of %d × %d pixels (height × width) with %d '
+          'to %d heads. Third, with %d and %d training images, one training run of 10,000 steps takes %.0f to %.0f minutes on a single '
+          'consumer GPU, which made six learning rates and five seeds for eight backbones affordable. We split the official training '
+          'images of each part once, at random with a fixed seed, into %d%% for validation and the rest for training, and used the '
+          'official test images for testing only.'
           % (ROMAN(t_data), a['n_images'], num(a['count_all']['min']), num(a['count_all']['max']), b['n_images'], b['min_side'], b['max_side'],
              b['count_all']['min'], b['count_all']['max'], a['images']['train'] + a['images']['val'], b['images']['train'] + b['images']['val'],
              min(x for t in S['main'] for k in S['main'][t] if not k.startswith('_') for x in S['main'][t][k]['train_minutes']['per_seed']),
@@ -148,28 +154,28 @@ def datasets(p, S):
         txt.append('The %s frames of the Mall camera {cite:mall} are a sparse indoor surveillance scene, the kind of fixed camera a deployed '
                    'counter serves' % num(D['mall']['images']['test']))
     if txt:
-        p.par('The other datasets are used for testing only, each for a condition that ShanghaiTech does not cover. ' + '. '.join(txt) + '. '
-              'We do not train on UCF-QNRF or JHU-CROWD++: they have about four and eight times as many training images as Part A, at '
-              'about four times the pixels per image, so five seeds for eight backbones on them are beyond the budget of this study. '
-              'NWPU-Crowd {cite:nwpu} is not used because the annotations of its test images are not public.')
+        p.par('The other datasets serve for testing only, each for a condition that ShanghaiTech does not cover. ' + '. '.join(txt) + '. '
+              'We did not train on UCF-QNRF or JHU-CROWD++: they have about four and eight times as many training images as Part A, at '
+              'about four times the pixels per image, and five seeds for eight backbones on them exceeded the budget of this study. '
+              'NWPU-Crowd {cite:nwpu} was not used because the annotations of its test images are not public.')
     if 'hajj' in D:
         h = D['hajj']
-        p.par('For a setting that matters locally, we use the %d frames of the HAJJv2 videos {cite:hajjv2} for which AlYabis *et al.* '
+        p.par('For a setting that matters locally, we used the %d frames of the HAJJv2 videos {cite:hajjv2} for which AlYabis *et al.* '
               'published manually verified totals {cite:hajjcount}: one frame per second from 18 videos recorded during Hajj, with '
-              '%d to %s people per frame. Only totals exist, so this is a count-level test. We found no public Hajj dataset with head '
+              '%d to %s people per frame. Only totals exist, so this is a count-level test; we found no public Hajj dataset with head '
               'annotations.' % (h['images']['test'], h['count_min']['test'], num(h['count_max']['test'])))
-    p.par('Preparing the data exposed two facts worth stating. One image of Part A is stored, byte for byte, in both the '
-          'training and the test folder, with %d annotated heads in one copy and %d in the other; we keep the official split, '
-          'and the two copies differ by %d heads (%.0f%%), one example of annotation noise rather than an estimate of it. In addition, %d of the %s head points of '
-          'Part A and %d of the %s points of Part B lie outside the image; they stay in the ground-truth count, which is the number '
-          'of annotated points.'
+    p.par('Preparing the data exposed two facts. One image of Part A is stored, byte for byte, in both the training and the test '
+          'folder, with %d annotated heads in one copy and %d in the other. We kept the official split; the two copies differ by %d '
+          'heads (%.0f%%), one example of annotation noise rather than an estimate of it. In addition, %d of the %s head points of Part A '
+          'and %d of the %s points of Part B lie outside the image. They stay in the ground-truth count, which is the number of '
+          'annotated points.'
           % (max(d['n'] for d in dup[0]), min(d['n'] for d in dup[0]), max(d['n'] for d in dup[0]) - min(d['n'] for d in dup[0]),
              100 * (max(d['n'] for d in dup[0]) - min(d['n'] for d in dup[0])) / max(d['n'] for d in dup[0]), a['points_outside'], num(a['n_heads']), b['points_outside'], num(b['n_heads'])))
     assert (a['points_outside'], b['points_outside']) == (402, 216)
     # ------------------------------------------------------------------ preprocessing, step by step
     p.h2('Preprocessing')
     q = D.get('qnrf', {})
-    p.par('The same steps, in the same code, are applied to every dataset:')
+    p.par('The same steps, in the same code, were applied to every dataset.')
     p.bullets([
         '*Reading.* An image is decoded with the Pillow library and converted to three-channel RGB; the %d gray-scale images of Part A '
         'are replicated over the channels.' % a['grey'],
@@ -208,15 +214,15 @@ def method(p, S):
     assert a['images'] == {'test': 182, 'train': 270, 'val': 30} and b['images'] == {'test': 316, 'train': 360, 'val': 40}
     p.h1('Methodology')
     f_model = p.n_fig + 1
-    p.par('Fig. %d summarizes the study. One counting model is trained with one recipe; the pretrained backbone is the only part '
-          'that changes. Every trained model then passes through tests 1 to 3, and the first-seed model of each backbone on Part B '
-          'also through test 4.' % f_model)
+    p.par('Fig. %d summarizes the study. We trained one counting model with one recipe and changed only the pretrained backbone. '
+          'Every trained model then passed through tests 1 to 3, and the first-seed model of each backbone on Part B also through '
+          'test 4.' % f_model)
     p.figure(os.path.join(FIG, 'fig_model.png'), 'The counting model (top) and the study design (bottom). Tests 1–3 are applied to every trained model; test 4 (CPU deployment, dashed arrow) is applied to the first-seed model of each backbone trained on Part B.')
     # ------------------------------------------------------------------ datasets
     t_data = datasets(p, S)
     # ------------------------------------------------------------------ model
     p.h2('Counting Model')
-    p.par('The model is an encoder-decoder, as in MobileCount and FFNet {cite:mobilecount,ffnet}, in a plain form. '
+    p.par('The model is a plain encoder-decoder, as in MobileCount and FFNet {cite:mobilecount,ffnet}. '
           'The backbone, without its classification layers, returns the feature maps of its last three stages, at 1/8, '
           '1/16 and 1/32 of the input resolution: for a 768 × 1024 image they are 96 × 128, 48 × 64 and 24 × 32 cells, with a '
           'number of channels that depends on the backbone (32, 96 and 320 for MobileNetV2). A 1 × 1 convolution maps each of them '
@@ -230,17 +236,16 @@ def method(p, S):
     # ------------------------------------------------------------------ backbones
     p.h2('Backbones')
     t_bb = p.n_tab + 1
-    p.par('Eight lightweight backbones are compared (Table %s): four convolutional networks, MobileNetV2 {cite:mnv2}, '
+    p.par('We compared eight lightweight backbones (Table %s). Four are convolutional networks: MobileNetV2 {cite:mnv2}, '
           'MobileNetV3-Large (MobileNetV3-L) {cite:mnv3}, EfficientNet-B0 {cite:effnet} and the recent MobileNetV4-Conv-Small '
-          '(MobileNetV4-S) {cite:mnv4}; and four '
-          'networks that combine convolutions with self-attention, MobileViT-XS and MobileViT-S {cite:mobilevit}, EfficientViT-B1 '
-          '{cite:efficientvit} and FastViT-T8 {cite:fastvit}. VGG-19 {cite:vgg} is trained in the same framework as a heavy '
-          'reference. All weights come from the timm library {cite:timm} (identifiers in Table %s) and were pretrained on ImageNet-1k {cite:imagenet} without distillation and without additional '
-          'data, so that no backbone has an advantage from its pretraining.' % (ROMAN(t_bb), ROMAN(T_APPX)))
-    p.par('Two candidates had to be excluded. EfficientFormer and EfficientFormerV2 {cite:efficientformer,efficientformerv2} use '
-          'attention biases that are indexed by position at the pretraining resolution of 224 × 224 pixels; the timm '
-          'implementations cannot process a whole frame of another size. A counter has to do exactly that, so these networks '
-          'are not usable here without retraining. The backbones in Table %s accept any input size.' % ROMAN(t_bb))
+          '(MobileNetV4-S) {cite:mnv4}. Four combine convolutions with self-attention: MobileViT-XS and MobileViT-S {cite:mobilevit}, '
+          'EfficientViT-B1 {cite:efficientvit} and FastViT-T8 {cite:fastvit}. VGG-19 {cite:vgg}, trained in the same framework, serves '
+          'as a heavy reference. All weights come from the timm library {cite:timm} (identifiers in Table %s) and were pretrained on '
+          'ImageNet-1k {cite:imagenet} without distillation and without additional data, so no backbone gains an advantage from its '
+          'pretraining.' % (ROMAN(t_bb), ROMAN(T_APPX)))
+    p.par('We excluded two candidates. EfficientFormer and EfficientFormerV2 {cite:efficientformer,efficientformerv2} use attention '
+          'biases indexed by position at the pretraining resolution of 224 × 224 pixels, and their timm implementations cannot process '
+          'a whole frame of another size. A counter must do exactly that. The backbones in Table %s accept any input size.' % ROMAN(t_bb))
     eff = S.get('efficiency', {}).get('models', {})
     lra, lrb = S.get('lr_choice', {}).get('sha', {}), S.get('lr_choice', {}).get('shb', {})
     have_eff = need(all(k in eff for k in CORE + [REF]), 'cost measurements (efficiency.json) are incomplete')
@@ -259,7 +264,7 @@ def method(p, S):
                  'training dataset. VGG-19 is the heavy reference.' % (fr[0], fr[1]))
     # ------------------------------------------------------------------ loss
     p.h2('Training Objective')
-    p.par('The models are trained with the Bayesian loss with background modeling {cite:bl}, which is supervised by the head points '
+    p.par('We trained the models with the Bayesian loss with background modeling {cite:bl}, which is supervised by the head points '
           'directly and needs no ground-truth density map. For a training crop with *N* annotated heads at '
           'positions *z*_{n} and a predicted density *D* on the *M* cells of the output map, the expected count of head *n* is')
     p.equation(msub(mr('c'), mr('n')) + mr(' = ') + msum(mr('m=1'), mr('M'), mr('p') + mdelim(msub(mr('y'), mr('n')) + mr(' | ') + msub(mr('x'), mr('m')))
@@ -279,30 +284,29 @@ def method(p, S):
     assert len(lrs) == 6 and all(sorted(lra[k]['candidates'], key=float) == lrs for k in CORE if k in lra)
     assert steps == 10000 and all(lra[k]['rule'] == 'full-length runs' for k in CORE if k in lra) and lra[REF]['lr'] == '3e-5'
     gpu = S.get('machine', {}).get('gpu') or 'NVIDIA GeForce RTX 5080'
-    p.par('Every model is trained with AdamW {cite:adamw} (weight decay 10^{−4}), a batch of 8 random crops of %d × %d pixels with '
-          'random horizontal flipping, mixed precision (16-bit floating point with loss scaling), a linear warm-up of 300 steps and cosine decay, for %s optimizer steps on '
-          'either part; the backbone and the decoder share one learning rate. The batch-normalization layers of the backbone and the decoder are in training mode. The budget is fixed '
-          'and the weights after the last step are tested: no checkpoint is selected. This rule was adopted after the first run, whose '
-          'checkpoint chosen on 30 validation images had a higher test error than its last step; Section IV measures what the rule is '
-          'worth on both parts. '
-          'Every configuration is trained five times with different seeds for the initialization of the decoder and the order '
-          'and position of the crops; the validation split, drawn once with seed %d, stays the same. Three seeds were planned; the '
-          'fourth and fifth were added after two runs on Part B had failed silently (Section IV-%s). All five are reported, and '
+    p.par('We trained every model with AdamW {cite:adamw} (weight decay 10^{−4}) on batches of 8 random crops of %d × %d pixels with '
+          'random horizontal flipping, in mixed precision (16-bit floating point with loss scaling), with a linear warm-up of 300 steps '
+          'and cosine decay, for %s optimizer steps on either part. The backbone and the decoder share one learning rate, and the '
+          'batch-normalization layers of both are in training mode. The budget is fixed and the weights after the last step are '
+          'tested; no checkpoint is selected. We adopted this rule after the first run, whose checkpoint chosen on 30 validation images '
+          'had a higher test error than its last step, and Section IV measures what the rule is worth on both parts. '
+          'Every configuration was trained five times, with different seeds for the initialization of the decoder and for the order '
+          'and position of the crops; the validation split, drawn once with seed %d, stays the same. Three seeds were planned, and we '
+          'added the fourth and fifth after two runs on Part B had failed silently (Section IV-%s). All five are reported, and '
           'Section IV gives the results of the first three where they matter. All experiments ran in PyTorch {cite:pytorch} on one '
-          'consumer GPU (%s, %d GB of memory); the software versions are listed in Table %s.'
+          'consumer GPU (%s, %d GB of memory); Table %s lists the software versions.'
           % (S['protocol']['crop'], S['protocol']['crop'], num(steps), S['protocol']['split_seed'], SEC_BN, gpu, GPU_MEMORY_GB[gpu], ROMAN(T_APPX)))
-    p.par('The learning rate is the only setting chosen per backbone, and it is chosen for each part on its own validation '
-          'images. A backbone is trained at full length with the first seed at each of six rates, %s; the rate '
-          'with the lowest validation error at the end of the run (the mean of its last three validation steps) is used for all '
-          'runs of the backbone on that dataset (Table %s), and the run with that rate is its first-seed run. VGG-19, which is '
-          'outside the comparison, is trained with %s on both parts, a rate fixed by a pilot of 2,000 steps per rate on Part A. That '
-          'rule was dropped for the compared backbones because its choice agreed with the full-length one for only three of the '
-          'eight (Section IV-%s), so the VGG-19 reference may be under-tuned. Section IV-%s reports how much the results of the '
-          'compared backbones depend on the learning rate.' % (', '.join(lr_txt(v) for v in lrs[:-1]) + ' and ' + lr_txt(lrs[-1]), ROMAN(t_bb), lr_txt(lra[REF]['lr']), SEC_LR, SEC_LR))
+    p.par('The learning rate is the only setting chosen per backbone, and we chose it for each part on its own validation images. '
+          'Each backbone was trained at full length with the first seed at each of six rates, %s. The rate with the lowest validation '
+          'error at the end of the run (the mean of its last three validation steps) was used for all runs of the backbone on that '
+          'dataset (Table %s), and the run at that rate became its first-seed run. VGG-19, which is outside the comparison, was trained '
+          'with %s on both parts, a rate fixed by a pilot of 2,000 steps per rate on Part A. We dropped that rule for the compared '
+          'backbones because its choice agreed with the full-length one for only three of the eight (Section IV-%s). Section IV-%s '
+          'reports how much the results of the compared backbones depend on the learning rate.' % (', '.join(lr_txt(v) for v in lrs[:-1]) + ' and ' + lr_txt(lrs[-1]), ROMAN(t_bb), lr_txt(lra[REF]['lr']), SEC_LR, SEC_LR))
     assert S['protocol']['crop'] == 384
     # ------------------------------------------------------------------ evaluation
     p.h2('Metrics')
-    p.par('A test image is processed whole, at its stored resolution and with 32-bit floating point, and the predicted count is '
+    p.par('Each test image is processed whole, at its stored resolution and in 32-bit floating point, and the predicted count is '
           'the sum of the density map. With *ĉ*_{k} and *c*_{k} the predicted and the annotated count of image *k* of *K*, the two '
           'metrics of the field are the mean absolute error and the root mean squared error; the latter is the quantity labeled '
           'MSE in the tables of crowd counting papers such as {cite:ffnet},')
@@ -310,17 +314,16 @@ def method(p, S):
                                                                                                     + msub(mr('c'), mr('k')), '|', '|')) + mr(','))
     p.equation(mr('RMSE', plain=True) + mr(' = ') + msup(mdelim(mfrac(mr('1'), mr('K')) + msum(mr('k=1'), mr('K'), msup(mdelim(
         msub(mr('ĉ'), mr('k')) + mr(' − ') + msub(mr('c'), mr('k'))), mr('2')))), mr('1/2')) + mr('.'))
-    p.par('They are reported because every result in the literature is stated in them, and because they answer two different '
-          'questions: in the words of the paper that introduced the benchmark, the MAE indicates the accuracy of the estimates and '
-          'the MSE (our RMSE) their robustness {cite:mcnn}, since the square gives more weight to an image with a large error. They are not '
-          'sufficient on their own, for three reasons, and each is addressed. First, both are in units of people, so a dataset or a '
-          'part of a dataset with dense images dominates them; we add the normalized absolute error of the NWPU-Crowd benchmark '
-          '{cite:nwpu}, the mean of |*ĉ*_{k} − *c*_{k}| / *c*_{k} over the images that contain people. Second, an average hides its '
-          'direction, so we also give the mean signed error, which shows whether a model over- or undercounts. Third, a difference '
-          'between two averages may be noise, so models are compared with paired tests on the same images and every number carries '
+    p.par('We report both because the literature states its results in them and because they answer different questions. In the '
+          'words of the paper that introduced the benchmark, the MAE indicates the accuracy of the estimates and the MSE (our RMSE) '
+          'their robustness {cite:mcnn}, since the square gives more weight to an image with a large error. Three additions cover what '
+          'they miss. Both are in units of people, so dense images dominate them; we add the normalized absolute error of the '
+          'NWPU-Crowd benchmark {cite:nwpu}, the mean of |*ĉ*_{k} − *c*_{k}| / *c*_{k} over the images that contain people. An average '
+          'hides its direction, so we also give the mean signed error, which shows whether a model over- or undercounts. A difference '
+          'between two averages may be noise, so we compared models with paired tests on the same images and give every number with '
           'its spread over five seeds (Section III-%s).' % chr(64 + p.n_h2 + 2), first=False)
-    p.par('A count says nothing about where the people are: a model can reach the right total with density in the wrong place. For '
-          'the test sets that come with head positions we therefore add the Grid Average Mean Absolute Error (GAME) '
+    p.par('A count says nothing about where the people are, and a model can reach the right total with density in the wrong place. '
+          'For the test sets that come with head positions we therefore add the Grid Average Mean Absolute Error (GAME) '
           '{cite:game}, used for crowd counting in {cite:csrnet}. The image is cut into 4^{L} regions of equal size, a grid of '
           '2^{L} × 2^{L}, and the absolute count errors of the regions are added,')
     EQ['game'] = p.equation(mr('GAME', plain=True) + mdelim(mr('L')) + mr(' = ') + mfrac(mr('1'), mr('K')) + msum(mr('k=1'), mr('K'), msum(
@@ -334,7 +337,7 @@ def method(p, S):
     D = S['datasets']
     other = [k for k in ('qnrf', 'jhu', 'cc50', 'mall', 'hajj') if k in D]
     n_other = {k: D[k]['images']['test'] for k in other}
-    p.par('Every trained model passes through tests 1 to 3 of Table %s, and the first-seed model of each backbone on Part B also '
+    p.par('Every trained model passed through tests 1 to 3 of Table %s, and the first-seed model of each backbone on Part B also '
           'through test 4, always with the weights after the last training step.' % ROMAN(t_tests))
     p.table('Testing Strategy', ['Test', 'Images', 'Measure', 'Question'], [
         ['1. In-domain test set', 'official test images of the training dataset (%d for Part A, %d for Part B)' % (D['sha']['images']['test'], D['shb']['images']['test']),
@@ -347,57 +350,45 @@ def method(p, S):
                                                                                               S.get('efficiency', {}).get('n_calibration_frames', 64)),
          'latency (1 and 4 threads), file size, MAE after export and after 8-bit quantization', 'What does it cost to run, and does the accuracy survive the export?'],
     ], [1.15, 2.3, 2.1, 1.7], wide=True, left_cols=(0, 1, 2, 3))
-    p.par('In test 3 the images are degraded by sensor noise, low light with the noise of a raised sensor gain, over-exposure, low '
-          'contrast, homogeneous haze, defocus, horizontal motion blur, JPEG compression, and a low-resolution stream enlarged '
-          'back to the frame size (Fig. %d). The idea follows the corruption benchmark of Hendrycks and Dietterich '
-          '{cite:hendrycks2019}; the kinds were chosen for what a fixed camera meets in service. The random part of a corruption '
-          'depends on the image and the condition only, so every model sees the same degraded image. Besides the MAE on each of '
-          'the 27 corrupted copies we report the relative degradation' % f_corr)
+    p.par('Test 3 degrades the images by sensor noise, low light with the noise of a raised sensor gain, over-exposure, low '
+          'contrast, homogeneous haze, defocus, horizontal motion blur, JPEG compression, and a low-resolution stream enlarged back to '
+          'the frame size (Fig. %d). The design follows the corruption benchmark of Hendrycks and Dietterich {cite:hendrycks2019}, '
+          'with kinds chosen for what a fixed camera meets in service. The random part of a corruption depends on the image and the '
+          'condition only, so every model sees the same degraded image. Besides the MAE on each of the 27 corrupted copies we report '
+          'the relative degradation' % f_corr)
     EQ['rd'] = p.equation(mr('RD', plain=True) + mr(' = 100 × ') + mfrac(msub(mr('MAE', plain=True), mr('corrupted', plain=True)) + mr(' − ')
                                                              + msub(mr('MAE', plain=True), mr('clean', plain=True)),
                                                              msub(mr('MAE', plain=True), mr('clean', plain=True))) + mr(','))
     p.par('in percent, where the corrupted error is the mean over the 27 conditions; RD is computed for every run and then averaged '
           'over the seeds.', first=False)
-    p.par('In test 4 the model with the weights of the first seed is exported to ONNX (Open Neural Network Exchange) and run with '
-          'ONNX Runtime {cite:onnxruntime} on the CPU of the same machine (AMD Ryzen 9 9950X3D, 16 cores), first in 32-bit floating '
-          'point and then after static post-training quantization to 8-bit integers {cite:jacob2018}. Latency is the median of 30 '
-          'runs of one %d × %d frame after 5 warm-up runs, with 1 and with 4 intra-operator threads and all graph optimizations '
-          'enabled. The test error is measured again after each step, so that a faster model is not credited with an accuracy that '
-          'it no longer has. The test measures the relative cost of the models on x86 CPUs, a desktop one here and a laptop one '
-          'in Section IV-%s; absolute latencies, and possibly the order of the models after quantization, will differ on embedded '
-          'ARM boards, of which none was available.' % (fr[0], fr[1], SEC_CPU))
+    p.par('In test 4 we exported the first-seed model to ONNX (Open Neural Network Exchange) and ran it with ONNX Runtime '
+          '{cite:onnxruntime} on the CPU of the same machine (AMD Ryzen 9 9950X3D, 16 cores), first in 32-bit floating point and then '
+          'after static post-training quantization to 8-bit integers {cite:jacob2018}. Latency is the median of 30 runs of one %d × %d '
+          'frame after 5 warm-up runs, with 1 and with 4 intra-operator threads and all graph optimizations enabled. We measured the '
+          'test error again after each step, so that a faster model is not credited with an accuracy it no longer has. The test '
+          'measures the relative cost of the models on x86 CPUs, a desktop one here and a laptop one in Section IV-%s.' % (fr[0], fr[1], SEC_CPU))
     p.figure(os.path.join(FIG, 'fig_corruptions.png'), 'A 400 × 300 detail of a test image and its nine corruptions at the middle severity.', width_in=7.1, wide=True)
     p.h2('Statistics and Selection Bias')
-    p.par('Two models are compared on the same test images. For every image, the absolute error of a model is averaged over its '
-          'five seeds; the paired differences between two models are tested with the Wilcoxon signed-rank test {cite:wilcoxon1945}, '
-          'with Holm correction {cite:holm1979} over the seven comparisons with the best backbone, and the difference of the '
-          'MAEs is given with a 95%% bootstrap interval {cite:efron1979} over %s resamples of the test images. Rank agreement '
-          'between two conditions is measured with the Spearman correlation and an exact permutation test. These per-image tests treat '
-          'the five trained models of a backbone as fixed. The Wilcoxon test with Holm correction was fixed in the protocol before '
-          'the first run; because it ignores the variation between seeds, the difference to the best backbone is also given, as an '
-          'addition made during the study, with a 95%% interval and a Holm-corrected p-value from a bootstrap that resamples both the '
-          'seeds of each backbone and the test images. With five seeds this bootstrap is coarse and slightly underestimates the '
-          'variance between seeds. The best backbone is the one with the lowest MAE on the same test set, which favours it in every '
-          'comparison with it; the correction for multiplicity does not remove this.' % num(S['protocol']['bootstrap']))
-    p.par('Because ShanghaiTech has no validation set (Section II), the choice of the checkpoint matters. To measure what it is '
-          'worth, every run scores the validation images, and also stores its test predictions, '
-          'at each of 20 evenly spaced steps. The stored test predictions enter no decision. They give, for each run, three '
-          'numbers next to the reported one: the test MAE of the checkpoint with the lowest validation MAE, the same when the '
-          'choice is restricted to the second half of the run, and the lowest test MAE over the checkpoints, which is what a '
-          'selection on the test set would have reported.')
-    p.h2('Use of AI Tools')
-    p.par('The experiment code, the analysis scripts and the first draft of the text were written with the help of an AI assistant '
-          '(Claude, Anthropic) working under the direction of the authors. The assistant also proposed changes to the protocol, which '
-          'the authors approved before they were applied and which are dated in the protocol, and separate instances of it reviewed '
-          'drafts of the paper. Every number in the paper is read by a script from the result files and recomputed by the '
-          'verification script of Section I, which shares no code with the analysis but was written with the same assistant. The '
-          'authors reviewed the code, the results and the text and take full responsibility for the content.', first=False)
+    p.par('We compared two models on the same test images. For every image, the absolute error of a model is averaged over its five '
+          'seeds. The paired differences between two models are tested with the Wilcoxon signed-rank test {cite:wilcoxon1945}, with '
+          'Holm correction {cite:holm1979} over the seven comparisons with the best backbone, and the difference of the MAEs is given '
+          'with a 95%% bootstrap interval {cite:efron1979} over %s resamples of the test images. Rank agreement between two conditions '
+          'is measured with the Spearman correlation and an exact permutation test. These per-image tests treat the five trained models '
+          'of a backbone as fixed. The protocol fixed the Wilcoxon test with Holm correction before the first run. Because it ignores '
+          'the variation between seeds, we added during the study a second test of the difference to the best backbone: a bootstrap '
+          'that resamples both the seeds of each backbone and the test images, with a 95%% interval and a Holm-corrected p-value.'
+          % num(S['protocol']['bootstrap']))
+    p.par('ShanghaiTech has no validation set (Section II), so the choice of the checkpoint matters. To measure what it is worth, '
+          'every run scored the validation images and stored its test predictions at each of 20 evenly spaced steps. The stored test '
+          'predictions entered no decision. They give, for each run, three numbers next to the reported one: the test MAE of the '
+          'checkpoint with the lowest validation MAE, the same with the choice restricted to the second half of the run, and the '
+          'lowest test MAE over the checkpoints, which is what a selection on the test set would have reported.')
 
 
 # Section letters of the results (fixed by the order of sections_results.PARTS) and the number of the appendix table, which
 # the methods cite before they exist; main() checks both after the build.
 SEC_LR, SEC_CPU, SEC_BN = 'B', 'F', 'G'
-T_APPX = 16
+T_APPX = 18
 
 
 def appendix(p, S):

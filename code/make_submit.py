@@ -76,7 +76,7 @@ with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     for d in KEEP_DIRS:
         base = os.path.join(ROOT, d)
         for dp, dn, fn in os.walk(base):
-            dn[:] = [x for x in dn if x not in SKIP_DIRS]
+            dn[:] = [x for x in dn if x not in SKIP_DIRS and not x.startswith('_backup')]      # builder backups hold old manuscripts
             for f in fn:
                 if os.path.splitext(f)[1].lower() in SKIP_EXT or f in SKIP_FILES:
                     continue

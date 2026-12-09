@@ -12,7 +12,7 @@ from docx.shared import Pt
 
 import datetime
 
-from build_paper import AUTHORS, COMPETING, CONTRIBUTIONS, FUNDING, ROOT, TITLE
+from build_paper import AI_USE, AUTHORS, COMPETING, CONTRIBUTIONS, FUNDING, ROOT, TITLE
 
 CORR = next(a for a in AUTHORS if a.get('corresponding'))
 
@@ -61,10 +61,7 @@ def title_page():
         ('Code availability', 'The code, the dated protocol, the per-image predictions of every run and the verification script are '
                               'available at https://github.com/HishamDH/crowd-counting-lightweight-backbones.'),
         ('Author contributions', CONTRIBUTIONS),
-        ('Use of AI tools', 'An AI assistant (Claude, Anthropic) helped to write the experiment code, the analysis scripts and the first '
-                            'draft of the text under the direction of the authors; it also proposed changes to the protocol, which the '
-                            'authors approved, and separate instances of it reviewed drafts. This is documented in Section 3.10 of the '
-                            'manuscript. The authors take full responsibility for the content.'),
+        ('Use of AI tools', AI_USE),
     ]
     for head, text in items:
         p = d.add_paragraph()

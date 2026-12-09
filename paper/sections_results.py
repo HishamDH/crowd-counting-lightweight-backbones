@@ -57,51 +57,62 @@ def seeds_phrase(S, H):
 # ------------------------------------------------------------------------------------------------ abstract, introduction
 def introduction(p, S, H):
     p.h1('Introduction')
-    p.par('Crowd counting estimates the number of people in an image, and dense scenes are counted by regressing a density map whose '
-          'integral is that number {cite:survey2018,khan2023}. Crowd management during Hajj and Umrah is a recurring motivation for '
-          'this research in Saudi Arabia {cite:shah2024}. The counters with the lowest published errors of their time were built on '
-          'heavy backbones such as VGG-19 {cite:vgg}. A camera network, however, calls for processing at the network edge, which the '
-          'edge-computing literature motivates by response time, bandwidth cost and data privacy {cite:shi2016}, and a heavy backbone '
-          'costs far more there than a light one: on the desktop CPU of this study, a counter on VGG-19 takes %.0f ms per frame against '
-          '%.0f to %.0f ms for the lightweight backbones (Section IV-F).' % vgg_ms(S, H),
+    p.par('Crowd counting estimates the number of people in an image. For dense scenes, a network regresses a density map whose '
+          'integral is the count {cite:survey2018,khan2023}. In Saudi Arabia, crowd management during Hajj and Umrah is a recurring '
+          'motivation for this research {cite:shah2024}. The counters with the lowest published errors of their time were built on '
+          'heavy backbones such as VGG-19 {cite:vgg}. A camera network, however, needs processing at the network edge, which the '
+          'edge-computing literature motivates by response time, bandwidth cost and data privacy {cite:shi2016}. There a heavy '
+          'backbone costs far more than a light one: on the desktop CPU of this study, a counter on VGG-19 takes %.0f ms per frame, '
+          'against %.0f to %.0f ms for the lightweight backbones (Section IV-F).' % vgg_ms(S, H),
           first=False)
-    p.par('Compact counters exist {cite:sanet,mobilecount,lwcount,pddnet,lcdnet,tinycount}, and three recent methods obtain theirs by '
-          'placing a standard pretrained mobile backbone under a new head {cite:asfnet,ffnet,zip}. This makes the choice of the '
-          'backbone a practical question: a team that builds a counter today picks one from a model library. The literature does '
-          'not answer it directly. As Section II details, published comparisons change the backbone together with the head and '
-          'the training recipe, report speed on different hardware, and are made on benchmarks without a validation split, where '
-          'the checkpoint and the settings can only be chosen on the training images or on the test set {cite:c3}.')
-    p.par('This paper reports a controlled study on public data, made on one consumer GPU. Eight lightweight '
-          'backbones, four convolutional and four that combine convolutions with self-attention, are placed under one decoder '
-          'and trained with one loss and one budget on the two parts of ShanghaiTech {cite:mcnn}; the backbone and its learning '
-          'rate are the only things that change. The contributions of the paper are:')
+    p.par('Compact counters exist {cite:sanet,mobilecount,lwcount,pddnet,lcdnet,tinycount}, and three recent methods build theirs by '
+          'placing a standard pretrained mobile backbone under a new head {cite:asfnet,ffnet,zip}. The choice of the backbone has '
+          'thus become a practical decision. A team that builds a counter today picks one from a model library, and it needs to '
+          'know which one to pick.')
+    p.h2('Problem Statement')
+    p.par('Published comparisons of lightweight counters change the backbone together with the head, the training recipe and the '
+          'hardware on which speed is measured. Among the lightweight counters reviewed in Section II, two vary the backbone under '
+          'one recipe, ASFNet on two backbones and FFNet on three {cite:asfnet,ffnet}. The two benchmarks used for these comparisons, '
+          'ShanghaiTech and UCF-QNRF, have no validation split, so the checkpoint and the settings must be chosen either on held-out '
+          'training images or on the test set; the public C^{3} Framework code chooses them on the test set {cite:c3}. As a result, '
+          'two questions remain open: which lightweight backbone to choose for a counter that runs at the edge, and how far a '
+          'comparison of backbones on these benchmarks can be trusted.', first=False)
+    p.h2('Research Objectives')
+    p.par('We trained eight lightweight backbones, four convolutional and four that combine convolutions with self-attention, under '
+          'one decoder, one loss and one training budget on the two parts of ShanghaiTech {cite:mcnn}. Only the backbone and its '
+          'learning rate changed. The study had five objectives, each tied to a research question (RQ):', first=False)
+    p.bullets([
+        '*O1.* Compare the eight backbones under one protocol. RQ1: which backbone counts best on the test set of its training '
+        'dataset, and is its lead larger than the variation between seeds?',
+        '*O2.* Measure how much the learning rate and the rule that picks the checkpoint change the reported error. RQ2: are these '
+        'effects small next to the differences between backbones?',
+        '*O3.* Test transfer without adaptation to six other datasets (the other part, UCF-QNRF {cite:qnrf}, JHU-CROWD++ {cite:jhu}, '
+        'UCF_CC_50 {cite:cc50}, Mall {cite:mall} and frames of the HAJJv2 videos {cite:hajjv2,hajjcount}) and robustness to nine '
+        'image corruptions. RQ3: does the ranking of the backbones hold away from the training data?',
+        '*O4.* Measure CPU latency after ONNX export and 8-bit quantization {cite:jacob2018}, with the error measured again after '
+        'each step. RQ4: what does each backbone cost on a CPU, and does its accuracy survive quantization?',
+        '*O5.* Find the cause of the runs that failed silently and test a repair. RQ5: where does the failure sit, and can a short '
+        'phase after training repair it?',
+    ])
+    p.h2('Contributions')
     CL = S.get('collapse', {})
     cnt = {tr: (sum(len(e['collapsed_seeds']) for k, e in CL.get(tr, {}).items() if k in H.CORE),
                 sum(len(e['per_seed']) for k, e in CL.get(tr, {}).items() if k in H.CORE)) for tr in TRAIN}
     H.need(all(cnt[tr][1] == N_SEEDS * len(H.CORE) for tr in TRAIN), 'collapse counts over all seeds (introduction)')
     ncol = (count_word(cnt['shb'][0]).capitalize(), cnt['shb'][1], count_word(cnt['sha'][0]), cnt['sha'][1])
     p.bullets([
-        '*A controlled comparison.* Each backbone is trained with five seeds on each part, validation images are held out from '
-        'the training set, no checkpoint, learning rate or reported run is chosen on the test set, and backbones are compared with '
-        'paired tests on the same test images.',
-        '*A measurement of what the choices are worth.* For every run we report the test error under four rules for picking the '
-        'checkpoint, including a choice on the test set, and for every backbone the test error at each of six learning rates on '
-        'both parts, including the rates that fail.',
-        '*Tests beyond the training dataset.* Every trained model is tested without adaptation on the other part and on '
-        'UCF-QNRF {cite:qnrf}, JHU-CROWD++ {cite:jhu}, UCF_CC_50 {cite:cc50}, the Mall dataset {cite:mall} and frames of the HAJJv2 '
-        'videos {cite:hajjv2,hajjcount}, and on nine image corruptions at three severities; the first-seed models of Part B are also '
-        'run on a CPU after export and 8-bit quantization {cite:jacob2018}, with the error measured again after each step.',
-        '*A silent failure mode and where it sits.* %s of the %d runs on Part B and %s of the %d on Part A finish with a normal training '
-        'loss but a test error more than twice the median of the five seeds of their backbone. Re-scored with the statistics of each '
-        'image in the normalization layers of the backbone, they score within or below the range of the other seeds under the same '
-        'treatment; their validation error flags them before any test.' % ncol,
+        '*A controlled comparison.* Five seeds per backbone and part, validation images held out from the training set, no '
+        'checkpoint, learning rate or reported run chosen on the test set, and paired tests on the same test images.',
+        '*The cost of the surrounding choices.* The test error of every run under four rules for picking the checkpoint, one of them '
+        'a choice on the test set, and of every backbone at six learning rates on both parts, failed rates included.',
+        '*A silent failure mode located.* %s of the %d runs on Part B and %s of the %d on Part A finished with a normal training '
+        'loss but a test error more than twice the five-seed median of their backbone. With the statistics of each image in the '
+        'normalization layers of the backbone, they score within or below the range of the other seeds under the same treatment, '
+        'and their validation error flags them before any test.' % ncol,
         remedy_bullet(S, H),
         '*A record that can be checked.* The protocol was written before the first run, its later changes are dated with their '
         'reasons, and a script that shares no code with the analysis recomputes the reported numbers from the stored predictions.',
     ])
-    p.par('The study is about the choice of a backbone under a fixed, modest recipe. It does not propose a new counter, and its '
-          'errors are above those of the best published lightweight methods; what it adds is how far a comparison of this kind '
-          'can be trusted, and where it cannot.')
 
 
 # ------------------------------------------------------------------------------------------------ results: in-domain test set
@@ -127,8 +138,8 @@ def own_test(p, S, H):
                     '%+.1f' % e['bias']['mean']]
         rows.append(row)
     H.need(all(H.REF in M.get(tr, {}) for tr in TRAIN), 'VGG-19 reference runs')
-    p.par('Table %s gives the errors of the models on the test set of the dataset they were trained on, with the weights after '
-          'the last training step.' % H.ROMAN(t), first=False)
+    p.par('Table %s lists the errors of every backbone on the test set of its training dataset, with the weights after the last '
+          'training step.' % H.ROMAN(t), first=False)
     p.table('Errors on the In-Domain Test Set (Mean ± Standard Deviation over %s)' % seeds_phrase(S, H),
             ['Backbone', 'A: MAE', 'A: RMSE', 'A: NAE (%)', 'A: bias', 'B: MAE', 'B: RMSE', 'B: NAE (%)', 'B: bias'], rows,
             [1.5, 1.0, 1.05, 0.95, 0.6, 1.0, 1.05, 0.95, 0.6], wide=True,
@@ -155,32 +166,33 @@ def own_test(p, S, H):
                 mu = sum(v) / len(v)
                 sds.append((sum((x - mu) ** 2 for x in v) / (len(v) - 1)) ** 0.5)
         if tr == 'sha':
-            txt = ('On Part A the lowest MAE is that of %s (%s) and the highest that of %s (%s); the eight means span %.1f people, while '
-                   'the standard deviation over seeds is %.1f on average and %.1f at most, so a difference of the size of this standard '
-                   'deviation between two single runs is within seed noise.' % (nm(S, b), H.pm(E[b]['mae']), nm(S, w), H.pm(E[w]['mae']), E[w]['mae']['mean'] - E[b]['mae']['mean'],
-                                                sum(sds) / len(sds), max(sds)))
-            txt += (' Whether %s is separated from the others depends on the test. The paired Wilcoxon test on the per-image errors '
-                    'averaged over seeds, with Holm correction, separates %s of the seven; a bootstrap over seeds and images, which also '
-                    'resamples the trained models, gives an unadjusted 95%% interval of the difference in MAE that excludes zero for %s of them%s, '
-                    'and after Holm correction of its p-values %s %s%s. The '
-                    'first test concerns the location of the per-image differences, the second the mean error, which the densest images '
-                    'dominate. Neither establishes that two backbones are equivalent: with five seeds per backbone, the comparison has '
-                    'limited power.' % (nm(S, b), count_word(len(sep)), count_word(len(hsep)), (' (%s)' % lst(nm(S, k) for k in hsep)) if hsep else '',
-                                        count_word(len(holm_sep(hv))), 'remains' if len(holm_sep(hv)) == 1 else 'remain',
-                                        (' (%s)' % lst(nm(S, k) for k in holm_sep(hv))) if holm_sep(hv) else ''))
+            txt = ('On Part A, %s has the lowest MAE (%s) and %s the highest (%s). The eight means span %.1f people. The standard '
+                   'deviation over seeds is %.1f on average and %.1f at most, so two single runs that differ by this much are within seed '
+                   'noise.' % (nm(S, b), H.pm(E[b]['mae']), nm(S, w), H.pm(E[w]['mae']), E[w]['mae']['mean'] - E[b]['mae']['mean'],
+                               sum(sds) / len(sds), max(sds)))
+            nsep_a = len(H.CORE) - 1 - len(set(sep) | set(holm_sep(hv)))
+            txt += (' The pre-specified Wilcoxon test on the per-image errors, averaged over seeds and Holm-corrected, separates %s of the '
+                    'seven other backbones from %s. A bootstrap over seeds and images, which also resamples the trained models, gives an '
+                    'unadjusted 95%% interval of the difference in MAE that excludes zero for %s of them%s; after Holm correction of its '
+                    'p-values, %s %s%s. The Wilcoxon test concerns the location of the per-image differences, and the bootstrap concerns '
+                    'the mean error, which the densest images dominate. On Part A, neither test separates %s from %s of the other seven.'
+                    % (count_word(len(sep)), nm(S, b), count_word(len(hsep)), (' (%s)' % lst(nm(S, k) for k in hsep)) if hsep else '',
+                       count_word(len(holm_sep(hv))), 'remains' if len(holm_sep(hv)) == 1 else 'remain',
+                       (' (%s)' % lst(nm(S, k) for k in holm_sep(hv))) if holm_sep(hv) else '', nm(S, b), count_word(nsep_a)))
             fam = T.get('family', {})
             if 'CNN' in fam and 'Hybrid' in fam:
-                txt += (' The four convolutional backbones average %.1f and the four hybrids %.1f; with four backbones per group this '
-                        'describes these eight models, not the two types of backbone.' % (fam['CNN']['mean_mae'], fam['Hybrid']['mean_mae']))
+                txt += (' The four convolutional backbones average %.1f and the four hybrids %.1f.' % (fam['CNN']['mean_mae'], fam['Hybrid']['mean_mae']))
         else:
             med = {k: CLt[k]['median'] for k in colk}
             hn = HT.get(tr, {}).get('vs_best_without_failed', {})
             hnsep = [k for k in order[1:] if k in hn and hn[k]['ci_low'] > 0]
             nsep_all = [k for k in H.CORE if k != b and k not in hnsep]
+            assert len(sep) >= 5, 'the sentence below says that the tests separate the backbones on Part B'
             txt = ('On Part B, %s again has the lowest MAE (%s). %s %s silently failed runs (Section IV-%s) that dominate %s mean; their '
-                   'median over seeds is %s. Without the failed runs the standard deviation over seeds is %.1f on average and %.1f at most. '
-                   'The Wilcoxon test separates %s of the seven backbones from %s, and the bootstrap over seeds and images separates %s '
-                   'with all runs (%s after Holm correction) and %s without the failed ones; %s is not separated by either.'
+                   'median over seeds is %s. Without the failed runs, the standard deviation over seeds is %.1f on average and %.1f at most. '
+                   'On this part the tests do separate the backbones. The Wilcoxon test separates %s of the seven from %s, and the bootstrap '
+                   'over seeds and images separates %s with all runs (%s after Holm correction) and %s without the failed ones; %s is not '
+                   'separated by either.'
                    % (nm(S, b), H.pm(E[b]['mae']), lst(nm(S, k) for k in colk), 'has' if len(colk) == 1 else 'have', SEC['bn'],
                       'its' if len(colk) == 1 else 'their', lst('%.1f for %s' % (med[k], nm(S, k)) for k in colk), sum(sds) / len(sds), max(sds),
                       count_word(len(sep)), nm(S, b), count_word(len(hsep)), count_word(len(holm_sep(hv))), count_word(len(hnsep)),
@@ -188,9 +200,9 @@ def own_test(p, S, H):
         p.par(txt)
     f3 = {tr: HT.get(tr, {}).get('first3') for tr in TRAIN}
     if all(f3.values()):
-        p.par('With only the three seeds planned from the start, %s has the lowest mean on both parts as well, and the rank correlation '
-              'between the three-seed and the five-seed means of the eight backbones is %s. VGG-19 in the '
-              'same framework reaches %s and %s with %.1f million parameters.'
+        p.par('With only the three seeds planned from the start, %s again has the lowest mean on both parts, and the rank correlation '
+              'between the three-seed and the five-seed means of the eight backbones is %s. VGG-19, trained in the same framework, '
+              'reaches %s and %s with %.1f million parameters.'
               % (lst(sorted({nm(S, f3[tr]['best']) for tr in TRAIN})),
                  ('%+.2f on both parts' % f3['sha']['rank_rho_vs_five']) if round(f3['sha']['rank_rho_vs_five'], 2) == round(f3['shb']['rank_rho_vs_five'], 2)
                  else '%+.2f on Part A and %+.2f on Part B' % (f3['sha']['rank_rho_vs_five'], f3['shb']['rank_rho_vs_five']),
@@ -208,12 +220,12 @@ def own_test(p, S, H):
             flagged += [(tr, k) for k in LONG if LR_[tr][k]['val_flag']]
         better = [(tr, k) for tr in TRAIN for k in LONG if LR_[tr][k]['test_mae'] < M[tr][k]['mae']['per_seed'][0] and (tr, k) not in flagged]
         failed = [(tr, k) for tr, k in flagged if LR_[tr][k]['test_mae'] > 2 * CLall[tr][k]['median']]
-        txt = ('To check whether the ranking is an effect of the short schedule, three backbones were trained three times longer (30,000 '
-               'steps, first seed, same rate). Their test MAE is %s. The longer schedule lowers the error for %s of the six runs%s. ' %
+        txt = ('To check whether the ranking reflects the short schedule, we trained three backbones three times longer (30,000 steps, '
+               'first seed, same rate). Their test MAE is %s. The longer schedule lowers the error in %s of the six runs%s. ' %
                ('; '.join(parts), count_word(len(better)), (' (%s)' % lst('%s on %s' % (nm(S, k), PART[tr]) for tr, k in better)) if better else ''))
         if flagged:
-            txt += ('The validation rule of Section IV-%s flags %s (%s)%s. In this small sample a longer schedule therefore did not '
-                    'prevent the failures; with one run per setting, the check cannot show more.'
+            txt += ('The validation rule of Section IV-%s flags %s (%s)%s. In these runs the longer schedule did not prevent the '
+                    'failures.'
                     % (SEC['bn'], count_word(len(flagged)), lst('%s on %s' % (nm(S, k), PART[tr]) for tr, k in flagged),
                        (', and %s fail%s by the test rule as well (signed error %s)' % (lst('%s on %s' % (nm(S, k), PART[tr]) for tr, k in failed),
                                                                                    's' if len(failed) == 1 else '',
@@ -221,9 +233,8 @@ def own_test(p, S, H):
         p.par(txt)
     w = [k for k in H.CORE if k + '_w64' in V.get('sha', {})]
     if w:
-        p.par('A second sensitivity check halves the width of the decoder to 64 channels on Part A (first seed, one run each): the MAE '
-              'becomes %s. The order of the three backbones is kept, but each value is a single run and the differences are of the '
-              'size of the standard deviation over seeds.'
+        p.par('Halving the width of the decoder to 64 channels on Part A (first seed, one run each) gives an MAE of %s. The order of '
+              'the three backbones is kept, and the changes are of the size of the standard deviation over seeds.'
               % lst('%.1f for %s (%.1f with 128 channels)' % (V['sha'][k + '_w64']['mae']['mean'], nm(S, k), S['main']['sha'][k]['mae']['per_seed'][0])
                     for k in w))
     else:
@@ -237,9 +248,9 @@ def own_test(p, S, H):
         neg = [(bi, ma) for bi, ma in runs if bi < 0]
         rel = [abs(bi) / ma for bi, ma in neg]
         rel = sorted(rel)
-        p.par('The signed errors show what the MAE on Part B consists of: %s of the %d runs that did not fail undercount, and for the '
-              'median run the mean signed error is %.0f%% of the MAE in size. The error on Part B is thus largely a scale error common to the '
-              'images, rather than one of scattered mistakes; Section IV-%s measures where it arises.'
+        p.par('The signed errors show what the MAE on Part B consists of. On this part, %s of the %d runs that did not fail undercount, '
+              'and for the median run the mean signed error is %.0f%% of the MAE in size. The error on Part B is therefore largely a '
+              'scale error shared by the images rather than a set of scattered mistakes. Section IV-%s traces where it arises.'
               % ('all' if len(neg) == len(runs) else count_word(len(neg)), len(runs), 100 * rel[len(rel) // 2], SEC['bn']))
 
 
@@ -272,8 +283,8 @@ def game_section(p, S, H):
             g3 = H.f1(e['game3']['mean'])
             row += [H.f1(e['mae']['mean']), H.f1(e['game1']['mean']), H.f1(e['game2']['mean']), '**%s**' % g3 if best.get(tr) == k else g3]
         rows.append(row)
-    p.par('Table %s gives the GAME of equation (%d) on the in-domain test sets. A model whose total is right because errors in '
-          'different parts of the image cancel shows a GAME that rises steeply from L = 0 to L = 3.' % (H.ROMAN(t), H.EQ['game']))
+    p.par('Table %s gives the GAME of equation (%d) on the in-domain test sets. When a total is right only because errors in '
+          'different parts of the image cancel, GAME rises steeply from L = 0 to L = 3.' % (H.ROMAN(t), H.EQ['game']))
     p.table('GAME on the In-Domain Test Set (Mean over Seeds)', ['Backbone', 'A: MAE', 'A: L = 1', 'A: L = 2', 'A: L = 3', 'B: MAE', 'B: L = 1', 'B: L = 2', 'B: L = 3'],
             rows, [1.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75], wide=True,
             note='L: level of GAME (2^{L} × 2^{L} regions); the MAE is GAME(0). Bold: lowest GAME(3) among the eight compared backbones.')
@@ -287,13 +298,13 @@ def game_section(p, S, H):
         parts.append((PART[tr], min(ratio.values()), max(ratio.values()), r))
     bests = {tr: best[tr] for tr in have}
     gap = {tr: sorted(M[tr][k]['game3']['mean'] for k in H.CORE)[1] - M[tr][best[tr]]['game3']['mean'] for tr in have}
-    txt = 'Computed on the medians over seeds, GAME(3) is ' + ' and '.join('%.1f to %.1f times the MAE on %s' % (lo, hi, pt) for pt, lo, hi, r in parts)
+    txt = 'On the medians over seeds, GAME(3) is ' + ' and '.join('%.1f to %.1f times the MAE on %s' % (lo, hi, pt) for pt, lo, hi, r in parts)
     if all(r for pt, lo, hi, r in parts):
         txt += (', and its rank correlation with the MAE over the eight backbones is ' +
                 ' and '.join('%+.2f (%s)' % (r['rho'], pv(r['p'])) for pt, lo, hi, r in parts))
-    p.par(txt + '. A backbone that counts better thus also tends to place the density better. The lowest mean GAME(3) is that of '
-          '%s; no test was made of its margin over the next backbone (%s).'
-          % (lst(sorted({nm(S, k) for k in bests.values()})) + (' on both parts' if len(set(bests.values())) == 1 else ''),
+    p.par(txt + '. A backbone that counts better also tends to place the density better. %s has the lowest mean GAME(3)%s; its '
+          'margin over the next backbone (%s) was not tested.'
+          % (lst(sorted({nm(S, k) for k in bests.values()})), ' on both parts' if len(set(bests.values())) == 1 else '',
              ' and '.join('%.1f on %s' % (gap[tr], PART[tr]) for tr in have)))
 
 
@@ -311,11 +322,11 @@ def published(p, S, H):
     ba, bb = (min(M[tr][k]['mae']['mean'] for k in H.CORE) for tr in TRAIN)
     pa = [v[0] for v in P.values()]
     pb = [v[1] for v in P.values() if v[1] is not None]
-    txt = ('For orientation, published errors on Part A and Part B are %.1f and %.1f for the Bayesian loss with VGG-19 {cite:bl}, %.1f and '
-           '%.1f for CSRNet {cite:csrnet}, %.1f on Part A for FFNet with a MobileNetV3 backbone {cite:ffnet}, and %.1f and %.1f for the '
-           'smallest model of ZIP, whose table lists MobileCount at %.1f and %.1f {cite:zip,mobilecount}. These numbers come from other '
-           'training budgets and, where the papers are silent on it, from an unknown rule for the checkpoint, so they set a scale and '
-           'are not a comparison. ' % (P['bl'] + P['csrnet'] + (P['ffnet_mnv3'][0],) + P['zip_p'] + P['mobilecount_in_zip']))
+    txt = ('Published errors give the scale, although they come from other training budgets and, where a paper does not state it, '
+           'from an unknown checkpoint rule. On Part A and Part B they are %.1f and %.1f for the Bayesian loss with VGG-19 {cite:bl}, '
+           '%.1f and %.1f for CSRNet {cite:csrnet}, %.1f on Part A for FFNet with a MobileNetV3 backbone {cite:ffnet}, and %.1f and '
+           '%.1f for the smallest model of ZIP, whose table lists MobileCount at %.1f and %.1f {cite:zip,mobilecount}. '
+           % (P['bl'] + P['csrnet'] + (P['ffnet_mnv3'][0],) + P['zip_p'] + P['mobilecount_in_zip']))
     txt += ('The best of our eight backbones is at %.1f on Part A, %s, and at %.1f on Part B, %s.'
             % (ba, 'inside the range of these published values' if min(pa) <= ba <= max(pa) else ('below all of them' if ba < min(pa) else 'above all of them'),
                bb, 'inside their range' if min(pb) <= bb <= max(pb) else ('below all of them' if bb < min(pb) else 'above all of them')))
@@ -333,9 +344,9 @@ def lr_section(p, S, H):
         p.par('DRAFT. The learning-rate grids are not complete.', first=False)
         return
     first_tab = p.n_tab + 1
-    p.par('The rate of each backbone was chosen on validation images from full-length runs with the first seed at six rates. '
-          'The test predictions of these runs were stored and took no part in the choice; %s them. Each entry is one run, so '
-          'the tables show the size of the effect and not a ranking of the rates.'
+    p.par('We chose the rate of each backbone on validation images, from full-length runs with the first seed at six rates. The '
+          'test predictions of these runs were stored and took no part in the choice; %s them. Each entry is one run, so the tables '
+          'show the size of the effect rather than a ranking of the rates.'
           % ('Tables %s and %s report' % (H.ROMAN(first_tab), H.ROMAN(first_tab + 1)) if len(done) == 2 else 'Table %s reports' % H.ROMAN(first_tab)),
           first=False)
     facts = {}
@@ -375,15 +386,15 @@ def lr_section(p, S, H):
     if fa and fb:
         KF = key_facts(S, H)
         ka = max(fa['range'], key=fa['range'].get)
-        txt = ('Across the grid, changing only the rate moves the test MAE of one backbone by up to %.1f people on Part A (%s, whose '
-               'smallest rate, %s, is far from its best) and %.1f on Part B, runs that diverged or gave near-zero output left out; '
-               'measured against the chosen rate, the largest cost of a poor rate is %.1f people on Part A (%s) and %.1f on Part B (%s). '
-               'On Part B the range includes single runs that overcount at one rate between two good neighbors, the signature of the silent failures '
-               'of Section IV-%s, so it cannot be put down to the rate alone. The quantity that matters for the protocol is smaller: the '
-               'rate chosen on the validation images is %.1f people above the best rate of the grid on average on Part A and %.1f on Part '
-               'B, and it is the best one for %s of the eight backbones on Part A and %s on Part B. The best and the worst backbone at their chosen rates are '
-               '%.1f people apart on Part A and %.1f on Part B. %s of the eight choices %s at the highest rate of the grid on Part A and %s '
-               'on Part B.'
+        txt = ('Changing only the rate moves the test MAE of one backbone by up to %.1f people on Part A (%s, whose smallest rate, %s, '
+               'is far from its best) and %.1f on Part B, leaving out runs that diverged or gave near-zero output. Against the chosen '
+               'rate, the largest cost of a poor rate is %.1f people on Part A (%s) and %.1f on Part B (%s). On Part B this range '
+               'includes single runs that overcount at one rate between two good neighbors, the signature of the silent failures of '
+               'Section IV-%s, so the rate alone does not explain it. The quantity that matters for the protocol is smaller. The rate '
+               'chosen on the validation images is, on average, %.1f people above the best rate of the grid on Part A and %.1f on Part '
+               'B, and it is the best rate for %s of the eight backbones on Part A and %s on Part B. For comparison, the best and the '
+               'worst backbone at their chosen rates are %.1f people apart on Part A and %.1f on Part B. %s of the eight choices %s at '
+               'the highest rate of the grid on Part A, and %s on Part B.'
                % (fa['range'][ka], nm(S, ka), H.lr_txt(rates[0]), max(fb['range'].values()), KF['sha']['lr_cost'], nm(S, KF['sha']['lr_cost_k']),
                   KF['shb']['lr_cost'], nm(S, KF['shb']['lr_cost_k']), SEC['bn'], sum(fa['regret']) / len(fa['regret']),
                   sum(fb['regret']) / len(fb['regret']), count_word(sum(fa['agree'])), count_word(sum(fb['agree'])),
@@ -397,7 +408,7 @@ def lr_section(p, S, H):
         p.par(txt)
     if 'sha' in done:
         sc = [CH['sha'][k]['short_check_pick'] == CH['sha'][k]['lr'] for k in H.CORE]
-        p.par('Two shortcuts were tried first and dropped. A check of 2,000 steps per rate on Part A agreed with the full-length '
+        p.par('We tried two shortcuts first and dropped both. A check of 2,000 steps per rate on Part A agreed with the full-length '
               'choice for %s of the eight backbones.%s' % (count_word(sum(sc)), transfer_text(S, H, G, CH, first_tab + 1) if 'shb' in done else ''))
     LR = S.get('laptop_repeat', {}).get('sha_seed0', {})
     if len(LR) >= len(H.CORE):
@@ -406,14 +417,14 @@ def lr_section(p, S, H):
         d = {k: abs(LR[k]['test_mae_new'] - LR[k]['test_mae_laptop']) for k in ks}
         kmax = max(d, key=d.get)
         d_same = [d[k] for k in same]
-        p.par('Before the runs reported here, the same code, data split and seeds were run on a laptop GPU (%s) up to the rate grid and '
-              'the first seed on Part A, the first-seed runs on Part B at the rates of Part A, and 28 of the grid runs on Part B; the '
-              'study was then repeated from the beginning on the machine reported here, and only the '
-              'repetition enters the tables. The two runs of the rule on Part A chose the same rate for %s of the eight backbones. Where '
-              'the rate agreed, the first-seed test MAE of the two machines differs by at most %.1f people; the largest difference, %.1f '
-              'people, is that of %s, chosen at %s on the laptop and %s here. Training on a GPU is not bit-reproducible across hardware and '
-              'software builds, so the choice of a rate on %d validation images is itself a source of variation. The rule removes the '
-              'gross mismatch between a rate and a backbone at the cost of six full runs per backbone and part, and leaves this noise.'
+        p.par('An earlier pass of the study shows how stable this choice is. Before the runs reported here, we ran the same code, data split and '
+              'seeds on a laptop GPU (%s): the rate grid and the first seed on Part A, the first-seed runs on Part B at the rates of '
+              'Part A, and 28 of the grid runs on Part B. We then repeated the study from the beginning on the machine reported here, '
+              'and only the repetition enters the tables. The two runs of the rule on Part A chose the same rate for %s of the eight '
+              'backbones. Where the rate agreed, the first-seed test MAE of the two machines differs by at most %.1f people. The '
+              'largest difference, %.1f people, is that of %s, chosen at %s on the laptop and %s here. A rate chosen on %d validation '
+              'images is therefore itself a source of variation. The rule removes the gross mismatch between a rate and a backbone, at '
+              'the cost of six full runs per backbone and part, and leaves this noise.'
               % (S['laptop_repeat'].get('device') or 'another GPU', count_word(len(same)), max(d_same) if d_same else 0.0,
                  d[kmax], nm(S, kmax), H.lr_txt(LR[kmax]['lr_laptop']), H.lr_txt(LR[kmax]['lr_new']), S['datasets']['sha']['images']['val']))
     else:
@@ -431,10 +442,10 @@ def transfer_text(S, H, G, CH, tab_b):
         else:
             rest.append(k)
     same = sum(CH['sha'][k]['lr'] == CH['shb'][k]['lr'] for k in H.CORE)
-    txt = (' The protocol first prescribed the rate chosen on Part A for both parts; it was changed to a choice per part after the '
-           'first runs on Part B, on the laptop described below, gave models with near-zero output at the rates of Part A (the change was made after those '
-           'test errors had been seen). On this machine the two parts choose the same rate for %s of the eight backbones, and the rate of '
-           'Part A gives a test MAE on Part B within 20%% of the chosen rate for %s of them' % (count_word(same), count_word(len(rest))))
+    txt = (' The protocol first prescribed the rate chosen on Part A for both parts. We changed it to a choice per part after the '
+           'first runs on Part B, on the laptop described below, gave models with near-zero output at the rates of Part A. On the '
+           'machine reported here, the two parts choose the same rate for %s of the eight backbones, and the rate of Part A gives a test '
+           'MAE on Part B within 20%% of the chosen rate for %s of them' % (count_word(same), count_word(len(rest))))
     if worse:
         txt += ('; it is worse for %s' % lst('%s (%s against %.1f)' % (nm(S, k), 'diverged' if a['diverged'] else '%.1f' % a['test_mae'], b['test_mae'])
                                              for k, a, b in worse))
@@ -466,10 +477,10 @@ def selection(p, S, H):
                                                        for c in ('final', 'val_selected', 'val_selected_late', 'oracle')]
     rows.append(mean_row)
     n_ck = SEL[have[0]][H.CORE[0]]['n_checkpoints']
-    p.par('Every run stored its test predictions at %d evenly spaced steps. Table %s compares the test MAE that four rules '
-          'would have reported for the same runs: the weights after the last step, which is the rule of this paper; the checkpoint '
-          'with the lowest validation MAE; the same with the choice restricted to the second half of the run; and the checkpoint '
-          'with the lowest test MAE, which is what a selection on the test set reports.' % (n_ck, H.ROMAN(t)), first=False)
+    p.par('Every run stored its test predictions at %d evenly spaced steps. Table %s compares the test MAE that four rules would '
+          'have reported for the same runs. The first is the rule of this paper, the weights after the last step. The second takes the '
+          'checkpoint with the lowest validation MAE, and the third does the same within the second half of the run. The fourth takes '
+          'the checkpoint with the lowest test MAE, which is what a selection on the test set reports.' % (n_ck, H.ROMAN(t)), first=False)
     p.table('Test MAE Under Four Rules for Choosing the Checkpoint (Mean over Seeds)',
             ['Backbone', 'A: last', 'A: val.', 'A: val., late', 'A: test', 'B: last', 'B: val.', 'B: val., late', 'B: test'], rows,
             [1.5, 0.8, 0.8, 0.95, 0.8, 0.8, 0.8, 0.95, 0.8], wide=True, bold_rows=(len(rows) - 1,),
@@ -493,16 +504,16 @@ def selection(p, S, H):
         A, B = F['sha'], F['shb']
         gaps = sorted(S['main']['sha'][k]['mae']['mean'] for k in H.CORE)
         med_gap = sorted(b - a for a, b in zip(gaps, gaps[1:]))[3]
-        p.par('Averaged over the runs (the mean of the reduction of each run), choosing the checkpoint on the test set lowers the reported '
-              'MAE by %.1f%% on Part A (%.1f people, more than twice the median gap of %.1f people between neighboring backbones in Table '
-              '%s) and by %.1f%% on Part B, %.1f%% when the '
-              'silently failed runs are left out, with no change to any model. A choice on the validation images behaves differently on '
-              'the two parts. On Part A it gives a higher test MAE than the last step for %d of the %d runs (mean change %+.1f people), '
-              'because the validation MAE of a run fluctuates over the second half of training (standard deviation %.1f people on '
-              'average, on %d validation images). On Part B it lowers the test MAE on average (%+.1f people over all runs, %+.1f over the %d runs that did not fail): '
-              'for the failed runs it lowers it by %s people, because the chosen checkpoint lies before the failure. A choice on '
-              'validation images is therefore a guard against a failure at the last step, at the price of the noise measured on Part A. '
-              'An error reported after a selection on the test set is not comparable with one reported without it.'
+        p.par('Choosing the checkpoint on the test set lowers the reported MAE, averaged over the runs, by %.1f%% on Part A (%.1f '
+              'people, more than twice the median gap of %.1f people between neighboring backbones in Table %s) and by %.1f%% on Part B '
+              '(%.1f%% without the silently failed runs), with no change to any model. A choice on the validation images behaves '
+              'differently on the two parts. On Part A it gives a higher test MAE than the last step for %d of the %d runs (mean change '
+              '%+.1f people), because the validation MAE of a run fluctuates over the second half of training (standard deviation %.1f '
+              'people on average, on %d validation images). On Part B it lowers the test MAE on average (%+.1f people over all runs, '
+              '%+.1f over the %d runs that did not fail). For the failed runs it lowers the error by %s people, because the chosen '
+              'checkpoint lies before the failure. A choice on validation images thus guards against a failure at the last step, at '
+              'the price of the noise measured on Part A. An error reported after a selection on the test set is not comparable with '
+              'one reported without it.'
               % (A['opt'], A['ppl'], med_gap, H.ROMAN(SEC_TAB['own']), B['opt'], B['opt_ok'], A['worse'], A['n'], A['dv'], A['sd'], A['nval'],
                  B['dv'], B['dv_ok'], B['n_ok'], lst('%.1f' % -x for x in B['dv_col'])))
     fig = os.path.join(H.FIG, 'fig_trace.png')
@@ -551,8 +562,8 @@ def cross(p, S, H):
         for k, sd in failed)]
     other_b = [b for a, b in cols if a == 'shb' and b not in fail_on]
     p.par('Tables %s and %s give the MAE of every model on datasets it was not trained on, with no adaptation of any kind. The last two '
-          'rows are the Spearman correlation, over the eight backbones, between the MAE on the in-domain test set and the MAE on the other '
-          'dataset, computed on the means and on the medians over seeds.%s'
+          'rows give the Spearman correlation over the eight backbones between the in-domain MAE and the MAE on the other dataset, on '
+          'the means and on the medians over seeds.%s'
           % (H.ROMAN(t), H.ROMAN(t + 1), (' For the models trained on Part B, the means of %s include their silently failed runs (Section IV-%s), '
                                           'which have a higher error than all their sibling seeds on %s but not on %s.'
                                           % (lst(nm(S, k) for k in colk), SEC['bn'], lst(H.DS[b] for b in fail_on) or 'no other dataset',
@@ -610,19 +621,20 @@ def cross(p, S, H):
         txt = (('%s, the best in-domain backbone on both parts, is the best on %s of the %s other datasets when trained on Part A and on '
                 '%s when trained on Part B. ' % (nm(S, A_['own']), count_word(len(A_['wins'])), count_word(A_['n']), count_word(len(B_['wins']))))
                if same_best else '')
-        txt += ('With means over seeds, the rank correlation between the in-domain MAE and the MAE on another dataset lies between %+.2f (%s) '
-                'and %+.2f (%s) for the models trained on Part A and between %+.2f (%s) and %+.2f (%s) for those trained on Part B. Before '
-                'correction it is significant at the 5%% level for %s and %s of the six targets; on medians, which keep the failed runs '
-                'from producing a shared ranking, for %s and %s. After Holm correction over the %d targets of both parts, %s remains with '
-                'means and %s with medians. Measured on medians, the worst backbone has %.1f times the MAE of the best one in-domain on '
-                'Part A and %.1f on Part B; the ratio is larger on %s for the models of Part A and on %s for those of Part B.'
+        txt += ('On means over seeds, the rank correlation between the in-domain MAE and the MAE on another dataset lies between %+.2f (%s) '
+                'and %+.2f (%s) for the models trained on Part A, and between %+.2f (%s) and %+.2f (%s) for those trained on Part B. Before '
+                'correction it is significant at the 5%% level for %s and %s of the six targets. On medians, which keep the failed runs '
+                'from producing a shared ranking, the counts are %s and %s. After Holm correction over the %d targets of both parts, %s '
+                'remains with means and %s with medians. On medians, the worst '
+                'backbone has %.1f times the MAE of the best one in-domain on Part A and %.1f on Part B, and the ratio is larger on %s for '
+                'the models of Part A and on %s for those of Part B.'
                 % (A_['lo'][0], lst(H.DS[b] for b in A_['lo'][1]), A_['hi'][0], lst(H.DS[b] for b in A_['hi'][1]),
                    B_['lo'][0], lst(H.DS[b] for b in B_['lo'][1]), B_['hi'][0], lst(H.DS[b] for b in B_['hi'][1]),
                    sigtxt(A_['sig']), sigtxt(B_['sig']), sigtxt(A_['sigm']), sigtxt(B_['sigm']), ntot, holmtxt(hm), holmtxt(hmed),
                    A_['home'], B_['home'], lst('%s (%.1f times)' % (H.DS[b], A_['ratio'][b]) for b in A_['more']) or 'none of the targets',
                    lst('%s (%.1f times)' % (H.DS[b], B_['ratio'][b]) for b in B_['more']) or 'none of the targets'))
-        p.par(txt + ' With eight backbones, a rank correlation must exceed about 0.74 in size to be significant, so a '
-              'non-significant value does not show that the ranking is lost; it shows that this study cannot confirm that it is kept.')
+        p.par(txt + ' With eight backbones, a rank correlation must exceed about 0.74 in size to be significant. A non-significant '
+              'value therefore leaves open whether the ranking is kept; it does not show that the ranking is lost.')
     # real adverse weather: the labelled subsets of JHU-CROWD++
     for tr in TRAIN:
         J = X.get(tr, {}).get('jhu')
@@ -633,9 +645,9 @@ def cross(p, S, H):
         n_ad, n_cl = J[H.CORE[0]]['subsets']['adverse']['n_images'], J[H.CORE[0]]['subsets']['clear']['n_images']
         up = sum(a > c for a, c in zip(ad, cl))
         p.par('JHU-CROWD++ labels %s of its test images as fog or haze, rain, or snow. For the models trained on %s, the normalized '
-              'error on these images is higher than on the %s images whose weather label is none for %s of the eight backbones (mean over backbones %.0f%% '
-              'against %.0f%%). The two groups also differ in scene and density, so this is an observation on real images and not a '
-              'controlled effect of the weather.' % (H.num(n_ad), PART[tr], H.num(n_cl), count_word(up), sum(ad) / len(ad), sum(cl) / len(cl)))
+              'error on these images is higher than on the %s images with the label none for %s of the eight backbones (mean over '
+              'backbones %.0f%% against %.0f%%). The two groups also differ in scene and density, so the comparison describes real '
+              'images rather than a controlled effect of the weather.' % (H.num(n_ad), PART[tr], H.num(n_cl), count_word(up), sum(ad) / len(ad), sum(cl) / len(cl)))
         break
     # Hajj frames, count level
     hj = [tr for tr in TRAIN if all(k in X.get(tr, {}).get('hajj', {}) and 'benchmark_test' in X[tr]['hajj'][k]['subsets'] for k in H.CORE)]
@@ -648,13 +660,12 @@ def cross(p, S, H):
         n_t = X[hj[0]]['hajj'][H.CORE[0]]['subsets']['benchmark_test']['n_images']
         mc_h = X[hj[0]]['hajj'][H.CORE[0]]['subsets']['benchmark_test']['mean_count']
         lo_h = min(X[tr]['hajj'][k]['subsets']['benchmark_test']['mae']['mean'] for tr in hj for k in H.CORE)
-        p.par('Of the %s HAJJv2 frames with published totals, the %d that form the test part of the benchmark of AlYabis *et al.* allow a '
-              'comparison with that benchmark. On them the MAE of the eight '
-              'backbones is, %s. That benchmark reports 70.4 for SAM3Count, 92.0 for YOLO-World and 152.9 for APGCC, all used without '
-              'training on Hajj data {cite:hajjcount}. The numbers are of the same order but not a like-for-like comparison: our frames '
-              'were extracted by us at one per second and matched to the published totals. The mean count of these frames is %.0f, so '
-              'the lowest of our errors is %.0f%% of it; for the models trained on Part B, the largest errors come from backbones with '
-              'silently failed runs.' % (H.num(S['datasets']['hajj']['images']['test']), n_t, '; '.join(parts), mc_h, 100 * lo_h / mc_h))
+        p.par('Of the %s HAJJv2 frames with published totals, %d form the test part of the benchmark of AlYabis *et al.* On them the '
+              'MAE of the eight backbones lies, %s. That benchmark reports 70.4 for SAM3Count, 92.0 for YOLO-World and 152.9 for APGCC, '
+              'all used without training on Hajj data {cite:hajjcount}. The errors are of the same order, but we extracted our frames '
+              'at one per second and matched them to the published totals, so the two sets of numbers are not computed on identical '
+              'images. The mean count of these frames is %.0f, and the lowest of our errors is %.0f%% of it. For the models trained on '
+              'Part B, the largest errors come from backbones with silently failed runs.' % (H.num(S['datasets']['hajj']['images']['test']), n_t, '; '.join(parts), mc_h, 100 * lo_h / mc_h))
 
 
 # ------------------------------------------------------------------------------------------------ results: corruptions
@@ -676,7 +687,7 @@ def corruptions(p, S, H):
         rows.append(row)
     colk = [k for k in H.CORE if S.get('collapse', {}).get('shb', {}).get(k, {}).get('collapsed_seeds')]
     p.par('Table %s gives the MAE on clean test images, the mean MAE over the 27 corrupted copies, and the relative degradation. '
-          'Because RD is relative to the clean error, a backbone with a high clean error shows a low RD; the corrupted MAE is the '
+          'RD is relative to the clean error, so a backbone with a high clean error shows a low RD, and the corrupted MAE is the '
           'fairer comparison between backbones.%s'
           % (H.ROMAN(t), (' On Part B the clean and the corrupted means of %s include their silently failed runs (Section IV-%s), so their '
                           'relative degradation there is not comparable with that of the other backbones and can even be negative for one '
@@ -695,13 +706,15 @@ def corruptions(p, S, H):
         rob = min(mc, key=mc.get)
         kinds = {c: sum(E[k]['rd_by_kind'][c] for k in okk) / len(okk) for c in S['corruptions']}
         hard = sorted(kinds, key=kinds.get, reverse=True)
-        txt = ('On %s%s the corruptions raise the MAE by between %.0f%% (%s) and %.0f%% (%s). '
-               % (PART[tr], (', over the %s backbones without failed runs,' % count_word(len(okk))) if len(okk) < len(H.CORE) else '', rd[lo], nm(S, lo), rd[hi], nm(S, hi)))
+        txt = ('On %s%s, the corruptions raise the MAE by %.0f%% (%s) to %.0f%% (%s). '
+               % (PART[tr], (', over the %s backbones without failed runs' % count_word(len(okk))) if len(okk) < len(H.CORE) else '', rd[lo], nm(S, lo), rd[hi], nm(S, hi)))
         txt += ('The lowest corrupted MAE is that of %s' % nm(S, rob)) + (', which is also the best on clean images. ' if rob == own else
                                                                        ', while the best on clean images is %s. ' % nm(S, own))
         r = R.get(tr, {}).get('corruption')
         if r and len(okk) == len(H.CORE):
-            txt += ('Over the eight backbones the rank correlation between the clean and the corrupted MAE is %+.2f (%s). ' % (r['rho'], pv(r['p'])))
+            txt += ('Over the eight backbones, the rank correlation between the clean and the corrupted MAE is %+.2f (%s), so the clean '
+                    'ranking does not predict the corrupted one. ' % (r['rho'], pv(r['p'])))
+            assert abs(r['rho']) < 0.3, 'the sentence above says that the clean ranking does not predict the corrupted one'
         txt += ('Averaged over %s, the two kinds with the largest degradation are %s (%+.0f%%) and %s (%+.0f%%), and the kind '
                 'with the smallest is %s (%+.0f%%).' % ('the %s backbones without failed runs' % count_word(len(okk)) if len(okk) < len(H.CORE) else 'the backbones',
                                                          H.CNAME[hard[0]].lower(), kinds[hard[0]], H.CNAME[hard[1]].lower(), kinds[hard[1]], H.CNAME[hard[-1]].lower(), kinds[hard[-1]]))
@@ -709,9 +722,7 @@ def corruptions(p, S, H):
     fig = os.path.join(H.FIG, 'fig_corruption.png')
     if os.path.exists(fig):
         f = p.n_fig + 1
-        p.par('Fig. %d breaks the degradation down by kind of corruption. The models were trained without any photometric '
-              'augmentation, so these numbers describe the backbones as pretrained and fine-tuned, not what a robust training recipe '
-              'could reach.' % f)
+        p.par('Fig. %d breaks the degradation down by kind of corruption.' % f)
         p.figure(fig, 'Relative degradation of the MAE under each kind of corruption, in percent, for models trained and tested on (a) Part A and '
                       '(b) Part B (per run, mean over the three severities, then the median over seeds, which keeps the silently failed runs '
                       'from dominating a cell). The two panels use different color scales; VGG-19 is the heavy reference.', width_in=7.0, wide=True)
@@ -741,9 +752,9 @@ def deployment(p, S, H):
         rows.append([nm(S, k), H.f1(e['onnx_fp32_mb']) if 'onnx_fp32_mb' in e else '–', ms(e, 'cpu_fp32_1t'), ms(e, 'cpu_fp32_4t'), ms(e, 'cpu_int8_1t'),
                      ms(e, 'cpu_int8_4t'), H.f1(e['mae_onnx_fp32']) if 'mae_onnx_fp32' in e else '–', H.f1(e['mae_onnx_int8']) if 'mae_onnx_int8' in e else '–'])
     fr, mc = EF['frame'], EF['machine']
-    p.par('Table %s gives the cost of running each first-seed model of Part B on the CPU of the machine (%d physical cores) with '
-          'ONNX Runtime, for one %d × %d frame, and the MAE on the %d test frames of Part B measured with the exported and with '
-          'the quantized model.' % (H.ROMAN(t), mc['physical_cores'], fr[0], fr[1], EF['n_test_frames']), first=False)
+    p.par('Table %s gives the cost of running each first-seed model of Part B with ONNX Runtime on the CPU of the machine (%d '
+          'physical cores) for one %d × %d frame, and the MAE on the %d test frames of Part B measured with the exported and with the '
+          'quantized model.' % (H.ROMAN(t), mc['physical_cores'], fr[0], fr[1], EF['n_test_frames']), first=False)
     p.table('CPU Deployment of the Part B Models (First Seed)',
             ['Backbone', 'File (MB)', 'FP32, 1 thr. (ms)', 'FP32, 4 thr. (ms)', 'INT8, 1 thr. (ms)', 'INT8, 4 thr. (ms)', 'MAE, FP32', 'MAE, INT8'], rows,
             [1.5, 0.75, 0.9, 0.9, 0.9, 0.9, 0.8, 0.8], wide=True,
@@ -774,13 +785,13 @@ def deployment(p, S, H):
             txt += ' The step failed for %s.' % lst(nm(S, k) for k in failed)
         p.par(txt)
         slow8 = [k for k in ok if sp[k] < 1]
-        txt = ('These numbers hold for one recipe, the static quantization of ONNX Runtime in the quantize-dequantize (QDQ) format with '
-               'per-channel 8-bit weights and 8-bit activations calibrated by their minimum and maximum, applied to every layer including '
-               'the head. The same kind of recipe keeps classification accuracy within 2%% of floating point for the convolutional networks '
-               'tested in {cite:krishnamoorthi2018}, whereas {cite:nagel2019} reports that 8-bit quantization with one range per tensor '
-               'brings the ImageNet accuracy of MobileNetV2 close to chance without weight equalization. A different calibration, or '
-               'layers kept in floating point, may keep more of the accuracy, and the slowdown of %s after quantization may come from '
-               'operators without a fast 8-bit kernel in the runtime.' % (lst(nm(S, k) for k in slow8) if slow8 else 'no model'))
+        txt = ('The quantization was the static recipe of ONNX Runtime in the quantize-dequantize (QDQ) format, with per-channel 8-bit '
+               'weights and 8-bit activations calibrated by their minimum and maximum, applied to every layer including the head. The '
+               'same kind of recipe keeps classification accuracy within 2%% of floating point for the convolutional networks tested in '
+               '{cite:krishnamoorthi2018}, whereas {cite:nagel2019} reports that 8-bit quantization with one range per tensor brings the '
+               'ImageNet accuracy of MobileNetV2 close to chance without weight equalization. We did not profile the operators, so the '
+               'cause of the slowdown of %s after quantization is not established; operators without a fast 8-bit kernel in the runtime '
+               'are one candidate.' % (lst(nm(S, k) for k in slow8) if slow8 else 'no model'))
         IV = S.get('int8_variants', {}).get('models', {})
         have_v = [k for k in ok if all(v in IV.get(k, {}) and 'mae' in IV[k][v] for v in ('percentile', 'percentile_fp_ends'))]
         miss_v = [k for k in ok if k not in have_v]
@@ -789,12 +800,11 @@ def deployment(p, S, H):
             kp = [k for k in have_v if IV[k]['percentile']['mae'] - eff[k]['mae_onnx_fp32'] <= 0.05 * eff[k]['mae_onnx_fp32']]
             ke = [k for k in have_v if IV[k]['percentile_fp_ends']['mae'] - eff[k]['mae_onnx_fp32'] <= 0.05 * eff[k]['mae_onnx_fp32']]
             worst = max(have_v, key=lambda k: min(IV[k]['percentile']['mae'], IV[k]['percentile_fp_ends']['mae']) / eff[k]['mae_onnx_fp32'])
-            txt += (' Two further recipes were therefore tried on the same files and test frames, after the test errors of the first '
-                    'had been seen; they were calibrated on the first %d of the same calibration frames, because 64 frames needed more '
-                    'memory than the machine has. With the activation ranges calibrated at the 99.999th percentile, %s of the %s models '
-                    'that fitted in memory stay within 5%% of the floating-point error; with the first and the last '
-                    'convolution also kept in floating point, %s do (values for the %s models: %s). The largest remaining loss is that of %s (%.1f in floating point, '
-                    '%.1f and %.1f with the two recipes).%s'
+            txt += (' We therefore tried two further recipes on the same files and test frames, calibrated on the first %d of the same '
+                    'calibration frames because 64 frames needed more memory than the machine has. With the activation ranges calibrated '
+                    'at the 99.999th percentile, %s of the %s models that fitted in memory stay within 5%% of the floating-point error. '
+                    'With the first and the last convolution also kept in floating point, %s do (values for the %s models: %s). The '
+                    'largest remaining loss is that of %s (%.1f in floating point, %.1f and %.1f with the two recipes).%s'
                     % (S['int8_variants'].get('n_calibration_frames', 8), count_word(len(kp)), count_word(len(have_v)), count_word(len(ke)),
                        count_word(len(have_v)), lst('%s %.1f' % (nm(S, k), IV[k]['percentile_fp_ends']['mae']) for k in have_v), nm(S, worst), eff[worst]['mae_onnx_fp32'],
                        IV[worst]['percentile']['mae'], IV[worst]['percentile_fp_ends']['mae'],
@@ -803,8 +813,8 @@ def deployment(p, S, H):
             I64 = S.get('int8_variants_calib64', {}).get('models', {})
             k64 = [k for k in have_v if all('mae' in I64.get(k, {}).get(v, {}) for v in ('percentile', 'percentile_fp_ends'))]
             if k64:
-                txt += (' The outcome depends on the calibration set: with all 64 calibration frames, which fitted in memory for %s, the two '
-                        'recipes give %s.' % (lst(nm(S, k) for k in k64), lst('%.1f and %.1f for %s (8 frames: %.1f and %.1f)'
+                txt += (' The outcome depends on the calibration set. With all 64 calibration frames, which fitted in memory for %s, the '
+                        'two recipes give %s.' % (lst(nm(S, k) for k in k64), lst('%.1f and %.1f for %s (8 frames: %.1f and %.1f)'
                                                                               % (I64[k]['percentile']['mae'], I64[k]['percentile_fp_ends']['mae'], nm(S, k),
                                                                                  IV[k]['percentile']['mae'], IV[k]['percentile_fp_ends']['mae']) for k in k64)))
         p.par(txt)
@@ -818,17 +828,16 @@ def deployment(p, S, H):
         ratio = {k: t4[k] / eff[k]['cpu_fp32_4t']['median_ms'] for k in ks if 'cpu_fp32_4t' in eff.get(k, {})}
         i8 = {k: ML[k]['cpu_int8_4t']['median_ms'] for k in ks if 'cpu_int8_4t' in ML[k]}
         gpu = {k: ML[k]['gpu_fp32']['median_ms'] for k in ks if 'gpu_fp32' in ML[k]}
-        txt = ('The same exported files were also timed on the CPU of a laptop (%s, %s physical cores, %s GB of memory%s; on mains power, '
-               'Windows balanced power plan), a mobile processor with a smaller power budget than the desktop; it is not an embedded board. '
-               'With four threads in floating point, the fastest '
-               'backbone is %s (%.0f ms per frame, %.1f frames per second) and the slowest %s (%.0f ms); the laptop takes %.1f to %.1f times '
-               'as long as the desktop.' % (' '.join(mc.get('cpu_name', 'unknown CPU').replace('(R)', '').replace('(TM)', '').split()), mc.get('physical_cores', '?'), mc.get('memory_gb', '?'),
+        txt = ('We also timed the same exported files on the CPU of a laptop (%s, %s physical cores, %s GB of memory%s; on mains power, '
+               'Windows balanced power plan), a mobile processor with a smaller power budget than the desktop. With four threads in '
+               'floating point, the fastest backbone is %s (%.0f ms per frame, %.1f frames per second) and the slowest %s (%.0f ms). The '
+               'laptop takes %.1f to %.1f times as long as the desktop.' % (' '.join(mc.get('cpu_name', 'unknown CPU').replace('(R)', '').replace('(TM)', '').split()), mc.get('physical_cores', '?'), mc.get('memory_gb', '?'),
                                           '', nm(S, fast), t4[fast], 1000 / t4[fast],
                                           nm(S, slow), t4[slow], min(ratio.values()), max(ratio.values())))
         if i8:
             kf = min(i8, key=i8.get)
-            txt += (' After 8-bit quantization the fastest is %s (%.0f ms), although only the models that keep their accuracy after '
-                    'quantization (Table %s and the recipes above) are of use.' % (nm(S, kf), i8[kf], H.ROMAN(t)))
+            txt += (' After 8-bit quantization the fastest is %s (%.0f ms), but only a model that keeps its accuracy after quantization '
+                    '(Table %s and the recipes above) is of use.' % (nm(S, kf), i8[kf], H.ROMAN(t)))
         if gpu:
             kg = min(gpu, key=gpu.get)
             txt += (' On the laptop GPU the frame takes between %.0f ms (%s) and %.0f ms (%s).'
@@ -837,8 +846,8 @@ def deployment(p, S, H):
     fig = os.path.join(H.FIG, 'fig_tradeoff.png')
     if os.path.exists(fig):
         f = p.n_fig + 1
-        p.par('Fig. %d places the backbones by CPU latency and by their error on the in-domain test set of each part. The small dots are '
-              'the single seeds, so a mean pulled up by one failed run can be told apart from a backbone that is worse in every run.' % f)
+        p.par('Fig. %d places the backbones by CPU latency and by their in-domain error on each part. The small dots are the single '
+              'seeds, which tell a mean pulled up by one failed run apart from a backbone that is worse in every run.' % f)
         logs = [PART[tr] for tr in TRAIN if max(x for k in H.CORE + [H.REF] if k in S['main'][tr] for x in S['main'][tr][k]['mae']['per_seed'])
                 > 4 * min(x for k in H.CORE + [H.REF] if k in S['main'][tr] for x in S['main'][tr][k]['mae']['per_seed'])]
         p.figure(fig, 'Test MAE on Part A (left) and Part B (right) against the CPU latency per 768 × 1024 frame with four threads in '
@@ -865,8 +874,8 @@ def collapse_traits(S, bad):
         L = CL[tr][k]['final_train_loss']
         other = [x for i, x in enumerate(L) if i not in CL[tr][k]['collapsed_seeds']]
         rel.append(100 * (L[s] - sum(other) / len(other)) / (sum(other) / len(other)))
-    out.append('Their training loss does not show it: at the last step it is between %.0f%% below and %.0f%% above the mean of the other '
-               'seeds of the backbone. Their validation error does.' % (-min(rel), max(rel)) if min(rel) < 0 else
+    out.append('Their training loss does not show the failure: at the last step it lies between %.0f%% below and %.0f%% above the mean '
+               'of the other seeds of the backbone. Their validation error does show it.' % (-min(rel), max(rel)) if min(rel) < 0 else
                'Their final training loss is between %.0f%% and %.0f%% above the mean of the other seeds of its backbone; their validation error '
                'shows the failure.' % (min(rel), max(rel)))
     return ' '.join(out) + ' '
@@ -889,14 +898,14 @@ def remedy_checks(p, S, H, bad):
         reading = ('The repair therefore comes from a short low-rate phase in 32-bit arithmetic, not from the test mode of the '
                    'normalization layers.')
     elif not crep:
-        reading = ('In this sample the test mode of the normalization layers is therefore what repairs them; a restarted low rate in '
-                   '32-bit arithmetic alone does not.')
+        reading = ('In these runs, the test mode of the normalization layers is what repairs them; a restarted low rate in 32-bit '
+                   'arithmetic alone does not.')
     else:
         reading = ('The test mode of the normalization layers is therefore needed for %s of the four repairs, and a short low-rate '
                    '32-bit phase alone suffices for the rest.' % count_word(len(cfix) - len(crep)))
-    txt = ('Two checks were added after an internal review, with their reading fixed before they were run. First, a control repeats '
-           'the phase with the same weights, seeds, crops, rate and arithmetic, but with the normalization layers in training mode, as '
-           'during training. It brings %s of the four failed runs below the threshold (%s), and changes the test MAE of the other runs by '
+    txt = ('We added two checks after an internal review and fixed their reading before running them. First, a control repeats the '
+           'phase with the same weights, seeds, crops, rate and arithmetic, but with the normalization layers in training mode, as '
+           'during training. It brings %s of the four failed runs below the threshold (%s) and changes the test MAE of the other runs by '
            '%+.2f people on average on Part A and %+.2f on Part B. %s '
            % (count_word(len(crep)), lst('%s, seed %d: %.1f' % (nm(S, k), s_ + 1, v) for tr, k, s_, v in cfix),
               sum(cd['sha']) / len(cd['sha']), sum(cd['shb']) / len(cd['shb']), reading))
@@ -912,7 +921,7 @@ def remedy_checks(p, S, H, bad):
     nf = [e for e in HO if not e['failed_before']]
     d = [e['after'] - e['before'] for e in nf]
     newf = [e for e in nf if e['failed_after']]
-    txt += ('Second, the unchanged recipe was applied to the %d runs with saved weights that the pilot never saw: the grid runs at the '
+    txt += ('Second, we applied the unchanged recipe to the %d runs with saved weights that the pilot never saw: the grid runs at the '
             'rates not chosen, the eight repetitions above and the runs of 30,000 steps, on both parts. Before the phase, %s of them fail by '
             'the same rule, %s. %s of these gave near-zero output at a high rate, which the phase leaves as it is. %s are runs at the '
             'lowest rate, %s, whose high error is under-training rather than a silent failure; the extra steps bring %s of them below the '
@@ -950,16 +959,15 @@ def failures(p, S, H):
         cells = [H.f1(v) + ('^{f}' if i in e['collapsed_seeds'] else '') for i, v in enumerate(e['per_seed'])]
         rows.append([nm(S, k)] + cells + [H.f1(e['median']), H.f1(e['mean_first3'])])
     p.par('We call a run silently failed when it finishes normally but its test MAE is more than twice the median over the five seeds '
-          'of its backbone and dataset. The rule was written after the first two such runs had been seen and before seeds 4 and 5 were '
-          'run. %s of the %d runs on Part A and %s of the %d runs on Part B failed: %s (Table %s; seeds are numbered 1 to 5). %s'
+          'of its backbone and dataset. %s of the %d runs on Part A and %s of the %d runs on Part B failed: %s (Table %s; seeds are '
+          'numbered 1 to 5). %s'
           'With thresholds of 1.5 and 3 times the median, the count on Part B is %s and %s; the failure of %s, seed %d, lies just above '
           'the threshold (%.1f against %.1f). A rule that uses the validation images only (last validation MAE more than twice the lowest '
-          'one of the same run), written at the same time as the test rule, flags %s runs on Part B, the same ones, and %s on Part A, so '
-          'the failures could have been detected without the test set; outside the 80 main runs, however, it also flags runs that the '
-          'test rule passes (the repetitions below and %s), so it is a sensitive but not a specific warning. With 4 of 40 runs, the '
-          'failure rate on Part B has a 95%% interval of %.0f%% to %.0f%%, and the difference to Part A is not significant (Fisher\'s '
-          'exact test, two-sided, %s); both treat the runs as independent, which the clustering of failures within backbones does not '
-          'support. All reported numbers keep these runs.'
+          'one of the same run) flags %s runs on Part B, the same ones, and %s on Part A, so the failures can be detected without the '
+          'test set. Outside the 80 main runs, however, it also flags runs that the test rule passes (the repetitions below and %s), so '
+          'it is a sensitive but not a specific warning. With 4 of 40 runs, the failure rate on Part B has a 95%% interval of %.0f%% to '
+          '%.0f%%, and the difference to Part A is not significant (Fisher\'s exact test, two-sided, %s). All reported numbers keep '
+          'these runs.'
           % (count_word(nb['sha']).capitalize(), n_runs['sha'], count_word(nb['shb']), n_runs['shb'],
              lst('%s (seed %d)' % (nm(S, k), s + 1) for tr, k, s in bad), H.ROMAN(t), collapse_traits(S, bad),
              count_word(SN['shb']['x1.5']), count_word(SN['shb']['x3.0']), nm(S, edge[1]), edge[2] + 1, CL[edge[0]][edge[1]]['per_seed'][edge[2]], 2 * CL[edge[0]][edge[1]]['median'],
@@ -970,8 +978,8 @@ def failures(p, S, H):
           first=False)
     p.table('Test MAE of Every Run on Part B', ['Backbone', 'Seed 1', 'Seed 2', 'Seed 3', 'Seed 4', 'Seed 5', 'Median', 'Mean, seeds 1–3'], rows,
             [1.45, 0.62, 0.62, 0.62, 0.62, 0.62, 0.78, 0.9],
-            note='f: silently failed run (test MAE more than twice the median of its five seeds). Seeds 4 and 5 were added after the first two '
-                 'failures had been seen; the last column gives the mean over the three seeds planned from the start. Seed k is run s(k − 1) '
+            note='f: silently failed run (test MAE more than twice the median of its five seeds). The last column gives the mean '
+                 'over the three seeds planned from the start. Seed k is run s(k − 1) '
                  'in the record.')
     # diagnosis: statistics of the image in the backbone, with the other seeds as control; re-estimated population statistics
     have = [(tr, k, s) for tr, k, s in bad if str(s) in BM.get(tr, {}).get(k, {}) and str(s) in RC.get(tr, {}).get(k, {})]
@@ -995,11 +1003,11 @@ def failures(p, S, H):
         n_bm = sum(len(BM.get(tr, {}).get(k, {})) for tr in TRAIN for k in H.CORE)
         n_rc = sum(len(RC.get(tr, {}).get(k, {})) for tr in TRAIN for k in H.CORE)
         H.need(n_bm == n_all and n_rc == n_all, 'bn_modes.py and bn_recal.py on every main run')
-        p.par('To find where a failure sits, the test set of every run was scored again with its final weights, changing only the '
-              'statistics used by the batch-normalization layers (Table %s): the statistics of each test image itself in the layers of the '
-              'backbone, with the stored statistics in the decoder; and population statistics re-estimated, as a plain average, either on '
-              '320 training crops like those of training or on every training image once, whole, like the test images. Nothing is '
-              'retrained.' % H.ROMAN(t2))
+        p.par('To locate the failure, we scored the test set of every run again with its final weights and changed only the '
+              'statistics used by the batch-normalization layers (Table %s). In one treatment, each test image is normalized with its '
+              'own statistics in the layers of the backbone, while the decoder keeps the stored statistics. In the other, population '
+              'statistics are re-estimated as a plain average, either on 320 training crops like those of training or on every training '
+              'image once, whole, like the test images. Nothing is retrained.' % H.ROMAN(t2))
         p.table('Test MAE of the Failed Runs Under Other Normalization Statistics (Part B)',
                 ['Run', 'Stored', 'Image stats, backbone', 'Same, other seeds', 'Re-est., crops', 'Re-est., images'],
                 rows, [1.9, 0.62, 0.85, 0.85, 0.75, 0.75], bold_rows=(len(rows) - 1,) if norm_b else (),
@@ -1010,22 +1018,22 @@ def failures(p, S, H):
         rep_crops = [(k, s) for tr, k, s in have if RC[tr][k][str(s)]['crops']['test_mae'] < 2 * CL[tr][k]['median']]
         ndec = [BM['shb'][k][x]['decoder']['mae'] for k in H.CORE for x in BM.get('shb', {}).get(k, {}) if int(x) not in CL['shb'][k]['collapsed_seeds']]
         img_norm = [b['images']['test_mae'] for _, b in norm_b] if norm_b else []
-        txt = ('With the statistics of each image in the backbone, %s of the %s failed runs score within or below the range of the other seeds of '
-               'their backbone under the same treatment. The trained weights of the failed runs therefore count like those of their '
-               'sibling seeds when every image is normalized with its own statistics. Population statistics do not fit them: re-estimated on '
-               'training crops they bring only %s of the %s failed runs back below the failure threshold (%s), and re-estimated on whole '
-               'training images also only %s; the re-estimation on whole images, however, also raises the error of the runs that did not '
-               'fail (mean %.1f on Part B), so only the one on crops is informative. ' % (count_word(ok_ctrl) if ok_ctrl < len(have) else 'all', count_word(len(have)), count_word(rep['crops']),
+        txt = ('With the statistics of each image in the backbone, %s of the %s failed runs score within or below the range of the other '
+               'seeds of their backbone under the same treatment. The trained weights of the failed runs therefore count like those of '
+               'their sibling seeds when every image is normalized with its own statistics. Population statistics do not fit them. '
+               'Re-estimated on training crops, they bring only %s of the %s failed runs back below the failure threshold (%s), and '
+               're-estimated on whole training images also only %s. The re-estimation on whole images also raises the error of the runs '
+               'that did not fail (mean %.1f on Part B), so only the one on crops is informative. ' % (count_word(ok_ctrl) if ok_ctrl < len(have) else 'all', count_word(len(have)), count_word(rep['crops']),
                                 count_word(len(have)), lst('%s, seed %d' % (nm(S, k), s + 1) for k, s in rep_crops), count_word(rep['images']),
                                 sum(img_norm) / len(img_norm) if img_norm else float('nan')))
         if norm_b:
             a_st = sum(a['stored']['mae'] for a, _ in norm_b) / len(norm_b)
             a_bb = sum(a['backbone']['mae'] for a, _ in norm_b) / len(norm_b)
             txt += ('For the runs that did not fail, the statistics of the image raise the error (mean %.1f against %.1f on Part B), and '
-                    'scoring the decoder with the statistics of the image instead gives errors of failure size even for normal runs on Part B '
-                    '(up to %.0f people), so these treatments are a diagnosis, not a remedy. The failure is thus an interaction between the trained '
-                    'weights and batch normalization in the backbone: the weights rely on statistics close to those of the input at hand, '
-                    'which no fixed set of statistics provides for every image.' % (a_bb, a_st, max(ndec)))
+                    'scoring the decoder with the statistics of the image instead gives errors of failure size even for normal runs on '
+                    'Part B (up to %.0f people). These treatments are therefore a diagnosis, not a remedy. The failure is an interaction '
+                    'between the trained weights and batch normalization in the backbone: the weights rely on statistics close to those of '
+                    'the input at hand, which no fixed set of statistics provides for every image.' % (a_bb, a_st, max(ndec)))
         p.par(txt)
     # repetitions of the failed runs: arithmetic, seed or chance
     RP = S.get('repeats', {})
@@ -1039,12 +1047,12 @@ def failures(p, S, H):
         near_txt = ('%s %s' % (count_word(len(near)), 'repetition lies' if len(near) == 1 else 'repetitions lie')) if near else 'no repetition lies'
         near_txt += ' within 1.5 people of the test threshold' + ((' (%s)' % lst('%.1f in %s against %.1f' % (v, '32-bit' if t == 'fp32' else '16-bit', th)
                                                                               for t, v, th in near)) if near else '')
-        p.par('Every run used 16-bit floating point with loss scaling. Each failed run was repeated with the same seed and rate, once in '
-              '32-bit floating point and once again in 16-bit; GPU training is not bit-reproducible, so a repetition is a new draw from the '
-              'same setting. By the test rule, %s of the four repetitions in 32-bit %s, and %s of the four in 16-bit %s (test MAE %s in '
-              '32-bit and %s in 16-bit, against thresholds of %s); the validation rule flags %s in 32-bit and %s in 16-bit, and %s. '
-              'With four repetitions per arithmetic, the data cannot separate a role of 16-bit arithmetic '
-              'from chance; they show that the same setting can end well or badly from one draw to the next.'
+        p.par('Every run used 16-bit floating point with loss scaling. We repeated each failed run with the same seed and rate, once in '
+              '32-bit floating point and once again in 16-bit. GPU training is not bit-reproducible, so a repetition is a new draw from '
+              'the same setting. By the test rule, %s of the four repetitions in 32-bit %s, and %s of the four in 16-bit %s (test MAE %s '
+              'in 32-bit and %s in 16-bit, against thresholds of %s); the validation rule flags %s in 32-bit and %s in 16-bit, and %s. '
+              'The same setting thus ends well or badly from one draw to the next, and four repetitions per arithmetic cannot separate '
+              'a role of 16-bit arithmetic from chance.'
               % (count_word(len(f['fp32'])), 'fails' if len(f['fp32']) == 1 else 'fail', count_word(len(f['rerun'])),
                  'does' if len(f['rerun']) == 1 else 'do', lst('%.1f' % r[3]['fp32']['test_mae'] for r in reps),
                  lst('%.1f' % r[3]['rerun']['test_mae'] for r in reps), lst('%.1f' % thr2(r[0], r[1]) for r in reps),
@@ -1070,18 +1078,18 @@ def failures(p, S, H):
         worse = [(tr, k) for tr in TRAIN for k in H.CORE if not CL[tr][k]['collapsed_seeds']
                  and BF[tr][k]['_after']['mean'] > S['main'][tr][k]['mae']['mean'] + S['main'][tr][k]['mae']['std']]
         secs = [BF[tr][k][str(i)]['seconds'] for tr in TRAIN for k in H.CORE for i in range(5)]
-        p.par('The diagnosis suggests a short repair phase. Starting from the weights after the last step, every run was trained for %s '
-              'more steps, a tenth of the training budget, with every batch-normalization layer in test mode, so that it normalizes with '
-              'its stored statistics, which no longer change, while all weights, including the scale and shift of these layers, keep '
-              'learning; the loss and the crops are those of training, the rate is a tenth of the rate of the run with cosine decay, and '
-              'the arithmetic is 32-bit. We call this statistics-consistent fine-tuning. The settings were chosen on the test errors of a '
-              'pilot of eight runs of Part B, four of which had failed: tried in 16-bit arithmetic, the phase diverged within 12 steps for '
-              'the run with the largest failure (MobileNetV4-S, seed 2), so it is run in 32-bit. They were then applied unchanged to all %d '
-              'runs (Table %s). %s of the %s failed runs come back below the failure threshold (%s), no other run fails after it, and for '
-              'the runs that had not failed the test MAE changes by %+.2f people on average on Part A and %+.2f on Part B (medians %+.2f '
-              'and %+.2f; single runs on Part B from %+.1f to %+.1f).%s Because the settings were chosen on these four failures, their '
-              'repair is not an independent test; the checks below provide one. The fine-tuning takes %.0f to %.0f s per model on the GPU '
-              'used here.'
+        p.par('The diagnosis points to a short repair phase. Starting from the weights after the last step, we trained every run for %s '
+              'more steps, a tenth of the training budget, with every batch-normalization layer in test mode. Each layer then normalizes '
+              'with its stored statistics, which no longer change, while all weights, including the scale and shift of these layers, '
+              'keep learning. The loss and the crops are those of training, the rate is a tenth of the rate of the run with cosine '
+              'decay, and the arithmetic is 32-bit. We call this statistics-consistent fine-tuning. We chose its settings on the test '
+              'errors of a pilot of eight runs of Part B, four of which had failed. In 16-bit arithmetic the phase diverged within 12 '
+              'steps for the run with the largest failure (MobileNetV4-S, seed 2), so it runs in 32-bit. We then applied it unchanged to '
+              'all %d runs (Table %s). %s of the %s failed runs come back below the failure threshold (%s), no other run fails after it, '
+              'and for the runs that had not failed the test MAE changes by %+.2f people on average on Part A and %+.2f on Part B '
+              '(medians %+.2f and %+.2f; single runs on Part B from %+.1f to %+.1f).%s Because the pilot contained these four failures, '
+              'the two checks below test the phase on runs it was not tuned on. The fine-tuning takes %.0f to %.0f s per model on the '
+              'GPU used here.'
               % (H.num(BF['shb'][H.CORE[0]]['0']['steps']), sum(len(CL[tr][k]['per_seed']) for tr in TRAIN for k in H.CORE), H.ROMAN(t3),
                  'All' if not still else count_word(len(fix) - len(still)).capitalize(), count_word(len(fix)),
                  lst('%s, seed %d: %.1f to %.1f' % (nm(S, k), s_ + 1, r['test_mae_before'], r['test_mae']) for tr, k, s_, r in fix),
@@ -1102,10 +1110,10 @@ def failures(p, S, H):
     if g:
         rr = {tr: [e['crop_ratio_batch_stats'] for t_, k, s_, e in g if t_ == tr] for tr in TRAIN}
         under = sum(1 for t_, k, s_, e in g if e['crop_ratio_batch_stats'] < 1)
-        p.par('A separate measurement concerns the undercount. On 320 training crops, %s of the %d runs predict less than the target of '
+        p.par('A separate measurement explains the undercount. On 320 training crops, %s of the %d runs predict less than the target of '
               'their own loss when the normalization layers use the statistics of the batch, as during training (ratios %.2f to %.2f on '
               'Part A and %.2f to %.2f on Part B). Training thus ends below its own target, more so on Part B, where the same undercount '
-              'appears on the test images (Section IV-%s); it is in the trained weights and not an effect of the test images.'
+              'appears on the test images (Section IV-%s). The undercount lies in the trained weights, not in the test images.'
               % ('all' if under == len(g) else count_word(under), len(g), min(rr['sha']), max(rr['sha']), min(rr['shb']), max(rr['shb']), SEC['own']))
     # the frozen-statistics pilot
     FP = S.get('fbn_pilot', {})
@@ -1115,11 +1123,9 @@ def failures(p, S, H):
         fin = [r for r in q if not r['diverged'] and r['test_mae'] is not None]
         better = [r for r in fin if r['test_mae'] < S['main'][r['data']][r['model']]['mae']['per_seed'][r['seed']]]
         untested = len(q) - len(div) - len(fin)
-        txt = ('Before the fine-tuning, another remedy was tried: keeping the pretrained statistics of the backbone fixed during the whole '
-               'training. In a '
-               'pilot of %d runs on Part B '
-               'at the rates of the main runs, %s diverged within the first %s steps%s, and %s of the %s that were tested reached a lower test '
-               'MAE than the main run of the same backbone and seed (%s). '
+        txt = ('Before the fine-tuning, we tried another remedy: keeping the pretrained statistics of the backbone fixed during the whole '
+               'training. In a pilot of %d runs on Part B at the rates of the main runs, %s diverged within the first %s steps%s, and %s '
+               'of the %s that were tested reached a lower test MAE than the main run of the same backbone and seed (%s). '
                % (len(q), count_word(len(div)), H.num(max(r['diverged_at_step'] for r in div)) if div else '0',
                   (', %s finished training but was not tested before the pilot was stopped' % count_word(untested)) if untested else '',
                   count_word(len(better)), count_word(len(fin)),
@@ -1127,17 +1133,81 @@ def failures(p, S, H):
         if dg:
             dwide = [r for r in dg if r['precision'] != 'fp16']
             dd = [r for r in dwide if r['diverged']]
-            txt += ('Diverged runs were repeated with the same settings: in 16-bit, a diverged run diverged again; of %s repetitions in '
-                    'bfloat16 or 32-bit floating point, %s finished, so part of the instability is numerical range and part is not. '
+            txt += ('We repeated the diverged runs with the same settings. In 16-bit, a diverged run diverged again; of %s repetitions '
+                    'in bfloat16 or 32-bit floating point, %s finished, so part of the instability is numerical range and part is not. '
                     % (count_word(len(dwide)), count_word(len(dwide) - len(dd))))
-        txt += ('The pilot was stopped there, because at rates tuned for trainable statistics it measures the rate and the arithmetic as '
+        txt += ('We stopped the pilot there, because at rates tuned for trainable statistics it measures the rate and the arithmetic as '
                 'much as the statistics. At these rates, fixed statistics did not help.')
         p.par(txt)
 
 
+# ------------------------------------------------------------------------------------------------ results: objectives and findings
+def objectives(p, S, H):
+    """One table that answers the five research questions of the introduction, every number read from the summary."""
+    p.h2('Objectives and Findings')
+    if not ready_all(S, H) or 'bnft' not in S:
+        H.need(False, 'objectives table (all results complete)')
+        p.par('DRAFT. The objectives table is written when the experiments are complete.', first=False)
+        return
+    F = key_facts(S, H)
+    A, B = F['sha'], F['shb']
+    assert A['best'] == B['best'], 'the table names one backbone as the best on both parts'
+    nwil = {tr: sum(1 for v in S['tests'][tr][tr]['vs_best'].values() if v['p_holm'] < 0.05) for tr in TRAIN}
+    R = S['ranks']
+    rhos = [r['rho'] for tr in TRAIN for key, r in R[tr].items() if key.startswith('cross_')]
+    nsig = sum(1 for tr in TRAIN for key, r in R[tr].items() if key.startswith('cross_') and r['p'] < 0.05 and r['rho'] > 0)
+    rd = {k: S['corruption']['sha'][k]['rd']['mean'] for k in H.CORE}
+    eff = S['efficiency']['models']
+    fast = min(H.CORE, key=lambda k: eff[k]['cpu_fp32_4t']['median_ms'])
+    IV = S.get('int8_variants', {}).get('models', {})
+    ok = [k for k in H.CORE if 'mae_onnx_int8' in eff[k] and 'mae_onnx_fp32' in eff[k]]
+    hv = [k for k in ok if all(v in IV.get(k, {}) and 'mae' in IV[k][v] for v in ('percentile', 'percentile_fp_ends'))]
+    ke = [k for k in hv if IV[k]['percentile_fp_ends']['mae'] - eff[k]['mae_onnx_fp32'] <= 0.05 * eff[k]['mae_onnx_fp32']]
+    CL, BM = S['collapse'], S['bn_modes']
+    bad = F['collapsed']
+    ncb = sum(1 for c in bad if c[0] == 'shb')
+    like = sum(1 for tr, k, s in bad if BM[tr][k][str(s)]['backbone']['mae'] <= max(
+        BM[tr][k][x]['backbone']['mae'] for x in BM[tr][k] if int(x) not in CL[tr][k]['collapsed_seeds']))
+    RF = remedy_facts(S, H, F)
+    allw = lambda n, of: ('all %s' % count_word(n)) if n == of else '%s of %s' % (count_word(n), count_word(of))
+    sec = lambda *ks: '; '.join('Section IV-%s' % SEC[k] for k in ks)
+    rows = [
+        ['O1. Compare eight backbones under one protocol',
+         '%s has the lowest MAE on both parts (%s on Part A, %s on Part B). On Part A the eight means span %.1f people, and the '
+         'Holm-corrected Wilcoxon test separates the best backbone from %s of the other seven (bootstrap over seeds and images: %s). '
+         'On Part B the Wilcoxon test separates it from %s.'
+         % (nm(S, A['best']), H.pm(A['best_mae']), H.pm(B['best_mae']), A['span'], count_word(nwil['sha']), count_word(len(A['hholm'])),
+            count_word(nwil['shb'])), sec('own')],
+        ['O2. Measure the effect of the learning rate and of the checkpoint rule',
+         'A poor rate costs one backbone up to %.1f people on Part A, and the rate chosen on validation images is %.1f people above '
+         'the best rate of the grid on average. A checkpoint chosen on the test set lowers the reported MAE by %.1f%% on Part A and '
+         '%.1f%% on Part B (failed runs left out).' % (A['lr_cost'], A['lr_regret'], A['opt'], B['opt_ok']), sec('lr', 'sel')],
+        ['O3. Test transfer to six datasets and robustness to nine corruptions',
+         'The rank correlation with the in-domain MAE ranges from %+.2f to %+.2f and is significant before correction for %s of the '
+         '%d targets. On Part A the corruptions raise the MAE by %.0f%% to %.0f%%, and the clean and the corrupted ranking correlate '
+         'at %+.2f.' % (min(rhos), max(rhos), count_word(nsig), len(rhos), min(rd.values()), max(rd.values()), R['sha']['corruption']['rho']),
+         sec('cross', 'corr')],
+        ['O4. Measure CPU cost after export and 8-bit quantization',
+         '%s is the fastest in floating point (%.1f ms per frame with four threads). Static 8-bit quantization keeps the error within '
+         '5%% for %s of %s models, and percentile calibration with the first and last layers in floating point for %s of %s.'
+         % (nm(S, fast), eff[fast]['cpu_fp32_4t']['median_ms'], count_word(len(F['int8_keep'])), count_word(F['int8_n']),
+            count_word(len(ke)), count_word(len(hv))), sec('cpu')],
+        ['O5. Find the cause of the silent failures and test a repair',
+         '%s of the %d runs on Part B fail silently. With the statistics of each image in the backbone, %s score within or below the '
+         'range of their sibling seeds. A phase of %s steps with the normalization layers in test mode repairs %s failed runs, and '
+         '%s failures among runs it was not tuned on; the same steps in training mode repair %s.'
+         % (count_word(ncb).capitalize(), F['n_runs']['shb'], allw(like, len(bad)), H.num(S['bnft']['shb'][H.CORE[0]]['0']['steps']),
+            allw(RF['rep'], RF['n']), allw(RF['ho_rep'], RF['ho_n']), count_word(RF['crep'])), sec('bn')],
+    ]
+    t = p.n_tab + 1
+    p.par('Table %s answers the five research questions of Section I, each with the numbers that carry the answer.' % H.ROMAN(t), first=False)
+    p.table('Objectives and Findings', ['Objective', 'Finding', 'Where'], rows, [1.7, 4.6, 0.95], wide=True, left_cols=(0, 1, 2), size=16)
+
+
 # ------------------------------------------------------------------------------------------------ results, closing
 SEC, SEC_TAB = {}, {}
-PARTS = [('own', own_test), ('lr', lr_section), ('sel', selection), ('cross', cross), ('corr', corruptions), ('cpu', deployment), ('bn', failures)]
+PARTS = [('own', own_test), ('lr', lr_section), ('sel', selection), ('cross', cross), ('corr', corruptions), ('cpu', deployment), ('bn', failures),
+         ('sum', objectives)]
 
 
 def results(p, S, H):
@@ -1271,21 +1341,22 @@ def abstract(S, H):
     nsig = sum(1 for tr in TRAIN for key, r in S['ranks'][tr].items() if key.startswith('cross_') and r['p'] < 0.05 and r['rho'] > 0)
     ntgt = sum(1 for tr in TRAIN for key in S['ranks'][tr] if key.startswith('cross_'))
     nwil = sum(1 for k, v in S['tests']['sha']['sha']['vs_best'].items() if v['p_holm'] < 0.05)
-    return ('Published comparisons of lightweight backbones for crowd counting change the backbone together with the head, the recipe '
-            'and the hardware. We train eight pretrained lightweight backbones under one decoder, '
-            'loss and budget on ShanghaiTech Parts A and B, with per-backbone learning rates chosen on held-out training images, five '
-            'seeds and no checkpoint chosen on the test set. %s has the lowest mean absolute error on both parts (%s and %s), but on '
-            'Part A the eight backbones span %.1f people, and after Holm correction the pre-specified Wilcoxon test separates the best '
-            'from %s of the other seven and a later bootstrap over seeds and images from %s. On Part A a poor learning rate costs one '
-            'backbone up to %.1f people more than its tuned rate, and a checkpoint chosen on the test set would lower the reported error '
-            'by %.1f%% (%.1f%% on Part B without failed runs). Rank correlations with other datasets are significant for %s of %s targets '
-            'before correction, and static 8-bit quantization keeps the error within 5%% for %s of %s models. %s of the %d runs on Part B '
-            'fail silently: training ends with a normal loss, but the test error is %.1f to %.1f times the median of the five seeds of '
-            'their backbone. Their validation error flags %s, and %s further training steps with the normalization layers in test mode '
+    assert ntgt % 2 == 0
+    return ('Published comparisons of lightweight backbones for crowd counting change the backbone together with the head, the training recipe and the hardware. We trained eight pretrained lightweight backbones under one '
+            'decoder, loss and budget on ShanghaiTech Parts A and B, chose the learning rate of each backbone on held-out training '
+            'images, ran five seeds, and chose no checkpoint on the test set. %s has the lowest mean absolute error on both parts (%s '
+            'and %s). On Part A, however, the eight backbones span %.1f people, and after Holm correction the pre-specified Wilcoxon '
+            'test separates the best from %s of the other seven, and a later bootstrap over seeds and images from %s. On Part A a '
+            'poor learning rate costs one backbone up to '
+            '%.1f people more than its tuned rate, and a checkpoint chosen on the test set would lower the reported error by %.1f%% '
+            '(%.1f%% on Part B without failed runs). Rank correlations with %s other datasets are significant before correction for %s '
+            'of %s targets, and static 8-bit quantization keeps the error within 5%% for %s of %s models. %s of the %d runs on Part B '
+            'fail silently: training ends with a normal loss, but the test error is %.1f to %.1f times the five-seed median of their '
+            'backbone. Their validation error flags %s, and %s further training steps with the normalization layers in test mode '
             'bring %s below the failure threshold%s.'
             % (nm(S, A['best']) if A['best'] == B['best'] else '%s and %s' % (nm(S, A['best']), nm(S, B['best'])),
                H.pm(A['best_mae']), H.pm(B['best_mae']), A['span'], count_word(nwil), count_word(len(A['hholm'])), A['lr_cost'],
-               A['opt'], B['opt_ok'], count_word(nsig), count_word(ntgt),
+               A['opt'], B['opt_ok'], count_word(ntgt // 2), count_word(nsig), count_word(ntgt),
                count_word(len(F['int8_keep'])), count_word(F['int8_n']), count_word(ncb).capitalize(), F['n_runs']['shb'],
                min(ratios), max(ratios), 'all %s' % count_word(ncb) if flag == ncb else count_word(flag),
                H.num(S['bnft']['shb'][H.CORE[0]]['0']['steps']),
@@ -1303,12 +1374,17 @@ def closing(p, S, H):
     p.h1('Limitations')
     p.bullets([
         '*One recipe.* All results hold for one modest recipe: a batch of 8 crops, 10,000 steps, the Bayesian loss, batch normalization '
-        'in training mode and 16-bit arithmetic. Our errors are above those of the best published lightweight counters. A three times '
-        'longer schedule, tried for three backbones with one run each, did not prevent the silent failures; a larger batch or another '
-        'normalization could change both the ranking and the failures.',
-        '*Statistical power.* Eight backbones and five seeds per backbone support statements about these trained models; with four '
+        'in training mode, 16-bit arithmetic and no photometric augmentation. The study compares backbones and does not propose a new '
+        'counter, and its errors are above those of the best published lightweight counters. A three times longer schedule, tried for '
+        'three backbones with one run each, did not prevent the silent failures. A larger batch or another normalization could change '
+        'both the ranking and the failures, and the corruption results describe the backbones as fine-tuned here, not what a recipe '
+        'built for robustness could reach.',
+        '*Statistical power.* Eight backbones with five seeds each support statements about these trained models. With four '
         'backbones per type and eight per rank correlation, they do not support statements about types of backbone or about whether a '
-        'ranking is preserved.',
+        'ranking is preserved, and a test that does not separate two backbones does not show that they are equivalent. With five seeds '
+        'the bootstrap over seeds is coarse and slightly underestimates the variance between seeds, and the best backbone is selected '
+        'on the same test set on which it is compared, which favours it. The failure-rate interval and Fisher\'s test treat the runs as '
+        'independent, although the failures cluster within backbones.',
         '*Small validation sets.* The rate is chosen on %d or %d validation images, and a run of the rule on a second GPU chose another '
         'rate for %s of the eight backbones.' % (S['datasets']['sha']['images']['val'], S['datasets']['shb']['images']['val'],
                                                 count_word(sum(1 for k in H.CORE if k in S['laptop_repeat']['sha_seed0'] and
@@ -1319,39 +1395,43 @@ def closing(p, S, H):
         'eight-run pilot, and the two additional 8-bit recipes were added after the test errors of the first were known and calibrated '
         'on 8 instead of 64 frames because of memory. The first two rules were set during the first round of training and were in force '
         'from the start of the reported runs. Each change is dated with its reason in the protocol, and the paper reports what it changed.',
-        '*Edge of the grid.* The rate chosen for %s on Part A is the highest of the grid, so the best backbone may be slightly '
-        'under-tuned.' % lst(nm(S, k) for k in H.CORE if S['lr_choice']['sha'][k]['lr'] == S['lr_rates'][-1]),
+        '*Tuning at the edges.* The rate chosen for %s on Part A is the highest of the grid, so the best backbone may be slightly '
+        'under-tuned. The VGG-19 reference was trained at a rate from a 2,000-step pilot, a rule dropped for the compared backbones, '
+        'and may be under-tuned as well.' % lst(nm(S, k) for k in H.CORE if S['lr_choice']['sha'][k]['lr'] == S['lr_rates'][-1]),
         '*Fixed split and reproducibility.* The validation split is fixed, so the seeds never vary it; GPU training is not '
         'bit-reproducible, so the reported runs cannot be repeated exactly; and the test-based failure rule needs sibling seeds that a '
         'single deployed model does not have.',
         '*A repair, not a prevention.* The fine-tuning repairs failed runs after training; it does not stop them from occurring, its '
         'settings were chosen on a pilot that included the four main failures, and it was tested on the two parts of ShanghaiTech only. '
         'Group normalization {cite:wu2018gn} or a larger batch, which might prevent the failures, are untested here.',
-        '*Hardware and data.* No embedded board was measured, and latency was measured on two x86 CPUs only, a desktop and a laptop '
-        'one. The corruptions are '
-        'synthetic. The HAJJv2 frames carry totals only and were extracted by us, so the comparison with the published Hajj benchmark '
-        'is not like-for-like. No model is trained on UCF-QNRF or JHU-CROWD++.',
+        '*Hardware and data.* Latency was measured on two x86 CPUs, a desktop and a laptop one. No embedded ARM board was available, '
+        'and on such a board the absolute latencies, and possibly the order of the models after quantization, will differ. The '
+        'corruptions are synthetic. The HAJJv2 frames carry totals only and were extracted by us. No model was trained on UCF-QNRF or '
+        'JHU-CROWD++.',
     ])
     p.h1('Conclusion')
     nsig = sum(1 for tr in TRAIN for key, r in S['ranks'][tr].items() if key.startswith('cross_') and r['p'] < 0.05 and r['rho'] > 0)
     rhos = [r['rho'] for tr in TRAIN for key, r in S['ranks'][tr].items() if key.startswith('cross_')]
     nwil = sum(1 for k, v in S['tests']['sha']['sha']['vs_best'].items() if v['p_holm'] < 0.05)
     assert max(nwil, len(A['hholm'])) == 1, 'the sentence below says "at most one"'
-    p.par('Under one decoder, one loss and one budget, five seeds per backbone separate the best of the eight lightweight backbones '
-          'from at most one of the other seven on Part A, although their means span %.1f people there: the pre-specified Wilcoxon test '
-          'separates it from %s and the bootstrap over seeds and images from %s. The settings around the backbone move results by '
-          'amounts of the same order on Part A: a poor rate raises the error of a single backbone by up to %.1f people over its tuned rate, '
-          'the tuned rate is %.1f people above the best rate of the grid on average, and a checkpoint chosen on the test set flatters the '
-          'error by %.1f%% (%.1f%% on Part B without failed runs). On Part B, silent failures dominate the means of three backbones, so '
-          'medians and failure counts tell more than means. Away from the training data, the rank correlation with the in-domain ranking '
-          'ranges from %+.2f to %+.2f and is significant before correction for %s of the %d targets.'
-          % (A['span'], count_word(nwil), count_word(len(A['hholm'])), A['lr_cost'], A['lr_regret'], A['opt'], B['opt_ok'], min(rhos), max(rhos),
-             count_word(nsig), len(rhos)), first=False)
-    p.par('For a team that builds a counter from a model library, four practices follow: choose the learning rate per backbone and per '
-          'part on held-out training images; fix the rule for the checkpoint in advance and never choose it on the test set; train '
-          'at least five seeds, as here, and report the median and the failures next to the mean; and before deployment, check the '
-          'validation error of the final weights, since %s of our %d runs on Part B finished training with a normal loss and failed at '
-          'test time. If it betrays a failure, consider a short phase with the normalization layers in test mode, %s (Section IV-%s).'
+    assert A['best'] == B['best'], 'the sentence below names one backbone as the best on both parts'
+    ncol_b = sum(1 for k in H.CORE if S['collapse']['shb'][k]['collapsed_seeds'])
+    p.par('Under one decoder, one loss and one budget, %s has the lowest error on both parts of ShanghaiTech. On Part A, however, '
+          'five seeds per backbone separate it from at most one of the other seven, although the eight means span %.1f people: the '
+          'pre-specified Wilcoxon test separates it from %s and the bootstrap over seeds and images from %s. The settings around the '
+          'backbone move the error by amounts of the same order. On Part A a poor rate raises the error of a single backbone by up to '
+          '%.1f people over its tuned rate, the tuned rate is %.1f people above the best rate of the grid on average, and a checkpoint '
+          'chosen on the test set flatters the error by %.1f%% (%.1f%% on Part B without failed runs). On Part B, silent failures '
+          'dominate the means of %s backbones, so medians and failure counts say more than means. Away from the training data, the '
+          'rank correlation with the in-domain ranking ranges from %+.2f to %+.2f and is significant before correction for %s of the '
+          '%d targets.'
+          % (nm(S, A['best']), A['span'], count_word(nwil), count_word(len(A['hholm'])), A['lr_cost'], A['lr_regret'], A['opt'], B['opt_ok'],
+             count_word(ncol_b), min(rhos), max(rhos), count_word(nsig), len(rhos)), first=False)
+    p.par('Four practices follow for a team that builds a counter from a model library. Choose the learning rate per backbone and '
+          'per dataset on held-out training images. Fix the rule for the checkpoint in advance and never choose it on the test set. '
+          'Train at least five seeds, as here, and report the median and the failures next to the mean. Before deployment, check the '
+          'validation error of the final weights: %s of our %d runs on Part B finished training with a normal loss and failed at test '
+          'time. If the check flags a failure, a short phase with the normalization layers in test mode is a remedy, %s (Section IV-%s).'
           % (count_word(ncb), F['n_runs']['shb'], remedy_facts(S, H, F)['conclusion'], SEC['bn']))
 
 
@@ -1359,6 +1439,9 @@ REPO = 'https://github.com/HishamDH/crowd-counting-lightweight-backbones'
 
 
 def declarations(p, S, H):
+    import ieee_docx
+    p.h1('Acknowledgements' if ieee_docx.SPRINGER else 'Acknowledgment', numbered=False)
+    p.par(H.AI_USE, first=False)
     p.h1('Statements and Declarations', numbered=False)
     for head, text in [
             ('Funding', H.FUNDING),

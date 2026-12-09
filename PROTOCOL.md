@@ -529,3 +529,38 @@ code) read the complete paper. Their main points and what is done about them (no
   `check_animation_v2.py`: 30 clicks, 0 mismatches in both decks); speech in short simple sentences planned at 90 words a
   minute (742 words, about 8:15), with the Arabic under each passage and a pronunciation table of hard words
   (`SPEECH_EN_AR.md`); motion previews `ANIMATION_PREVIEW_EN/AR.mp4`. The first, static deck stays in the working folder.
+- *2026-12-05: repository made public* at the researcher's instruction ("انشره كما هو"): history left as it is, so the commits
+  carry his Gmail address (his choice after being told). URL: https://github.com/HishamDH/crowd-counting-lightweight-backbones
+- *2026-12-07: live demo for the course instructor* (`5_DEMO_FOR_DOCTOR`, researcher's request). A local web page served by
+  `app/server.py` (standard library + PyTorch/timm, 127.0.0.1 only) runs the trained weights: live counting with the
+  density map, all nine networks on one image, the paper's corruptions, the four failed runs in five versions (as trained,
+  per-image statistics in the backbone, repaired, training-mode control, healthy sibling), every result table, and the
+  recomputation of any reported error from the stored predictions. Checked in the browser: a live count equals the stored
+  prediction of the study (MobileNetV2, Part A, test_IMG_81: 451.62); MobileNetV4-S seed 2 recomputed MAE 490.2560 =
+  reported. Bundle (559 MB) built by `tools/make_bundle.py`; ShanghaiTech images only.
+- *2026-12-07: demo in Arabic and packaged for Abdullah.* The page has an English / Arabic button (right-to-left layout,
+  every text written in both languages); INSTALL_FIRST.cmd makes a private CPU environment on a new computer;
+  `Crowd_Counting_Lab_Demo.zip` (516 MB, 212 files) was extracted to another folder and run from there (failure demo on the
+  CPU: 18,690 as trained, 43.0 repaired, 40.2 healthy sibling), then the test copy was removed.
+- *2026-12-07: public link to the demo (researcher's request; download approved in the chat).* cloudflared 2026.12.0 from the
+  official Cloudflare release (Authenticode signature valid, "Cloudflare, Inc.") in `5_DEMO_FOR_DOCTOR/tunnel`;
+  `SHARE_LINK.cmd` -> `tools/share.py` starts the server (127.0.0.1 only) and a quick tunnel and prints the
+  trycloudflare.com link (new at every start). Server hardened for outside use: POST bodies over 15 MB refused, only the
+  API paths accept POST, nosniff header, larger accept queue, 260-px thumbnails. Checked through the public link: a live
+  count (451.62 = stored), all 27 thumbnails in parallel, the Arabic page on a phone-sized screen, the failure demo.
+- *2026-12-09: text revision for the course instructor (no result changed).* Promised to Dr. Tawfeeq Alsanoosy and made in
+  the builders only (`build_paper.py`, `sections_results.py`, `sections_fixed.py`, `make_submission_docs.py`; copies of the
+  previous versions in `paper/_backup_before_restyle_2026_12_09`). (1) The introduction has a Problem Statement and
+  Research Objectives O1-O5, each with a research question RQ1-RQ5. (2) Section 2.6 has a summary table of 11 reviewed
+  studies; every cell comes from a stored source (abstracts, full-text evidence, survey notes), listed per row in a comment
+  in `sections_fixed.py`; where no source states a fact the cell says what the paper does report. (3) Section 4.8 has an
+  Objectives and Findings table whose numbers are read from the summary like every other number. (4) The whole text was
+  restyled: active voice and past tense for what was done, each limitation stated once in Section 5 (the caveats on VGG-19
+  tuning, ARM boards, the coarse bootstrap and the selection of the best backbone, the independence assumption of the
+  failure-rate tests and the missing photometric augmentation moved there) or scoped in the sentence of its claim.
+  (5) Methods subsection "Use of AI Tools" removed; the use of Claude (Anthropic) is stated once, in the Acknowledgements
+  (IEEE: Acknowledgment) and on the title page, from one constant `AI_USE` in `build_paper.py`. Two new asserts guard
+  wording (corrupted-ranking sentence: |rho| < 0.3; one best backbone on both parts in the conclusion and the table).
+  check_claims.py fetched a newer version of ZIP (arXiv 2506.19955) that no longer contains the five-seed experiment and
+  reports three seeds for an ablation; the sentence was changed to "repeated runs for part of its experiments only", true
+  for both versions. verify_results.py: all checks passed. Pages: Springer 27 (was 25), IEEE 21 (was 20).

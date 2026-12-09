@@ -1441,7 +1441,7 @@ REPO = 'https://github.com/HishamDH/crowd-counting-lightweight-backbones'
 def declarations(p, S, H):
     import ieee_docx
     p.h1('Acknowledgements' if ieee_docx.SPRINGER else 'Acknowledgment', numbered=False)
-    p.par(H.AI_USE, first=False)
+    p.par(H.THANKS + ' ' + H.AI_USE, first=False)
     p.h1('Statements and Declarations', numbered=False)
     for head, text in [
             ('Funding', H.FUNDING),

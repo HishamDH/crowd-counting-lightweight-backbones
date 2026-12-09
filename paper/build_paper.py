@@ -36,10 +36,11 @@ CONTRIBUTIONS = ('Both authors contributed equally to the conception and design 
                  'writing of the manuscript. Both authors read and approved the final manuscript.')
 # Statement on the use of AI tools, in the end matter only (authors' wording of 2026-12-09, modeled on the acknowledgments of
 # J. Cybersecur. Priv. 2026, 6, 208). It names every kind of help the assistant gave, not language editing alone.
-AI_USE = ('During the preparation of this work, the authors used Claude (Anthropic) as a supervised research-support tool. It assisted '
-          'with software engineering, the analysis scripts, analytical checks, and drafting and language editing of the manuscript. The '
-          'authors reviewed and edited the output, approved the protocol and every change to it, and take full responsibility for the '
-          'content of this article.')
+THANKS = 'We thank Allah for the strength and perseverance to complete this work.'
+AI_USE = ('During the preparation of this manuscript and the reported experiments, the authors used Claude (Anthropic) as a supervised research-support tool. It assisted with '
+          'software engineering, analytical checks, drafting and language editing, and logging of study decisions. The authors '
+          'reviewed and edited the output, approved the experimental design, interpretation and final decisions, and take full '
+          'responsibility for the content of this publication.')
 CORE = ['mnv2', 'mnv3', 'effb0', 'mnv4', 'mvit_xs', 'mvit_s', 'evit_b1', 'fastvit']
 REF = 'vgg19'
 CITE = {'mnv2': 'mnv2', 'mnv3': 'mnv3', 'effb0': 'effnet', 'mnv4': 'mnv4', 'mvit_xs': 'mobilevit', 'mvit_s': 'mobilevit', 'evit_b1': 'efficientvit',

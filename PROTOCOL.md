@@ -564,3 +564,5 @@ code) read the complete paper. Their main points and what is done about them (no
   check_claims.py fetched a newer version of ZIP (arXiv 2506.19955) that no longer contains the five-seed experiment and
   reports three seeds for an ablation; the sentence was changed to "repeated runs for part of its experiments only", true
   for both versions. verify_results.py: all checks passed. Pages: Springer 27 (was 25), IEEE 21 (was 20).
+
+- 2026-12-09 20:25: text only. The AI-use statement now sits inside the Acknowledgements paragraph, worded like the authors' published JCP article (a thanks sentence, the tool, what it assisted with, and the authors' responsibility). No result changed.

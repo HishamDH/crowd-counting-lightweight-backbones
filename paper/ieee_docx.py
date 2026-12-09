@@ -124,6 +124,7 @@ class Paper:
         self.refs = refs
         self.order = []
         self.n_h1 = self.n_h2 = self.n_fig = self.n_tab = self.n_eq = 0
+        self.n_appx, self.appx = 0, []          # appendix tables: numbered A1, A2, ... and set at the end of the paper
         self.words = 0
 
     # ------------------------------------------------------------ helpers
@@ -292,17 +293,36 @@ class Paper:
             self.end_wide()
         return self.n_fig
 
-    def table(self, caption, header, rows, widths, width=None, size=16, left_cols=(0,), bold_rows=(), wide=False, note=None):
+    def next_appx(self, k=0):
+        """Label of the appendix table that the next call with appendix=True (plus k) will get, for citing it before it is set."""
+        return 'A%d' % (self.n_appx + 1 + k)
+
+    def table(self, caption, header, rows, widths, width=None, size=16, left_cols=(0,), bold_rows=(), wide=False, note=None, appendix=False):
+        if appendix:             # detail tables go to Appendix A; the body cites them by label and flush_appendix() sets them
+            self.n_appx += 1
+            label = 'A%d' % self.n_appx
+            self.appx.append((label, (caption, header, rows, widths), dict(width=width, size=size, left_cols=left_cols,
+                                                                           bold_rows=bold_rows, wide=wide, note=note)))
+            return label
         self.n_tab += 1
+        return self._table('%d' % self.n_tab, ROMAN[self.n_tab], caption, header, rows, widths, width, size, left_cols, bold_rows, wide, note)
+
+    def flush_appendix(self):
+        for label, a, kw in self.appx:
+            self._table(label, label, *a, **kw)
+        n, self.appx = len(self.appx), []
+        return n
+
+    def _table(self, num, num_ieee, caption, header, rows, widths, width=None, size=16, left_cols=(0,), bold_rows=(), wide=False, note=None):
         if wide:
             self.begin_wide()
         width = width or (TEXT_W if wide else COL_W)
         if SPRINGER:
             width = TEXT_W
             self.P('<w:pPr><w:keepNext/><w:spacing w:before="200" w:after="60"/><w:jc w:val="left"/></w:pPr>%s%s'
-                   % (self.runs('Table %d ' % self.n_tab, size=18, bold=True), self.runs(caption, size=18)))
+                   % (self.runs('Table %s ' % num, size=18, bold=True), self.runs(caption, size=18)))
         else:
-            self.P('<w:pPr><w:keepNext/><w:spacing w:before="140" w:after="0"/><w:jc w:val="center"/></w:pPr>%s' % self.runs('TABLE %s' % ROMAN[self.n_tab], size=16))
+            self.P('<w:pPr><w:keepNext/><w:spacing w:before="140" w:after="0"/><w:jc w:val="center"/></w:pPr>%s' % self.runs('TABLE %s' % num_ieee, size=16))
             self.P('<w:pPr><w:keepNext/><w:spacing w:before="0" w:after="60"/><w:jc w:val="center"/></w:pPr>%s' % self.runs(caption, size=16, smallcaps=True))
         tot = float(sum(widths))
         ws = [int(round(w * width / tot)) for w in widths]
@@ -340,7 +360,7 @@ class Paper:
             self.P('<w:pPr><w:spacing w:after="0" w:line="140" w:lineRule="exact"/></w:pPr>')
         if wide:
             self.end_wide()
-        return self.n_tab
+        return num
 
     def equation(self, omml):
         self.n_eq += 1

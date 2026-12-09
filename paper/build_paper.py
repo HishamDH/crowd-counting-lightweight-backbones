@@ -59,7 +59,7 @@ GPU_MEMORY_GB = {'NVIDIA GeForce RTX 5080': 16, 'NVIDIA GeForce RTX 2050': 4}
 def ROMAN(n):
     """Table number as the layout prints it (Roman for the IEEE layout, Arabic for the Springer manuscript)."""
     import ieee_docx
-    return ieee_docx.ROMAN[n]
+    return n if isinstance(n, str) else ieee_docx.ROMAN[n]          # appendix tables carry their label ("A1")
 
 
 def f1(x):
@@ -386,19 +386,26 @@ def method(p, S):
           'lowest test MAE over the checkpoints, which is what a selection on the test set would have reported.')
 
 
-# Section letters of the results (fixed by the order of sections_results.PARTS) and the number of the appendix table, which
-# the methods cite before they exist; main() checks both after the build.
+# Section letters of the results (fixed by the order of sections_results.PARTS) and the label of the reproducibility table,
+# which the methods cite first; it is reserved as A1 before the body is written, and main() checks both after the build.
 SEC_LR, SEC_CPU, SEC_BN = 'B', 'F', 'G'
-T_APPX = 18
+T_APPX = 'A1'
 
 
 def appendix(p, S):
-    """Reproducibility details asked for in review round 3 (2026-12-04): versions, identifiers, seeds, loss constants,
-    corruption parameters and the latency protocol, all as in the code and the protocol."""
-    assert p.n_tab + 1 == T_APPX, 'appendix table number %d, cited as %d' % (p.n_tab + 1, T_APPX)
-    p.h1('Appendix A: Reproducibility Details', numbered=False)
+    """Appendix A: the reproducibility details asked for in review round 3 (2026-12-04) and the detail tables that the results
+    cite by label (learning-rate grids, every run on Part B, the failed runs under other statistics), moved out of the body on
+    2026-12-09 so that the body keeps the tables a reader needs to follow the argument."""
+    detail = [(lab, a[0]) for lab, a, kw in p.appx[1:]]       # p.appx[0] is the reserved A1
+    p.h1('Appendix A: Detailed Results and Reproducibility', numbered=False)
+    caps = [c for _, c in detail]
+    assert len(caps) == 4 and caps[0].startswith('Test MAE on Part A at Each Learning Rate') and caps[1].startswith('Test MAE on Part B at Each')             and caps[2] == 'Test MAE of Every Run on Part B' and caps[3].startswith('Test MAE of the Failed Runs'), caps
+    L = [lab for lab, _ in detail]
     p.par('Table %s lists what is needed to repeat the study beyond the description in Section III. The code, the protocol and the '
-          'per-image predictions hold the same information in executable form (Statements and Declarations).' % ROMAN(T_APPX), first=False)
+          'per-image predictions hold the same information in executable form (Statements and Declarations). Tables %s and %s give '
+          'the test MAE of every backbone at each of the six learning rates on Part A and Part B (Section IV-%s), Table %s the test '
+          'MAE of every run on Part B, and Table %s the test MAE of the failed runs under other normalization statistics (Section '
+          'IV-%s).' % (T_APPX, L[0], L[1], SEC_LR, L[2], L[3], SEC_BN), first=False)
     M = S['models']
     rows = [
         ['Software', 'Python 3.14.3; PyTorch 2.14.1 with CUDA 13.0; torchvision 0.29.1; timm 1.0.31; ONNX 1.22.0; ONNX Runtime 1.31.1; '
@@ -421,7 +428,11 @@ def appendix(p, S):
         ['8-bit model', 'ONNX Runtime static quantization, QDQ format, per-channel signed 8-bit weights, unsigned 8-bit activations, '
                         'min-max calibration on 64 training frames of Part B (8 frames for the percentile recipes of Section IV-%s)' % SEC_CPU],
     ]
-    p.table('Reproducibility Details', ['Item', 'Setting'], rows, [1.3, 5.6], wide=True, left_cols=(0, 1))
+    assert p.appx and p.appx[0][0] == T_APPX and p.appx[0][2].get('reserved'), 'the reproducibility table must be the reserved ' + T_APPX
+    lab, a, kw = p.appx[0]
+    kw.pop('reserved')
+    p.appx[0] = (lab, ('Reproducibility Details', ['Item', 'Setting'], rows, [1.3, 5.6]), dict(kw, wide=True, left_cols=(0, 1)))
+    p.flush_appendix()
 
 
 # =============================================================================== main
@@ -438,6 +449,8 @@ def main():
                                    'Reproducibility') if ieee_docx.SPRINGER else
                'Crowd counting, lightweight neural networks, batch normalization, domain shift, quantization, reproducibility.')
     n_abs = p.words
+    p.appx.append((T_APPX, None, {'reserved': True}))      # the reproducibility table is A1; its rows are filled in appendix()
+    p.n_appx = 1
     XR.introduction(p, S, H)
     XF.related_work(p)
     method(p, S)

@@ -113,6 +113,12 @@ def introduction(p, S, H):
         '*A record that can be checked.* The protocol was written before the first run, its later changes are dated with their '
         'reasons, and a script that shares no code with the analysis recomputes the reported numbers from the stored predictions.',
     ])
+    p.par('The remainder of this paper is organized as follows. Section II reviews related work on density-map counting, '
+          'lightweight counters, generalization and evaluation practice, and summarizes the reviewed studies in a table. Section III '
+          'describes the datasets, the counting model, the eight backbones, the training setup, the metrics and the testing strategy. '
+          'Section IV reports and discusses the results in the order of the research questions and ends with a table that answers '
+          'each of them. Section V states the limitations of the study, and Section VI concludes. Appendix A gives the detailed result '
+          'tables and the settings needed to repeat the study.')
 
 
 # ------------------------------------------------------------------------------------------------ results: in-domain test set
@@ -343,11 +349,11 @@ def lr_section(p, S, H):
     if not done:
         p.par('DRAFT. The learning-rate grids are not complete.', first=False)
         return
-    first_tab = p.n_tab + 1
+    labs = [p.next_appx(i) for i in range(len(done))]          # the grids are detail tables of Appendix A
     p.par('We chose the rate of each backbone on validation images, from full-length runs with the first seed at six rates. The '
           'test predictions of these runs were stored and took no part in the choice; %s them. Each entry is one run, so the tables '
           'show the size of the effect rather than a ranking of the rates.'
-          % ('Tables %s and %s report' % (H.ROMAN(first_tab), H.ROMAN(first_tab + 1)) if len(done) == 2 else 'Table %s reports' % H.ROMAN(first_tab)),
+          % ('Tables %s and %s in Appendix A report' % tuple(labs) if len(done) == 2 else 'Table %s in Appendix A reports' % labs[0]),
           first=False)
     facts = {}
     for tr in done:
@@ -381,7 +387,8 @@ def lr_section(p, S, H):
         p.table('Test MAE on %s at Each Learning Rate (First Seed)' % PART[tr], ['Backbone'] + [H.lr_txt(r) for r in rates], rows,
                 [1.55] + [0.72] * len(rates),
                 note='Bold: the rate chosen on the validation images. †: lowest test MAE of the backbone. div.: the loss diverged.'
-                     + (' z: near-zero output (mean predicted count below 5% of the mean annotated count).' if f['collapsed'] else ''))
+                     + (' z: near-zero output (mean predicted count below 5% of the mean annotated count).' if f['collapsed'] else ''),
+                appendix=True)
     fa, fb = facts.get('sha'), facts.get('shb')
     if fa and fb:
         KF = key_facts(S, H)
@@ -409,7 +416,7 @@ def lr_section(p, S, H):
     if 'sha' in done:
         sc = [CH['sha'][k]['short_check_pick'] == CH['sha'][k]['lr'] for k in H.CORE]
         p.par('We tried two shortcuts first and dropped both. A check of 2,000 steps per rate on Part A agreed with the full-length '
-              'choice for %s of the eight backbones.%s' % (count_word(sum(sc)), transfer_text(S, H, G, CH, first_tab + 1) if 'shb' in done else ''))
+              'choice for %s of the eight backbones.%s' % (count_word(sum(sc)), transfer_text(S, H, G, CH, labs) if 'shb' in done else ''))
     LR = S.get('laptop_repeat', {}).get('sha_seed0', {})
     if len(LR) >= len(H.CORE):
         ks = [k for k in H.CORE if k in LR]
@@ -431,7 +438,7 @@ def lr_section(p, S, H):
         H.need(False, 'comparison with the laptop repetition')
 
 
-def transfer_text(S, H, G, CH, tab_b):
+def transfer_text(S, H, G, CH, labs):
     """What the rates chosen on Part A give on Part B (first seed), from the Part B grid of this machine."""
     worse, rest = [], []
     for k in H.CORE:
@@ -449,7 +456,7 @@ def transfer_text(S, H, G, CH, tab_b):
     if worse:
         txt += ('; it is worse for %s' % lst('%s (%s against %.1f)' % (nm(S, k), 'diverged' if a['diverged'] else '%.1f' % a['test_mae'], b['test_mae'])
                                              for k, a, b in worse))
-    txt += ' (Tables %s and %s).' % (H.ROMAN(tab_b - 1), H.ROMAN(tab_b))
+    txt += ' (Tables %s and %s).' % tuple(labs)
     return txt
 
 
@@ -519,10 +526,34 @@ def selection(p, S, H):
     fig = os.path.join(H.FIG, 'fig_trace.png')
     if os.path.exists(fig):
         f = p.n_fig + 1
-        p.par('Fig. %d shows the validation and the test curve of one run.' % f)
+        p.par(trace_text(H, f))
         p.figure(fig, 'Validation MAE (dashed) and test MAE (solid) at the 20 recorded steps of one run (MobileNetV2, Part A, first seed).')
     else:
         H.need(False, 'figure fig_trace.png')
+
+
+def trace_text(H, f):
+    """Reading of Fig. 3 from the files the figure is drawn from (run.json and trace_test.npz of MobileNetV2, Part A, first seed)."""
+    import json
+    import numpy as np
+    d = os.path.join(H.RES, 'sha', 'mnv2', 's0')
+    info, z = json.load(open(os.path.join(d, 'run.json'))), np.load(os.path.join(d, 'trace_test.npz'))
+    test = np.abs(z['pred'] - z['gt'][None]).mean(axis=1)
+    val = np.array([h['val_mae'] for h in info['history']])
+    st = [int(x) for x in z['steps']]
+    assert len(st) == len(val) == 20
+    iv, it, half = int(np.argmin(val)), int(np.argmin(test)), len(st) // 2
+    settle = next(i for i in range(len(st)) if test[i:].max() < 80)       # first step after which the test curve stays below 80 people
+    assert iv < half <= it, 'the text says the lowest validation point is in the first half and the lowest test point in the second'
+    return ('Fig. %d shows how this happens in one run (MobileNetV2 on Part A, first seed). The x-axis is the training step and the '
+            'y-axis the MAE in people, on the %d validation images (dashed) and the %d test images (solid). The test MAE starts at %.1f '
+            'people at step %s, peaks at %.1f at step %s, and stays below 80 from step %s on. In the second half of the run the test MAE '
+            'moves between %.1f and %.1f, while the validation MAE has a standard deviation of %.1f people. The lowest validation MAE, '
+            '%.1f, falls at step %s, where the test MAE is %.1f. The last step, which we report, gives %.1f, and the lowest test MAE of the '
+            'run, %.1f at step %s, is what a choice on the test set would report. On this run, a choice on the validation images would '
+            'thus have reported a higher error than the last step.'
+            % (f, info['n_val'], len(z['gt']), test[0], H.num(st[0]), test.max(), H.num(st[int(np.argmax(test))]), H.num(st[settle]),
+               test[half:].min(), test[half:].max(), val[half:].std(ddof=1), val[iv], H.num(st[iv]), test[iv], test[-1], test[it], H.num(st[it])))
 
 
 # ------------------------------------------------------------------------------------------------ results: other datasets
@@ -722,12 +753,39 @@ def corruptions(p, S, H):
     fig = os.path.join(H.FIG, 'fig_corruption.png')
     if os.path.exists(fig):
         f = p.n_fig + 1
-        p.par('Fig. %d breaks the degradation down by kind of corruption.' % f)
+        p.par(heat_text(S, H, f))
         p.figure(fig, 'Relative degradation of the MAE under each kind of corruption, in percent, for models trained and tested on (a) Part A and '
                       '(b) Part B (per run, mean over the three severities, then the median over seeds, which keeps the silently failed runs '
                       'from dominating a cell). The two panels use different color scales; VGG-19 is the heavy reference.', width_in=7.0, wide=True)
     else:
         H.need(False, 'figure fig_corruption.png')
+
+
+def heat_text(S, H, f):
+    """Reading of Fig. 4 from the cells it shows (rd_by_kind_median: per run the mean over the three severities, median over seeds)."""
+    C = S['corruption']
+    kinds = list(S['corruptions'])
+    cell = {tr: {k: C[tr][k]['rd_by_kind_median'] for k in H.CORE + [H.REF]} for tr in TRAIN}
+    col = {tr: {c: sum(cell[tr][k][c] for k in H.CORE) / len(H.CORE) for c in kinds} for tr in TRAIN}
+    hi = {tr: sorted(kinds, key=col[tr].get, reverse=True) for tr in TRAIN}
+    top = {tr: max(((k, c) for k in H.CORE for c in kinds), key=lambda kc: cell[tr][kc[0]][kc[1]]) for tr in TRAIN}
+    vgg_worse = {tr: sum(1 for c in kinds if cell[tr][H.REF][c] > col[tr][c]) for tr in TRAIN}
+    larger_b = sum(1 for c in kinds if col['shb'][c] > col['sha'][c])
+    assert min(vgg_worse.values()) >= 6, 'the last sentence says the heavier backbone did not bring robustness'
+    cn = lambda c: H.CNAME[c].lower()
+    pc = lambda x: '{:,.0f}'.format(x)
+    return ('Fig. %d breaks the degradation down by kind of corruption. Each row is a backbone and each column a kind of corruption; '
+            'the number in a cell is the relative degradation of the median run, and darker colors mark a larger loss. Averaged over '
+            'the eight lightweight backbones, the darkest columns on Part A are %s (%s%%) and %s (%s%%), and the lightest is %s '
+            '(%s%%). On Part B the degradation is larger for %s, with %s (%s%%) and %s (%s%%) as the darkest '
+            'columns and %s (%s%%) as the lightest. The largest single cell is that of %s under %s on Part B (%s%%), and on Part A '
+            'that of %s under %s (%s%%). The heavy VGG-19 reference degrades more than the mean lightweight backbone under %s of the '
+            'nine kinds on Part A and %s on Part B, so the heavy backbone did not bring robustness under this recipe.'
+            % (f, cn(hi['sha'][0]), pc(col['sha'][hi['sha'][0]]), cn(hi['sha'][1]), pc(col['sha'][hi['sha'][1]]), cn(hi['sha'][-1]), pc(col['sha'][hi['sha'][-1]]),
+               'all nine kinds' if larger_b == len(kinds) else '%s of the nine kinds' % count_word(larger_b),
+               cn(hi['shb'][0]), pc(col['shb'][hi['shb'][0]]), cn(hi['shb'][1]), pc(col['shb'][hi['shb'][1]]), cn(hi['shb'][-1]),
+               pc(col['shb'][hi['shb'][-1]]), nm(S, top['shb'][0]), cn(top['shb'][1]), pc(cell['shb'][top['shb'][0]][top['shb'][1]]),
+               nm(S, top['sha'][0]), cn(top['sha'][1]), pc(cell['sha'][top['sha'][0]][top['sha'][1]]), count_word(vgg_worse['sha']), count_word(vgg_worse['shb'])))
 
 
 # ------------------------------------------------------------------------------------------------ results: CPU deployment
@@ -952,7 +1010,7 @@ def failures(p, S, H):
     nb = {tr: sum(1 for b in bad if b[0] == tr) for tr in TRAIN}
     thr = {tr: 2 * CL[tr][k]['median'] for tr, k, s in bad}
     edge = min(bad, key=lambda b: CL[b[0]][b[1]]['per_seed'][b[2]] / (2 * CL[b[0]][b[1]]['median']))
-    t = p.n_tab + 1
+    t = p.next_appx()          # detail table of Appendix A
     rows = []
     for k in H.CORE:
         e = CL['shb'][k]
@@ -980,12 +1038,12 @@ def failures(p, S, H):
             [1.45, 0.62, 0.62, 0.62, 0.62, 0.62, 0.78, 0.9],
             note='f: silently failed run (test MAE more than twice the median of its five seeds). The last column gives the mean '
                  'over the three seeds planned from the start. Seed k is run s(k − 1) '
-                 'in the record.')
+                 'in the record.', appendix=True)
     # diagnosis: statistics of the image in the backbone, with the other seeds as control; re-estimated population statistics
     have = [(tr, k, s) for tr, k, s in bad if str(s) in BM.get(tr, {}).get(k, {}) and str(s) in RC.get(tr, {}).get(k, {})]
     H.need(len(have) == len(bad), 'bn_modes.py and bn_recal.py on every failed run')
     if have:
-        t2 = p.n_tab + 1
+        t2 = p.next_appx()          # detail table of Appendix A
         rows, ok_ctrl = [], 0
         for tr, k, s in have:
             e, r = BM[tr][k][str(s)], RC[tr][k][str(s)]
@@ -1013,7 +1071,8 @@ def failures(p, S, H):
                 rows, [1.9, 0.62, 0.85, 0.85, 0.75, 0.75], bold_rows=(len(rows) - 1,) if norm_b else (),
                 note='Stored: the statistics kept from training (as reported). Image stats, backbone: each test image normalized with its own '
                      'statistics in the backbone, stored statistics in the decoder; other seeds: the range of the same score over the seeds of '
-                     'the backbone that did not fail. Re-est.: running statistics re-estimated on training crops or whole training images.')
+                     'the backbone that did not fail. Re-est.: running statistics re-estimated on training crops or whole training images.',
+                appendix=True)
         rep = {m: sum(1 for tr, k, s in have if RC[tr][k][str(s)][m]['test_mae'] < 2 * CL[tr][k]['median']) for m in ('crops', 'images')}
         rep_crops = [(k, s) for tr, k, s in have if RC[tr][k][str(s)]['crops']['test_mae'] < 2 * CL[tr][k]['median']]
         ndec = [BM['shb'][k][x]['decoder']['mae'] for k in H.CORE for x in BM.get('shb', {}).get(k, {}) if int(x) not in CL['shb'][k]['collapsed_seeds']]

@@ -57,18 +57,57 @@ def seeds_phrase(S, H):
 # ------------------------------------------------------------------------------------------------ abstract, introduction
 def introduction(p, S, H):
     p.h1('Introduction')
-    p.par('Crowd counting estimates the number of people in an image. For dense scenes, a network regresses a density map whose '
-          'integral is the count {cite:survey2018,khan2023}. In Saudi Arabia, crowd management during Hajj and Umrah is a recurring '
-          'motivation for this research {cite:shah2024}. The counters with the lowest published errors of their time were built on '
-          'heavy backbones such as VGG-19 {cite:vgg}. A camera network, however, needs processing at the network edge, which the '
-          'edge-computing literature motivates by response time, bandwidth cost and data privacy {cite:shi2016}. There a heavy '
-          'backbone costs far more than a light one: on the desktop CPU of this study, a counter on VGG-19 takes %.0f ms per frame, '
-          'against %.0f to %.0f ms for the lightweight backbones (Section IV-F).' % vgg_ms(S, H),
-          first=False)
-    p.par('Compact counters exist {cite:sanet,mobilecount,lwcount,pddnet,lcdnet,tinycount}, and three recent methods build theirs by '
-          'placing a standard pretrained mobile backbone under a new head {cite:asfnet,ffnet,zip}. The choice of the backbone has '
-          'thus become a practical decision. A team that builds a counter today picks one from a model library, and it needs to '
-          'know which one to pick.')
+    # Doctor's round (2026-12-20): the introduction follows the course instructor's articles: context and motivation, the
+    # development of the methods, deployment, the lightweight counters, and evaluation practice. Every statement about a cited
+    # paper rests on its abstract (abstracts.txt, abstracts_round2.txt); the pilgrim total is from the GASTAT publication.
+    p.par('Crowd counting estimates the number of people in an image or a video frame, and it serves public safety, crowd '
+          'management and urban planning {cite:survey2018,khan2023,gao2025}. Crowd safety is a practical concern. A database of '
+          'crowd accidents built from press reports for 1900 to 2019 shows that their reported frequency rose over those 120 years '
+          'and that religious gatherings became more present in the records {cite:feliciani2023}, and in the mass gatherings '
+          'reviewed by Memish *et al.*, the influx of people and the degree of crowd interaction imposed substantial burdens on the '
+          'health systems of the host countries {cite:memish2019}. In Saudi Arabia, the Hajj of 2025 (1446H) counted 1,673,230 '
+          'pilgrims {cite:gastat2025}. Video recordings of the crowd disaster in Mina in 2006 revealed sudden transitions from '
+          'laminar to stop-and-go and then to turbulent flow {cite:helbing2007}, and video measurements at the former Jamarat '
+          'Bridge found that the average speed of the pilgrims does not reach zero even at local densities of 10 persons per square '
+          'meter {cite:johansson2008}. Surveys of technology for the Hajj and Umrah list computer vision among the means of crowd '
+          'management {cite:felemban2020,shah2024}, and crowd counting is one of its basic tasks.', first=False)
+    p.par('The methods of crowd counting have changed with the available tools. Early systems detected each pedestrian, but an '
+          'evaluation of sixteen pretrained detectors on six datasets found detection disappointing at low resolution and for '
+          'partially occluded pedestrians {cite:dollar2012}, which are the conditions of a dense crowd. Regression methods map '
+          'image features of a crowd segment to a count, for example with Gaussian process regression {cite:chan2008,ryan2015}. '
+          'Lempitsky and Zisserman recast counting as the estimation of an image density whose integral over any region gives the '
+          'number of objects in that region {cite:lempitsky2010}, and convolutional networks adopted this formulation '
+          '{cite:zhang2015,mcnn,csrnet}. Later work improved the training objective {cite:bl,dmcount,wan2021} and the architecture, '
+          'with attention {cite:lin2022}, transformers {cite:cctrans,liang2022cltr}, point queries {cite:p2pnet,pet} and selective '
+          'learning across scales {cite:han2023}. Recent surveys evaluate more than 100 methods of the preceding five years '
+          '{cite:deng2023} and review more than 300 works {cite:gao2025}.')
+    p.par('The counters with the lowest published errors of their time were built on heavy backbones such as VGG-19 {cite:vgg}. '
+          'A camera network, however, needs processing at the network edge, which the edge-computing literature motivates by '
+          'response time, bandwidth cost and data privacy {cite:shi2016}. Edge intelligence moves the computing of AI models from '
+          'the network core to the network edge {cite:zhou2019}, where edge computing meets the computation and latency '
+          'requirements of deep learning on end devices and adds privacy, bandwidth efficiency and scalability {cite:chen2019}. '
+          'Efficient networks make this possible. MobileNets build light networks from depthwise-separable convolutions, with two '
+          'hyper-parameters that trade latency against accuracy {cite:howard2017}, and compression by pruning, trained quantization '
+          'and Huffman coding {cite:han2016} or integer-arithmetic inference {cite:jacob2018} reduces the cost further. At the edge, '
+          'a heavy backbone costs far more than a light one: on the desktop CPU of this study, a counter on VGG-19 takes %.0f ms per '
+          'frame, against %.0f to %.0f ms for the lightweight backbones (Section IV-F).' % vgg_ms(S, H))
+    p.par('Compact counters exist {cite:sanet,mobilecount,lwcount,pddnet,lcdnet,tinycount}. Knowledge distillation trains small '
+          'students, such as ShuffleCount, reported 15% more accurate than MobileCount on ShanghaiTech Part A {cite:jiang2021}, or a '
+          'student with about 6% of the parameters and computations of its teacher {cite:wang2024dkd}, and recent edge counters '
+          'build their encoder from MobileNetV2 blocks {cite:li2025} or from a MobileOne backbone deployed on a Jetson Nano '
+          '{cite:hu2025}. Three recent methods build their counter by placing a standard pretrained mobile backbone under a new head '
+          '{cite:asfnet,ffnet,zip}. The choice of the backbone has thus become a practical decision. A team that builds a counter '
+          'today picks one from a model library, and it needs to know which one to pick.')
+    p.par('How such comparisons are made matters as much as what they compare. Across machine learning, careful re-evaluation has '
+          'reduced reported progress: properly regularized standard LSTM language models outperformed more recent architectures '
+          '{cite:melis2018}, the tested generative adversarial networks reached similar scores with enough hyper-parameter search '
+          'and random restarts {cite:lucic2018}, and the progress reported in metric learning was found to be marginal under one '
+          'protocol {cite:musgrave2020}. Results also vary between training runs, so that without significance tests it is '
+          'difficult to judge whether an improvement is meaningful {cite:henderson2018,bouthillier2021,picard2021}, and test-set '
+          'scores alone are insufficient to decide which model performs best {cite:dodge2019}. A survey of 400 papers found that '
+          'none documented all the variables needed to reproduce it {cite:gundersen2018}, and data leakage was found in 17 fields, '
+          'affecting 294 papers {cite:kapoor2023}. Lipton and Steinhardt argue that such flaws can mislead the public and stymie '
+          'future research {cite:lipton2019}. Crowd counting has not been examined in this way for lightweight backbones.')
     p.h2('Problem Statement')
     p.par('Published comparisons of lightweight counters change the backbone together with the head, the training recipe and the '
           'hardware on which speed is measured. Among the lightweight counters reviewed in Section II, two vary the backbone under '
@@ -77,6 +116,11 @@ def introduction(p, S, H):
           'training images or on the test set; the public C^{3} Framework code chooses them on the test set {cite:c3}. As a result, '
           'two questions remain open: which lightweight backbone to choose for a counter that runs at the edge, and how far a '
           'comparison of backbones on these benchmarks can be trusted.', first=False)
+    p.par('These gaps matter in practice. A team that equips a camera network, for example for crowd management during the Hajj '
+          'and Umrah {cite:felemban2020,shah2024}, chooses one backbone, trains it and deploys it. If that choice rests on '
+          'comparisons that change several components at once, on settings tuned on the test set or on a single training run, the '
+          'deployed counter may be neither the most accurate nor the fastest of the available options, and a run that failed during '
+          'training may reach deployment unnoticed.')
     p.h2('Research Objectives')
     p.par('We trained eight lightweight backbones, four convolutional and four that combine convolutions with self-attention, under '
           'one decoder, one loss and one training budget on the two parts of ShanghaiTech {cite:mcnn}. Only the backbone and its '
@@ -1492,6 +1536,12 @@ def closing(p, S, H):
           'validation error of the final weights: %s of our %d runs on Part B finished training with a normal loss and failed at test '
           'time. If the check flags a failure, a short phase with the normalization layers in test mode is a remedy, %s (Section IV-%s).'
           % (count_word(ncb), F['n_runs']['shb'], remedy_facts(S, H, F)['conclusion'], SEC['bn']))
+    p.par('Future work should test whether the failures can be prevented rather than repaired, for example with group normalization '
+          '{cite:wu2018gn} or a larger batch, and should repeat the CPU measurements and the 8-bit export on an embedded ARM board. '
+          'The comparison should also be repeated with training on UCF-QNRF {cite:qnrf} and JHU-CROWD++ {cite:jhu}, which this '
+          'study used for testing only, and on annotated images from Hajj and Umrah, for which the HAJJv2 frames {cite:hajjv2,hajjcount} '
+          'provide totals only. Finally, placing the same backbones under a point-based {cite:p2pnet} or a transformer-based '
+          '{cite:cctrans} head would show whether the ranking depends on the head.')
 
 
 REPO = 'https://github.com/HishamDH/crowd-counting-lightweight-backbones'

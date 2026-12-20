@@ -34,6 +34,7 @@ stored in paper/claims_evidence.txt (fetched from the full text by check_claims.
 #                JHU-Crowd++ test split by weather).
 #   hajjcount:   abstracts.txt (per-second human-annotated counts for the HAJJv2 test videos; zero-shot YOLO-World 92.0, APGCC 152.9,
 #                SAM3Count 70.4).
+#   wang2024dkd, hu2025, bhuiyan2022peerj (added 2026-12-20): abstracts_round2.txt.
 LIT = [
     ('MobileCount {cite:mobilecount}', 'encoder built from MobileNetV2 blocks', 'ShanghaiTech A, B; UCF-QNRF (as listed in {cite:zip})',
      'accuracy of one compact counter; MAE 89.4 (A) and 9.0 (B) in the table of {cite:zip}', 'one backbone'),
@@ -46,6 +47,10 @@ LIT = [
     ('FFNet {cite:ffnet}', 'backbone with plain multi-scale fusion; backbones swapped in FFNet, CCTrans and PET',
      'four datasets; swap on ShanghaiTech A only', 'MAE 64.3 on Part A with MobileNetV3 (3.05 M parameters)',
      'three backbones, one dataset; no validation set or seeds reported'),
+    ('DKD {cite:wang2024dkd}', 'teacher-student distillation with optimal-transport alignment of feature maps', 'four datasets',
+     'student with about 6% of the parameters and computations of the teacher', 'one student design; no backbone comparison'),
+    ('LMGNet {cite:hu2025}', 'MobileOne backbone with large-kernel attention and global context guidance', 'four datasets',
+     'comparable counting performance at small size and low latency; deployed on a Jetson Nano', 'one network; speed on one edge board'),
     ('ZIP {cite:zip}', 'zero-inflated Poisson head on five backbones, MobileNetV4-Small-0.5× to CLIP-ConvNeXt-Base',
      'ShanghaiTech A, B; UCF-QNRF; NWPU-Crowd', 'accuracy at each model size; frames/s on a desktop CPU and GPU',
      'backbone size varied within one method; repeated runs for part of the experiments only'),
@@ -58,6 +63,9 @@ LIT = [
      'transfer from a single source to unseen datasets', 'one heavy backbone; one fixed seed'),
     ('AWCC-Net {cite:awcc}', 'VGG-19 encoder with learned weather queries', 'JHU-CROWD++ (split by weather)',
      'counts under haze, rain and snow', 'one heavy backbone; no CPU or quantization'),
+    ('Bhuiyan *et al.* {cite:bhuiyan2022peerj}', 'fully convolutional network that classifies crowd density',
+     'Hajj-Crowd-2021; two public datasets', 'classification accuracy of 98% to 100% on the three datasets',
+     'density classes, not counts; one network'),
     ('AlYabis *et al.* {cite:hajjcount}', 'per-second totals for the HAJJv2 test videos', 'HAJJv2',
      'zero-shot MAE: SAM3Count 70.4, YOLO-World 92.0, APGCC 152.9', 'zero-shot counters only; no trained compact counter'),
 ]
@@ -71,20 +79,43 @@ def related_work(p):
           'the multi-column network and CSRNet gave the reason, that most people in a very dense crowd are occluded {cite:mcnn,csrnet}, '
           'and Idrees *et al.* added in 2018 that, with severe occlusion and few pixels for the people far from the camera, detecting '
           'every person is not feasible in images that hold up to 12,865 people {cite:qnrf}.')
+    p.par('Before deep learning, regression-based methods counted without detecting. Chan *et al.* segmented a crowd into '
+          'components of homogeneous motion and learned the number of people per segment from holistic features with Gaussian '
+          'process regression, on 2000 video frames with 49,885 pedestrian instances {cite:chan2008}. An evaluation on five public '
+          'datasets with K-fold cross-validation found local features better than holistic and histogram features, and Gaussian '
+          'process regression better than linear, nearest-neighbor and neural-network regression {cite:ryan2015}. Lempitsky and '
+          'Zisserman learned an image density from dot annotations, so that its integral over any region gives the count of that '
+          'region {cite:lempitsky2010}; every density-map counter since, ours included, rests on this formulation. The first '
+          'convolutional counter in this line was trained alternately on density and count objectives and fine-tuned to unseen '
+          'scenes, on a dataset of 108 scenes with nearly 200,000 annotated heads {cite:zhang2015}.')
     p.par('Zhang *et al.* introduced the multi-column network and the ShanghaiTech dataset {cite:mcnn}. CSRNet replaced the columns '
           'by a VGG-16 front end with dilated convolutions {cite:csrnet}. Later work changed the training objective more than the '
           'network. The Bayesian loss supervises the expected count at each annotated head and removes the choice of a density '
           'kernel {cite:bl}, and DM-Count matches the predicted and annotated distributions with optimal transport {cite:dmcount}; '
-          'both were published with a VGG-19 backbone {cite:vgg}. Point-based {cite:p2pnet} and vision-language {cite:clipebc} '
-          'counters followed.')
+          'both were published with a VGG-19 backbone {cite:vgg}. A generalized loss based on unbalanced optimal transport contains '
+          'the pixel-wise L2 loss and the Bayesian loss as special cases {cite:wan2021}. Point-based {cite:p2pnet} and vision-language '
+          '{cite:clipebc} counters followed, as did architectures for the variation of scale within a crowd image: the Multifaceted '
+          'Attention Network adds learnable local and instance attention to the global attention of a transformer {cite:lin2022}, '
+          'STEERER selects the most suitable scale for each patch and passes discriminative features from lower to higher resolution '
+          '{cite:han2023}, and CLTR treats crowd localization as direct set prediction with a transformer decoder {cite:liang2022cltr}. '
+          'Two recent surveys give the breadth of the field: one classifies 36 datasets and evaluates more than 100 methods of the '
+          'preceding five years {cite:deng2023}, and the other reviews more than 300 works, mainly on density-map estimation, and '
+          'releases the density maps and predictions of mainstream algorithms {cite:gao2025}. These methods were developed and '
+          'reported with heavy backbones; the question of this paper begins where the backbone has to be small.')
     p.h2('Lightweight Counters')
     p.par('A second line of work reduces the cost. SANet is a small encoder-decoder with scale aggregation modules {cite:sanet}. '
           'MobileCount builds the encoder from MobileNetV2 blocks {cite:mobilecount}. Structured knowledge transfer distills a '
           'VGG-based counter into a student with about 6% of its parameters {cite:skt}, and later studies distill smaller students '
-          'for edge boards {cite:khan2025,shen2025}. Purpose-built compact networks include Lw-Count {cite:lwcount}, PDDNet '
+          'for edge boards {cite:khan2025,shen2025}. ShuffleCount distills a teacher into an optimized ShuffleNet student through '
+          'hierarchical feature regulation and reports 15% higher accuracy than MobileCount on ShanghaiTech Part A {cite:jiang2021}, '
+          'and dual knowledge distillation adds self-distillation with an optimal-transport alignment of feature maps, for a student '
+          'with about 6% of the parameters and computations of its teacher {cite:wang2024dkd}. Purpose-built compact networks include Lw-Count {cite:lwcount}, PDDNet '
           '{cite:pddnet}, LCDnet {cite:lcdnet}, TinyCount {cite:tinycount}, and the stem-encoder-decoder model of Zhao *et al.*, '
           'which reports 71.9 frames per second on a Jetson TX1 {cite:zhao2025}; others target edge computers {cite:wang2021} or '
-          'aerial images {cite:constantinou2025}. Three methods place a standard pretrained mobile backbone under a new head. ASFNet '
+          'aerial images {cite:constantinou2025}. Li *et al.* replace the inverted residual layers of MobileNetV2 by dynamic '
+          'convolution kernels and train with curriculum reinforcement learning, for surveillance computers at the edge {cite:li2025}, '
+          'and LMGNet builds on a MobileOne backbone and was deployed on an NVIDIA Jetson Nano to estimate the density of '
+          'non-motorized traffic participants {cite:hu2025}. Three methods place a standard pretrained mobile backbone under a new head. ASFNet '
           'pairs MobileNetV3 and MobileViT with one fusion decoder {cite:asfnet}. FFNet shows that a backbone with a plain '
           'multi-scale fusion is enough, and replaces the backbones of FFNet, CCTrans {cite:cctrans} and PET {cite:pet} by '
           'MobileNetV3, ConvNeXt-Tiny and Swin-Small, fine-tuned on ShanghaiTech Part A {cite:ffnet}. ZIP instantiates one '
@@ -99,6 +130,23 @@ def related_work(p):
           'therefore better than those of the corresponding paper {cite:c3}. The full texts of ASFNet and FFNet mention neither a '
           'validation set nor repeated runs {cite:asfnet,ffnet}, and ZIP reports repeated runs for part of its experiments only {cite:zip}. '
           'The later datasets NWPU-Crowd {cite:nwpu} and JHU-CROWD++ {cite:jhu} come with official validation sets.')
+    p.h2('Efficient Networks and Edge Deployment')
+    p.par('The backbones compared here descend from networks designed for mobile and embedded vision. MobileNets build light '
+          'networks from depthwise-separable convolutions and expose two hyper-parameters that trade latency against accuracy '
+          '{cite:howard2017}. MobileNetV2 adds inverted residual blocks with linear bottlenecks {cite:mnv2}; MobileNetV3 was tuned to '
+          'mobile phone CPUs by hardware-aware architecture search complemented by the NetAdapt algorithm, and its large version is '
+          'reported 3.2% more accurate on ImageNet than MobileNetV2 at 15% lower latency {cite:mnv3}. EfficientNet scales a searched '
+          'baseline with one compound coefficient {cite:effnet}. Hybrid networks bring self-attention to the same cost range '
+          '{cite:mobilevit,efficientvit,fastvit}. Benchmarks of this kind are run on ImageNet classification; a counter uses the '
+          'backbone for dense prediction at a far higher resolution, so the ranking of the classification benchmark need not carry over.')
+    p.par('A second line reduces the cost of a trained network. Deep compression combines pruning, trained quantization and '
+          'Huffman coding and reduced the storage of VGG-16 by 49 times without loss of accuracy {cite:han2016}. Quantization to '
+          '8-bit integers, with quantization-aware training {cite:jacob2018} or after training {cite:krishnamoorthi2018,nagel2019}, '
+          'lowers latency and memory, at a cost in accuracy that differs between networks. Surveys of edge '
+          'intelligence describe the architectures, frameworks and technologies for training and inference at the network edge '
+          '{cite:zhou2019} and the ways to execute inference across end devices, edge servers and the cloud {cite:chen2019}. For '
+          'crowd counting, the open question is which backbone keeps its counting accuracy after these steps, which Section IV-F '
+          'measures on two CPUs.')
     p.h2('Generalization and Robustness')
     p.par('A counter trained on one dataset loses accuracy on another. Domain generalization methods train on a single source and '
           'test on unseen datasets. DCCUS uses meta-learning over sub-domains {cite:dccus}, and MPCount, built on VGG-16 with batch '
@@ -120,8 +168,28 @@ def related_work(p):
           'to image corruptions {cite:schneider2020}. On the evaluation side, a re-examination of metric learning under one protocol '
           'found the reported progress to be marginal {cite:musgrave2020}. Outside crowd counting, the value of comparing pretrained '
           'backbones under one protocol {cite:bob} and of reporting the variance over seeds {cite:bouthillier2021,picard2021} is '
-          'documented as well.')
+          'documented as well. A survey of 400 papers from IJCAI and AAAI found that none documents all the variables needed for '
+          'reproduction and that between 20% and 30% of the variables of each factor are documented {cite:gundersen2018}. In deep '
+          'reinforcement learning, non-determinism of the benchmark environments and the variance of the methods make reported '
+          'results hard to interpret without significance metrics {cite:henderson2018}. Dodge *et al.* showed that test-set scores '
+          'alone are insufficient to decide which model performs best and proposed to report the expected validation performance '
+          'as a function of the computation budget {cite:dodge2019}, and Kapoor and Narayanan found data leakage in 17 fields, '
+          'affecting 294 papers, and proposed a taxonomy of eight types of leakage {cite:kapoor2023}. Choosing a checkpoint or a '
+          'setting on the test set, as the crowd counting benchmarks without a validation split invite {cite:c3}, is one such '
+          'leakage. These studies motivate the protocol of Section III: a held-out validation split, several seeds, paired tests, '
+          'and a measurement of what a choice on the test set would have changed.')
     p.h2('Crowd Analysis for Hajj and Umrah')
+    p.par('Research on the crowds of the Hajj began with their dynamics. Video recordings of the crowd disaster in Mina in 2006 '
+          'showed transitions from laminar to stop-and-go and then to turbulent flow, and led to organizational changes for the '
+          'following Hajj {cite:helbing2007}; video measurements at the former Jamarat Bridge found that the average speed does not '
+          'reach zero even at 10 persons per square meter {cite:johansson2008}. A technology survey of Hajj crowd management '
+          'classifies the work into wireless, computer vision, spatial computing, data analytics, mobile applications, immersive '
+          'technologies, and crowd modeling and simulation {cite:felemban2020}, and a survey of AI for the Hajj and Umrah extends '
+          'it {cite:shah2024}. Among the vision systems, CDES estimated the density at Masjid al-Haram from foreground blob pixels, '
+          'corrected for perspective and passed to a backpropagation network, and classified it into five ranges {cite:hussain2011}. '
+          'A fully convolutional network classified the density of Hajj and Umrah scenes with 7 to 8 persons per square meter on '
+          'the Hajj-Crowd-2021 dataset {cite:bhuiyan2022peerj}, and YOLOv9 was adapted to detect abnormal behavior in real time on '
+          'the HAJJv2 videos {cite:alsabei2025}.')
     p.par('Bhuiyan *et al.* trained a Hajj counting model on images that they state cannot be released {cite:bhuiyan2022}. The public '
           'HAJJv2 videos were annotated for abnormal behavior {cite:hajjv2}, and AlYabis *et al.* recently added manually verified '
           'per-second totals for these videos and reported the errors of three zero-shot counters {cite:hajjcount}. These totals '

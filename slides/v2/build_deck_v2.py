@@ -425,6 +425,20 @@ class Deck:
         plan_path.write_text(json.dumps(self.plan, indent=1), encoding='utf-8')
 
 
+def rows_slide(d, s, rows, y0=2.05, pitch=0.93, h=0.8, groups=((0, 1), (2, 3), (4,)), head_w=2.9, sizes=(17, 15)):
+    """Five numbered rows (label, head, body) built in groups: the first group appears after the title, each later one on a click."""
+    for g, idx in enumerate(groups):
+        for m, i in enumerate(idx):
+            lab, head, body, col = rows[i]
+            with d.build(s, 'fly', on=('after' if g == 0 else 'click') if m == 0 else 'with', delay=0.2 * m, dur=0.5,
+                         direction='left' if not d.rtl else 'right'):
+                y = y0 + i * pitch
+                d.hexagon(s, MX, y + 0.02, 0.85, col, lab, size=17, color=WHITE if col != GOLD else INK)
+                d.card(s, MX + 1.05, y, CW - 1.05, h, fill=WHITE, radius=0.25)
+                d.text(s, MX + 1.3, y, head_w, h, head, size=sizes[0], bold=True, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+                d.text(s, MX + 1.3 + head_w + 0.2, y, CW - 1.05 - head_w - 0.75, h, body, size=sizes[1], color=TEXT, anchor=MSO_ANCHOR.MIDDLE)
+
+
 # ---------------------------------------------------------------- the talk
 def build(lang, S):
     global LANG
@@ -552,6 +566,70 @@ def build(lang, S):
         d.text(s, MX + 1.2, 5.5, CW - 1.5, 1.05, T('Our idea: change only the backbone. Keep everything else the same.',
                                                    'فكرتنا: نغيّر الشبكة الأساسية فقط، ونُبقي كل شيء آخر كما هو.'),
                size=22, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+
+    # 3b ----------------------------------------------------------- objectives and research questions (doctor's round, 2026-12-20)
+    s = d.slide(T('Five objectives, five research questions', 'خمسة أهداف وخمسة أسئلة بحثية'),
+                dict(en='Our study has five objectives, and each objective has one research question. The first two are about '
+                        'accuracy: which backbone counts best, and how much the learning rate and the checkpoint rule change the '
+                        'error. [CLICK] The next two are about the real world: other datasets, damaged images, and speed on a CPU. '
+                        '[CLICK] The last one is about runs that fail without any warning, and how to repair them.',
+                     ar='لدراستنا خمسة أهداف، ولكل هدف سؤال بحثي واحد. الهدفان الأولان عن الدقة: أيّ شبكة تعدّ أفضل، وكم يغيّر معدل '
+                        'التعلم وقاعدة نقطة الحفظ من الخطأ. [نقرة] والهدفان التاليان عن الواقع: مجموعات بيانات أخرى، وصور تالفة، '
+                        'والسرعة على المعالج. [نقرة] والهدف الأخير عن التشغيلات التي تفشل دون أي إنذار، وكيف نصلحها.',
+                     key_en='five objectives, each with one research question.', key_ar='خمسة أهداف، لكل هدف سؤال بحثي.'),
+                kicker=T('Objectives', 'الأهداف'))
+    rows_slide(d, s, [
+        ('O1', T('Compare 8 backbones', 'مقارنة 8 شبكات'), T('RQ1: Which counts best, and is its lead larger than the seed-to-seed variation?',
+                                                              'س1: أيّها يعدّ أفضل، وهل تفوّقه أكبر من التباين بين البذور؟'), CORAL),
+        ('O2', T('Settings around it', 'الإعدادات المحيطة'), T('RQ2: How much do the learning rate and the checkpoint rule change the error?',
+                                                               'س2: كم يغيّر معدل التعلم وقاعدة نقطة الحفظ من الخطأ؟'), GOLD),
+        ('O3', T('Transfer and damage', 'الانتقال والتلف'), T('RQ3: Does the ranking hold on 6 other datasets and under 9 image damages?',
+                                                               'س3: هل يصمد الترتيب على 6 مجموعات أخرى وتحت 9 أنواع من التلف؟'), MINT),
+        ('O4', T('Speed on a CPU', 'السرعة على المعالج'), T('RQ4: What does each model cost after ONNX export and 8-bit quantization?',
+                                                             'س4: كم يكلّف كل نموذج بعد التصدير إلى ONNX والتكميم إلى 8 بت؟'), VIOLET),
+        ('O5', T('Silent failures', 'الفشل الصامت'), T('RQ5: Where does a silent failure come from, and can a short phase repair it?',
+                                                        'س5: من أين يأتي الفشل الصامت، وهل تصلحه مرحلة قصيرة؟'), CORAL_DARK)])
+
+    # 3c ----------------------------------------------------------- literature review and the gap
+    s = d.slide(T('What earlier work did, and what is missing', 'ماذا قدّمت الأبحاث السابقة، وما الناقص؟'),
+                dict(en='Here is what earlier work did. Density-map counters are accurate, but they use heavy backbones like VGG. '
+                        'Lightweight counters are fast, but each paper builds a new design and measures speed on its own hardware. '
+                        '[CLICK] Studies of robustness and transfer use heavy backbones, or train each model with its own recipe. And '
+                        'the studies on Hajj use private images or zero-shot counters only. [CLICK] So no study keeps everything fixed, '
+                        'changes only the backbone, repeats the training, and then tests transfer, damage and speed. That is our gap.',
+                     ar='هذا ما قدّمته الأبحاث السابقة. عدّادات خرائط الكثافة دقيقة لكنها تستعمل شبكات ثقيلة مثل VGG. والعدّادات '
+                        'الخفيفة سريعة، لكن كل ورقة تبني تصميماً جديداً وتقيس السرعة على أجهزتها. [نقرة] ودراسات المتانة والانتقال '
+                        'تستعمل شبكات ثقيلة أو تدرّب كل نموذج بوصفته الخاصة. ودراسات الحج تستعمل صوراً غير منشورة أو عدّادات بلا '
+                        'تدريب فقط. [نقرة] إذن لا توجد دراسة تثبّت كل شيء وتغيّر الشبكة الأساسية فقط وتكرّر التدريب ثم تختبر '
+                        'الانتقال والتلف والسرعة. هذه هي الفجوة.',
+                     key_en='no study changes only the backbone and then tests transfer, damage and speed.',
+                     key_ar='لا توجد دراسة تغيّر الشبكة الأساسية فقط ثم تختبر الانتقال والتلف والسرعة.'),
+                kicker=T('Literature review', 'مراجعة الأدبيات'))
+    lit = [('chart-bell-curve', T('Density-map counters', 'عدّادات خرائط الكثافة'), T('MCNN, CSRNet, Bayesian loss, DM-Count', 'MCNN و CSRNet والخسارة البايزية و DM-Count'),
+            T('accurate, but heavy VGG backbones', 'دقيقة لكن بشبكات VGG ثقيلة')),
+           ('feather', T('Lightweight counters', 'العدّادات الخفيفة'), T('SANet, MobileCount, SKT, FFNet, ZIP', 'SANet و MobileCount و SKT و FFNet و ZIP'),
+            T('a new design each time; speed on different hardware', 'تصميم جديد كل مرة؛ والسرعة على أجهزة مختلفة')),
+           ('shield-half-full', T('Robustness and transfer', 'المتانة والانتقال'), T('DCCUS, MPCount, AWCC-Net, CrowdCC', 'DCCUS و MPCount و AWCC-Net و CrowdCC'),
+            T('heavy backbones, or each model with its own recipe', 'شبكات ثقيلة، أو لكل نموذج وصفته')),
+           ('mosque', T('Hajj crowd analysis', 'تحليل حشود الحج'), T('Bhuiyan et al., HAJJv2, AlYabis et al.', 'بهويان وآخرون، و HAJJv2، واليابس وآخرون'),
+            T('private images, or zero-shot counters only', 'صور غير منشورة، أو عدّادات بلا تدريب فقط'))]
+    lw, lh = (CW - 0.4) / 2, 1.55
+    for g in range(2):
+        for j in range(2):
+            ic, head, works, lim = lit[g * 2 + j]
+            with d.build(s, 'fly', on=('after' if g == 0 else 'click') if j == 0 else 'with', delay=0.25 * j, dur=0.6, direction='bottom'):
+                x, y = MX + j * (lw + 0.4), 2.05 + g * (lh + 0.22)
+                d.card(s, x, y, lw, lh, fill=WHITE)
+                d.disc(s, x + 0.25, y + 0.3, 0.9, ic, fill=LAV_SOFT, color=VIOLET)
+                d.text(s, x + 1.35, y + 0.12, lw - 1.55, 0.45, head, size=19, bold=True, color=INK)
+                d.text(s, x + 1.35, y + 0.55, lw - 1.55, 0.45, works, size=14, color=MUTED)
+                d.text(s, x + 1.35, y + 0.98, lw - 1.55, 0.45, lim, size=15, bold=True, color=CORAL_DARK)
+    with d.build(s, 'zoom', on='click', dur=0.6):
+        d.card(s, MX, 5.75, CW, 0.95, fill=MINT, radius=0.3)
+        d.icon(s, 'magnify', MX + 0.35, 5.9, 0.62, WHITE)
+        d.text(s, MX + 1.2, 5.75, CW - 1.5, 0.95, T('The gap: no study changes only the backbone, repeats the training, and tests transfer, damage and CPU speed.',
+                                                    'الفجوة: لا دراسة تغيّر الشبكة الأساسية فقط وتكرّر التدريب ثم تختبر الانتقال والتلف وسرعة المعالج.'),
+               size=18, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 
     # 4 ------------------------------------------------------------ eight backbones
     s = d.slide(T('Eight small backbones, one heavy reference', 'ثماني شبكات أساسية صغيرة، ومرجع ثقيل واحد'),
@@ -868,6 +946,38 @@ def build(lang, S):
             d.text(s, 7.3, y + 0.1, CW - 6.9, 0.45, head, size=15, bold=True, color=WHITE if col != LAV else VIOLET)
             d.text(s, 7.3, y + 0.5, CW - 6.9, 0.55, big, size=24, bold=True, color=WHITE if col != LAV else VIOLET, font=FONT_HEAD)
 
+    # 13b ---------------------------------------------------------- objectives and findings (doctor's round, 2026-12-20)
+    best = A['best']
+    nbad = len(bad)
+    s = d.slide(T('Each objective has an answer', 'لكل هدف جواب'),
+                dict(en='Let me go back to the five objectives. Each one has an answer. One: MobileNetV2 is the best on both parts, but the '
+                        'lead is small. Two: the learning rate and the checkpoint rule change the error as much as the backbone. '
+                        '[CLICK] Three: the ranking does not travel well to other datasets. Four: the fastest model and the effect of '
+                        '8-bit quantization. [CLICK] Five: the silent failures, and the repair that fixed them.',
+                     ar='لنعد إلى الأهداف الخمسة؛ لكل هدف جواب. الأول: MobileNetV2 الأفضل على الجزأين لكن الفارق صغير. الثاني: معدل '
+                        'التعلم وقاعدة نقطة الحفظ يغيّران الخطأ بقدر ما تغيّره الشبكة الأساسية. [نقرة] الثالث: الترتيب لا ينتقل جيداً '
+                        'إلى مجموعات أخرى. الرابع: أسرع نموذج وأثر التكميم إلى 8 بت. [نقرة] الخامس: الفشل الصامت والإصلاح الذي عالجه.',
+                     key_en='all five objectives were met; each has a number.', key_ar='تحققت الأهداف الخمسة، ولكل هدف رقم.'),
+                kicker=T('Objectives and findings', 'الأهداف والنتائج'))
+    rows_slide(d, s, [
+        ('O1', T('Best backbone', 'أفضل شبكة'),
+         T('%s: MAE %.1f on Part A and %.1f on Part B; on Part A it is separated from at most %s of the other seven' % (nm[best], M['sha'][best]['mae']['mean'], M['shb'][best]['mae']['mean'], W8(nsep)),
+           '%s: الخطأ %.1f على الجزء A و%.1f على الجزء B؛ وعلى الجزء A لا يتميّز إحصائياً إلا عن %s من السبع الأخرى على الأكثر' % (nm[best], M['sha'][best]['mae']['mean'], M['shb'][best]['mae']['mean'],
+                                                                                    {0: 'لا شيء', 1: 'واحدة', 2: 'اثنتين'}.get(nsep, str(nsep)))), CORAL),
+        ('O2', T('Settings', 'الإعدادات'),
+         T('On Part A, a poor rate costs up to %.1f people; a checkpoint chosen on the test set lowers the error by %.1f%%' % (A['lr_cost'], A['opt']),
+           'على الجزء A: معدل سيئ يكلّف حتى %.1f شخصاً، ونقطة حفظ تُختار على الاختبار تخفض الخطأ %.1f%%' % (A['lr_cost'], A['opt'])), GOLD),
+        ('O3', T('Transfer', 'الانتقال'),
+         T('Rank correlation from %+.2f to %+.2f; significant for %d of %d targets' % (rlo, rhi, nsig, ntgt),
+           'ارتباط الترتيب بين %s و%s؛ دالّ في %d من %d' % (('سالب %.2f' % -rlo) if rlo < 0 else '%.2f' % rlo, ('سالب %.2f' % -rhi) if rhi < 0 else '%.2f' % rhi, nsig, ntgt)), MINT),
+        ('O4', T('CPU speed', 'سرعة المعالج'),
+         T('Fastest: %s at %.1f ms per frame; 8-bit keeps the error within 5%% for %d of %d' % (nm[fast], E[fast]['cpu_fp32_4t']['median_ms'], len(F['int8_keep']), F['int8_n']),
+           'الأسرع: %s بـ %.1f ms للإطار؛ والتكميم يحفظ الخطأ ضمن 5%% في %d من %d' % (nm[fast], E[fast]['cpu_fp32_4t']['median_ms'], len(F['int8_keep']), F['int8_n'])), VIOLET),
+        ('O5', T('Silent failures', 'الفشل الصامت'),
+         T('%d of %d runs on Part B; flagged by validation; the repair fixed %d of %d' % (nbad, F['n_runs']['shb'], rep, nbad),
+           '%d من %d تشغيلاً على الجزء B؛ يكشفها التحقق؛ والإصلاح عالج %d من %d' % (nbad, F['n_runs']['shb'], rep, nbad)), CORAL_DARK)],
+        head_w=2.2, sizes=(17, 15))
+
     # 14 ----------------------------------------------------------- practices
     s = d.slide(T('What a team should do', 'ماذا يفعل الفريق؟'),
                 dict(en='So, what should a team do? First, tune the learning rate for each backbone and each dataset. [CLICK] '
@@ -889,6 +999,38 @@ def build(lang, S):
             d.hexagon(s, MX, y, 1.0, col, str(j + 1), size=24, color=WHITE if col != GOLD else INK)
             d.card(s, MX + 1.25, y + 0.02, CW - 1.25, 0.86, fill=WHITE, radius=0.3)
             d.text(s, MX + 1.55, y + 0.02, CW - 1.85, 0.86, lab, size=20, bold=True, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+
+    # 14b ---------------------------------------------------------- conclusion and future work (doctor's round, 2026-12-20)
+    s = d.slide(T('Conclusion and future work', 'الخاتمة والعمل المستقبلي'),
+                dict(en='To conclude. The eight backbones are close, so the choice of backbone matters less than we expected. The '
+                        'settings around the backbone change the error as much. And silent failures exist, but validation images '
+                        'catch them and a short phase repairs them. [CLICK] For future work, we want to prevent the failures, for '
+                        'example with group normalization or a larger batch. We want to test on a small ARM board. And we want to '
+                        'train on larger data, including labelled images from Hajj.',
+                     ar='في الختام: الشبكات الثماني متقاربة، فاختيار الشبكة الأساسية أقل أهمية مما توقعنا. والإعدادات المحيطة بها '
+                        'تغيّر الخطأ بالقدر نفسه. والفشل الصامت موجود، لكن صور التحقق تكشفه ومرحلة قصيرة تصلحه. [نقرة] وفي العمل '
+                        'المستقبلي نريد منع الفشل، مثلاً بالتطبيع الجماعي أو بدفعة أكبر، ونريد الاختبار على لوحة ARM صغيرة، والتدريب '
+                        'على بيانات أكبر منها صور موسومة من الحج.',
+                     key_en='the backbones are close; the settings matter; failures can be caught and repaired.',
+                     key_ar='الشبكات متقاربة؛ والإعدادات مهمة؛ والفشل يُكشف ويُصلَح.'),
+                kicker=T('Conclusion', 'الخاتمة'))
+    halves = [(T('What we found', 'ما وجدناه'), CORAL, 'check-decagram',
+               [T('The eight backbones are close: the choice of backbone matters less than expected', 'الشبكات الثماني متقاربة: اختيار الشبكة أقل أهمية مما توقعنا'),
+                T('The settings around the backbone change the error as much', 'الإعدادات المحيطة بها تغيّر الخطأ بالقدر نفسه'),
+                T('Silent failures exist; validation catches them; a short phase repairs them', 'الفشل الصامت موجود؛ يكشفه التحقق؛ وتصلحه مرحلة قصيرة')]),
+              (T('Future work', 'العمل المستقبلي'), MINT_DARK, 'rocket-launch-outline',
+               [T('Prevent the failures: group normalization or a larger batch', 'منع الفشل: التطبيع الجماعي أو دفعة أكبر'),
+                T('Measure speed on a small ARM board', 'قياس السرعة على لوحة ARM صغيرة'),
+                T('Train on larger data, including labelled Hajj images', 'التدريب على بيانات أكبر، منها صور موسومة من الحج')])]
+    hw = (CW - 0.4) / 2
+    for i, (head, col, ic, items) in enumerate(halves):
+        with d.build(s, 'fly', on='after' if i == 0 else 'click', dur=0.6, direction='bottom'):
+            x = MX + i * (hw + 0.4)
+            d.card(s, x, 2.05, hw, 4.0, fill=WHITE, line=col)
+            d.disc(s, x + 0.3, 2.4, 0.85, ic, fill=CORAL_SOFT if i == 0 else MINT_SOFT, color=col)
+            d.text(s, x + 1.35, 2.4, hw - 1.6, 0.85, head, size=22, bold=True, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+            d.text(s, x + 0.35, 3.5, hw - 0.7, 3.0, [dict(t=[('●  ', dict(color=col)), (it, {})], after=10) for it in items],
+                   size=17, color=TEXT)
 
     # 15 ----------------------------------------------------------- thank you (dark)
     s = d.slide(T('Thank you', 'شكراً لكم'),
@@ -950,12 +1092,13 @@ GLOSSARY = [('backbone', 'باك-بون', 'الشبكة الأساسية'), ('de
 
 
 def write_speech(en_deck, ar_deck, path):
-    total = sum(n['secs'] for n in en_deck.notes[:15])
+    nmain = next(i for i, n in enumerate(en_deck.notes, 1) if n['title'] == 'Thank you')      # backup slides follow it
+    total = sum(n['secs'] for n in en_deck.notes[:nmain])
     clicks = sum(n['en'].count(CLICK_EN) for n in en_deck.notes)
-    words = sum(len(re.sub(r'\[[^\]]+\]', '', n['en']).split()) for n in en_deck.notes[:15])
+    words = sum(len(re.sub(r'\[[^\]]+\]', '', n['en']).split()) for n in en_deck.notes[:nmain])
     out = ['# What to say on each slide (simple English, with the Arabic under it)', '',
            'Planned for a slow speaker: about %d words a minute. Main talk: %d slides, %d words, about %d:%02d minutes, %d clicks.'
-           % (WPM, 15, words, total // 60, total % 60, clicks),
+           % (WPM, nmain, words, total // 60, total % 60, clicks),
            'Press the clicker once at each [CLICK]. Speak slowly; a pause is better than a fast sentence. The two backup '
            'slides at the end are only for questions.', '',
            '**كيف تستعمل هذا الملف:** اقرأ الجملة الإنجليزية ببطء، وتحتها ترجمتها لتفهم ما تقول. اضغط مرة واحدة عند كل [CLICK]. '

@@ -244,6 +244,15 @@ def method(p, S):
           'as a heavy reference. All weights come from the timm library {cite:timm} (identifiers in Table %s) and were pretrained on '
           'ImageNet-1k {cite:imagenet} without distillation and without additional data, so no backbone gains an advantage from its '
           'pretraining.' % (ROMAN(t_bb), ROMAN(T_APPX)))
+    # Doctor's round (2026-12-20): one paragraph on the design idea of each backbone, each clause from the authors' abstract.
+    p.par('The eight backbones cover the design ideas of efficient networks since 2018. MobileNetV2 introduced the inverted residual '
+          'block, in which the shortcut connections join thin bottleneck layers and a depthwise convolution filters the expanded '
+          'features {cite:mnv2}. MobileNetV3 was found by hardware-aware architecture search complemented by the NetAdapt algorithm '
+          '{cite:mnv3}. EfficientNet scales depth, width and resolution together with one compound coefficient {cite:effnet}, and '
+          'MobileNetV4 is built from a universal inverted bottleneck block searched for mobile hardware {cite:mnv4}. Among the '
+          'hybrids, MobileViT processes global information with transformers used as convolutions {cite:mobilevit}, EfficientViT '
+          'replaces the softmax attention by a multi-scale linear attention {cite:efficientvit}, and FastViT uses a token mixer, '
+          'RepMixer, that removes skip connections through structural reparameterization {cite:fastvit}.')
     p.par('We excluded two candidates. EfficientFormer and EfficientFormerV2 {cite:efficientformer,efficientformerv2} use attention '
           'biases indexed by position at the pretraining resolution of 224 × 224 pixels, and their timm implementations cannot process '
           'a whole frame of another size. A counter must do exactly that. The backbones in Table %s accept any input size.' % ROMAN(t_bb))
@@ -469,7 +478,8 @@ def main():
     #   "few pixels for the people far from the camera": Idrees et al. (UCF-QNRF paper), Sec. 5 (text read on 2026-11-15).
     #   "at most 2,048 pixels" and "times as many training images" are exact quantities, not vague ones.
     allowed = ('that most people in a very dense crowd are occluded', 'few pixels for the people far from the camera', 'longer side at most 2,048',
-               'eight times as many training images')
+               'eight times as many training images',
+               'neither the most accurate nor the fastest', 'selects the most suitable scale')      # superlatives, not quantifiers
     body = [''.join(t.text or '' for t in par.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t')) for par in p.body.iter(
         '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p')]
     ref_start = next(i for i, t in enumerate(body) if t.strip().lower() == 'references')

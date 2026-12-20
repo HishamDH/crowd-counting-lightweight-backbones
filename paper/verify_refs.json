@@ -381,5 +381,184 @@
   "source": "Crossref",
   "problems": [],
   "notes": []
+ },
+ "helbing2007": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "johansson2008": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "feliciani2023": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "memish2019": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "chan2008": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "lempitsky2010": {
+  "source": "proceedings page",
+  "problems": [],
+  "notes": [
+   "cites the proceedings version (NeurIPS 2010 proceedings page (citation meta tags))",
+   "not in record: NeurIPS proceedings page lists no page range"
+  ]
+ },
+ "dollar2012": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "ryan2015": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "zhang2015": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "wan2021": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "lin2022": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "han2023": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "liang2022cltr": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": [
+   "not in record: LNCS volume number not in the Crossref record, so no volume is cited"
+  ]
+ },
+ "deng2023": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "gao2025": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "wang2024dkd": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "jiang2021": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "li2025": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "hu2025": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "felemban2020": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "bhuiyan2022peerj": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "alsabei2025": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "hussain2011": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "zhou2019": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "chen2019": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "han2016": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": [
+   "not in record: venue ICLR 2016 is taken from the arXiv comment"
+  ]
+ },
+ "howard2017": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "lipton2019": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "henderson2018": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "dodge2019": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "gundersen2018": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
+ },
+ "melis2018": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": []
+ },
+ "lucic2018": {
+  "source": "arXiv",
+  "problems": [],
+  "notes": [
+   "not in record: venue NeurIPS 2018 (vol. 31) is taken from the arXiv comment and the agent check of the proceedings page"
+  ]
+ },
+ "kapoor2023": {
+  "source": "Crossref",
+  "problems": [],
+  "notes": []
  }
 }

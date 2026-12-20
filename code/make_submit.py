@@ -41,10 +41,16 @@ import re
 
 USER = os.path.expanduser('~')
 # Machine-specific folders are replaced by placeholders in every text file of the archive; the build stops if one is left.
-SCRUB = [(ROOT, '<project>'), (PROJECT, '<project folder>'), (os.path.dirname(PROJECT), '<coursework folder>'), (USER, '<user folder>'),
+SCRUB = [(r'<project>', '<project>'),      # the folders before the move
+         (r'<project>', '<project>'),
+         (r'<project folder>', '<project folder>'),
+         (r'<project folder>', '<project folder>'),
+         (ROOT, '<project>'), (PROJECT, '<project folder>'), (os.path.dirname(PROJECT), '<coursework folder>'), (USER, '<user folder>'),
          (r'<other folder>', '<other folder>'), (r'<python>', '<python>'),
-         (r'<coursework folder>', '<coursework folder>'), (r'<data drive>', '<data drive>')]      # D: is a junction to <data drive>
-LEFT = re.compile(r'[A-Za-z]:[\\/]+(Users|Taibah|Master-Thesis|DDrive)|%s' % re.escape(os.path.basename(USER)), re.I)
+         (r'<coursework folder>', '<coursework folder>'), (r'<data drive>', '<data drive>'),      # D: was a junction to <data drive>
+         (r'<coursework folder>', '<coursework folder>'),
+         (r'<coursework folder>', '<coursework folder>'), (r'<data drive>', '<data drive>')]      # moved to the archive drive by 2026-12-20
+LEFT = re.compile(r'[A-Za-z]:[\\/]+(Users|Taibah|Master-Thesis|DDrive|Archive)|%s' % re.escape(os.path.basename(USER)), re.I)
 
 
 def scrub(text):

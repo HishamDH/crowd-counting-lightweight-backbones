@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.stdout.reconfigure(encoding='utf-8')
 REC = json.load(io.open(os.path.join(HERE, 'refs_records.json'), encoding='utf-8'))
 EXTRA = json.load(io.open(os.path.join(HERE, 'refs_extra.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'refs_extra.json')) else {}
-SOFTWARE = {'timm', 'onnxruntime'}
+SOFTWARE = {'timm', 'onnxruntime', 'gastat2025'}      # web sources without a bibliographic record
 
 
 def norm(s):
@@ -43,7 +43,7 @@ for key, text in REFS.items():
     problems, notes = [], []
     title_in = re.search(r'"(.+?),?"', text)
     t = norm(title_in.group(1)) if title_in else ''
-    src_title = (cr or {}).get('title') or (ax or {}).get('title') or (ex or {}).get('title') or ''
+    src_title = (cr or {}).get('title') or (ax or {}).get('title') or (ex or {}).get('title') or (proc or {}).get('title') or ''
     if difflib.SequenceMatcher(None, t.replace('c 3 framework', 'c 3 framework'), norm(src_title)).ratio() < 0.9:
         problems.append('title differs from the record: %r' % src_title)
     authors = ((r.get('author_order') or {}).get('authors') or (proc or {}).get('authors') or (cr or {}).get('authors') or (ax or {}).get('authors')

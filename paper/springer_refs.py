@@ -71,7 +71,7 @@ def convert(ref):
     venue = re.sub(r',?\s*doi:\s*\S+$', '', venue)
     venue = re.sub(r',?\s*\*?arXiv:\S+\*?\.?$', '', venue)
     venue = re.sub(r'\.?\s*\[Online\]\. Available: \S+$', '', venue)
-    years = re.findall(r'\b(19\d\d|20\d\d)\b', venue)
+    years = re.findall(r'\b(19\d\d|20\d\d)\b', re.sub(r'pp\. \d+–\d+', '', venue))      # page ranges such as 1974–1983 are not years
     year = years[-1] if years else 'n.d.'
     if year != 'n.d.':        # drop the last occurrence of the year (with a month before it, if any)
         months = r'(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+)?'

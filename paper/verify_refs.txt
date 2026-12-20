@@ -71,4 +71,39 @@ PASS hajjv2             Crossref
 PASS hajjcount          arXiv            
 PASS game               Crossref         
 PASS shah2024           Crossref         
-RESULT: 73 references, 0 with a mismatch, 9 with a detail that is not in a fetched record
+PASS helbing2007        Crossref         
+PASS johansson2008      Crossref         
+PASS feliciani2023      Crossref         
+PASS memish2019         Crossref         
+INFO gastat2025         software entry, no bibliographic record
+PASS chan2008           Crossref         
+PASS lempitsky2010      proceedings page cites the proceedings version (NeurIPS 2010 proceedings page (citation meta tags)); not in record: NeurIPS proceedings page lists no page range
+PASS dollar2012         Crossref         
+PASS ryan2015           Crossref         
+PASS zhang2015          Crossref         
+PASS wan2021            Crossref         
+PASS lin2022            Crossref         
+PASS han2023            Crossref         
+PASS liang2022cltr      Crossref         not in record: LNCS volume number not in the Crossref record, so no volume is cited
+PASS deng2023           Crossref         
+PASS gao2025            Crossref         
+PASS wang2024dkd        Crossref         
+PASS jiang2021          Crossref         
+PASS li2025             Crossref         
+PASS hu2025             Crossref         
+PASS felemban2020       Crossref         
+PASS bhuiyan2022peerj   Crossref         
+PASS alsabei2025        Crossref         
+PASS hussain2011        Crossref         
+PASS zhou2019           Crossref         
+PASS chen2019           Crossref         
+PASS han2016            arXiv            not in record: venue ICLR 2016 is taken from the arXiv comment
+PASS howard2017         arXiv            
+PASS lipton2019         Crossref         
+PASS henderson2018      Crossref         
+PASS dodge2019          Crossref         
+PASS gundersen2018      Crossref         
+PASS melis2018          arXiv            
+PASS lucic2018          arXiv            not in record: venue NeurIPS 2018 (vol. 31) is taken from the arXiv comment and the agent check of the proceedings page
+PASS kapoor2023         Crossref         
+RESULT: 108 references, 0 with a mismatch, 14 with a detail that is not in a fetched record

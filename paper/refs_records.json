@@ -3202,5 +3202,1148 @@
    "event": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
    "event_location": "Paris, France"
   }
+ },
+ "helbing2007": {
+  "wanted_title": "Dynamics of crowd disasters: An empirical study",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Dynamics of crowd disasters: An empirical study",
+   "years": {
+    "published-online": 2007,
+    "published": 2007,
+    "issued": 2007
+   },
+   "authors": [
+    "Dirk Helbing",
+    "Anders Johansson",
+    "Habib Zein Al-Abideen"
+   ],
+   "container": "Physical Review E",
+   "volume": "75",
+   "issue": "4",
+   "page": null,
+   "article_number": "046109",
+   "doi": "10.1103/physreve.75.046109",
+   "type": "journal-article",
+   "publisher": "American Physical Society (APS)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "johansson2008": {
+  "wanted_title": "FROM CROWD DYNAMICS TO CROWD SAFETY: A VIDEO-BASED ANALYSIS",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "FROM CROWD DYNAMICS TO CROWD SAFETY: A VIDEO-BASED ANALYSIS",
+   "years": {
+    "published-print": 2008,
+    "published-online": 2011,
+    "published": 2008,
+    "issued": 2008
+   },
+   "authors": [
+    "ANDERS JOHANSSON",
+    "DIRK HELBING",
+    "HABIB Z. AL-ABIDEEN",
+    "SALIM AL-BOSTA"
+   ],
+   "container": "Advances in Complex Systems",
+   "volume": "11",
+   "issue": "04",
+   "page": "497-527",
+   "article_number": null,
+   "doi": "10.1142/s0219525908001854",
+   "type": "journal-article",
+   "publisher": "World Scientific Pub Co Pte Ltd",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "feliciani2023": {
+  "wanted_title": "Trends in crowd accidents based on an analysis of press reports",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Trends in crowd accidents based on an analysis of press reports",
+   "years": {
+    "published-print": 2023,
+    "published": 2023,
+    "issued": 2023
+   },
+   "authors": [
+    "Claudio Feliciani",
+    "Alessandro Corbetta",
+    "Milad Haghani",
+    "Katsuhiro Nishinari"
+   ],
+   "container": "Safety Science",
+   "volume": "164",
+   "issue": null,
+   "page": "106174",
+   "article_number": "106174",
+   "doi": "10.1016/j.ssci.2023.106174",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "memish2019": {
+  "wanted_title": "Mass gatherings medicine: public health issues arising from mass gathering religious and sporting events",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Mass gatherings medicine: public health issues arising from mass gathering religious and sporting events",
+   "years": {
+    "published-print": 2019,
+    "published": 2019,
+    "issued": 2019
+   },
+   "authors": [
+    "Ziad A Memish",
+    "Robert Steffen",
+    "Paul White",
+    "Osman Dar",
+    "Esam I Azhar",
+    "Avinash Sharma",
+    "Alimuddin Zumla"
+   ],
+   "container": "The Lancet",
+   "volume": "393",
+   "issue": "10185",
+   "page": "2073-2084",
+   "article_number": null,
+   "doi": "10.1016/s0140-6736(19)30501-x",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "chan2008": {
+  "wanted_title": "Privacy preserving crowd monitoring: Counting people without people models or tracking",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Privacy preserving crowd monitoring: Counting people without people models or tracking",
+   "years": {
+    "published-print": 2008,
+    "published": 2008,
+    "issued": 2008
+   },
+   "authors": [
+    "Antoni B. Chan",
+    "Zhang-Sheng John Liang",
+    "Nuno Vasconcelos"
+   ],
+   "container": "2008 IEEE Conference on Computer Vision and Pattern Recognition",
+   "volume": null,
+   "issue": null,
+   "page": "1-7",
+   "article_number": null,
+   "doi": "10.1109/cvpr.2008.4587569",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2008 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "event_location": "Anchorage, AK, USA"
+  }
+ },
+ "dollar2012": {
+  "wanted_title": "Pedestrian Detection: An Evaluation of the State of the Art",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Pedestrian Detection: An Evaluation of the State of the Art",
+   "years": {
+    "published-print": 2012,
+    "published": 2012,
+    "issued": 2012
+   },
+   "authors": [
+    "P. Dollar",
+    "C. Wojek",
+    "B. Schiele",
+    "P. Perona"
+   ],
+   "container": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "volume": "34",
+   "issue": "4",
+   "page": "743-761",
+   "article_number": null,
+   "doi": "10.1109/tpami.2011.155",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "ryan2015": {
+  "wanted_title": "An evaluation of crowd counting methods, features and regression models",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "An evaluation of crowd counting methods, features and regression models",
+   "years": {
+    "published-print": 2015,
+    "published": 2015,
+    "issued": 2015
+   },
+   "authors": [
+    "David Ryan",
+    "Simon Denman",
+    "Sridha Sridharan",
+    "Clinton Fookes"
+   ],
+   "container": "Computer Vision and Image Understanding",
+   "volume": "130",
+   "issue": null,
+   "page": "1-17",
+   "article_number": null,
+   "doi": "10.1016/j.cviu.2014.07.008",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "zhang2015": {
+  "wanted_title": "Cross-scene crowd counting via deep convolutional neural networks",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Cross-scene crowd counting via deep convolutional neural networks",
+   "years": {
+    "published-print": 2015,
+    "published": 2015,
+    "issued": 2015
+   },
+   "authors": [
+    "Cong Zhang",
+    "Hongsheng Li",
+    "Xiaogang Wang",
+    "Xiaokang Yang"
+   ],
+   "container": "2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "volume": null,
+   "issue": null,
+   "page": "833-841",
+   "article_number": null,
+   "doi": "10.1109/cvpr.2015.7298684",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "event_location": "Boston, MA, USA"
+  }
+ },
+ "wan2021": {
+  "wanted_title": "A Generalized Loss Function for Crowd Counting and Localization",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "A Generalized Loss Function for Crowd Counting and Localization",
+   "years": {
+    "published-print": 2021,
+    "published": 2021,
+    "issued": 2021
+   },
+   "authors": [
+    "Jia Wan",
+    "Ziquan Liu",
+    "Antoni B. Chan"
+   ],
+   "container": "2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "volume": null,
+   "issue": null,
+   "page": "1974-1983",
+   "article_number": null,
+   "doi": "10.1109/cvpr46437.2021.00201",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "event_location": "Nashville, TN, USA"
+  }
+ },
+ "lin2022": {
+  "wanted_title": "Boosting Crowd Counting via Multifaceted Attention",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Boosting Crowd Counting via Multifaceted Attention",
+   "years": {
+    "published-print": 2022,
+    "published": 2022,
+    "issued": 2022
+   },
+   "authors": [
+    "Hui Lin",
+    "Zhiheng Ma",
+    "Rongrong Ji",
+    "Yaowei Wang",
+    "Xiaopeng Hong"
+   ],
+   "container": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "volume": null,
+   "issue": null,
+   "page": "19596-19605",
+   "article_number": null,
+   "doi": "10.1109/cvpr52688.2022.01901",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "event_location": "New Orleans, LA, USA"
+  }
+ },
+ "han2023": {
+  "wanted_title": "STEERER: Resolving Scale Variations for Counting and Localization via Selective Inheritance Learning",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "STEERER: Resolving Scale Variations for Counting and Localization via Selective Inheritance Learning",
+   "years": {
+    "published-print": 2023,
+    "published": 2023,
+    "issued": 2023
+   },
+   "authors": [
+    "Tao Han",
+    "Lei Bai",
+    "Lingbo Liu",
+    "Wanli Ouyang"
+   ],
+   "container": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "volume": null,
+   "issue": null,
+   "page": "21791-21802",
+   "article_number": null,
+   "doi": "10.1109/iccv51070.2023.01997",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "event_location": "Paris, France"
+  }
+ },
+ "liang2022cltr": {
+  "wanted_title": "An End-to-End Transformer Model for Crowd Localization",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "An End-to-End Transformer Model for Crowd Localization",
+   "years": {
+    "published-print": 2022,
+    "published-online": 2022,
+    "published": 2022,
+    "issued": 2022
+   },
+   "authors": [
+    "Dingkang Liang",
+    "Wei Xu",
+    "Xiang Bai"
+   ],
+   "container": "Lecture Notes in Computer Science",
+   "volume": null,
+   "issue": null,
+   "page": "38-54",
+   "article_number": null,
+   "doi": "10.1007/978-3-031-19769-7_3",
+   "type": "book-chapter",
+   "publisher": "Springer Nature Switzerland",
+   "event": null,
+   "event_location": null
+  },
+  "arxiv": {
+   "id": "2202.13065",
+   "title": "An End-to-End Transformer Model for Crowd Localization",
+   "year": "2022",
+   "updated": "2022-08-08",
+   "authors": [
+    "Dingkang Liang",
+    "Wei Xu",
+    "Xiang Bai"
+   ],
+   "journal_ref": "",
+   "comment": "Accepted by ECCV 2022. The project page is at https://dk-liang.github.io/CLTR/",
+   "score": 1.0
+  }
+ },
+ "deng2023": {
+  "wanted_title": "Deep learning in crowd counting: A survey",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Deep learning in crowd counting: A survey",
+   "years": {
+    "published-print": 2024,
+    "published-online": 2023,
+    "published": 2023,
+    "issued": 2023
+   },
+   "authors": [
+    "Lijia Deng",
+    "Qinghua Zhou",
+    "Shuihua Wang",
+    "Juan Manuel Górriz",
+    "Yudong Zhang"
+   ],
+   "container": "CAAI Transactions on Intelligence Technology",
+   "volume": "9",
+   "issue": "5",
+   "page": "1043-1077",
+   "article_number": null,
+   "doi": "10.1049/cit2.12241",
+   "type": "journal-article",
+   "publisher": "Institution of Engineering and Technology (IET)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "gao2025": {
+  "wanted_title": "A survey of deep learning methods for density estimation and crowd counting",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "A survey of deep learning methods for density estimation and crowd counting",
+   "years": {
+    "published-online": 2025,
+    "published": 2025,
+    "issued": 2025
+   },
+   "authors": [
+    "Guangshuai Gao",
+    "Junyu Gao",
+    "Qingjie Liu",
+    "Qi Wang",
+    "Yunhong Wang"
+   ],
+   "container": "Vicinagearth",
+   "volume": "2",
+   "issue": "1",
+   "page": null,
+   "article_number": "2",
+   "doi": "10.1007/s44336-024-00011-8",
+   "type": "journal-article",
+   "publisher": "Springer Science and Business Media LLC",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "wang2024dkd": {
+  "wanted_title": "Efficient Crowd Counting via Dual Knowledge Distillation",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Efficient Crowd Counting via Dual Knowledge Distillation",
+   "years": {
+    "published-print": 2024,
+    "published": 2024,
+    "issued": 2024
+   },
+   "authors": [
+    "Rui Wang",
+    "Yixue Hao",
+    "Long Hu",
+    "Xianzhi Li",
+    "Min Chen",
+    "Yiming Miao",
+    "Iztok Humar"
+   ],
+   "container": "IEEE Transactions on Image Processing",
+   "volume": "33",
+   "issue": null,
+   "page": "569-583",
+   "article_number": null,
+   "doi": "10.1109/tip.2023.3343609",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "jiang2021": {
+  "wanted_title": "ShuffleCount: Task-Specific Knowledge Distillation for Crowd Counting",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "ShuffleCount: Task-Specific Knowledge Distillation for Crowd Counting",
+   "years": {
+    "published-print": 2021,
+    "published": 2021,
+    "issued": 2021
+   },
+   "authors": [
+    "Minyang Jiang",
+    "Jianzhe Lin",
+    "Z. Jane Wang"
+   ],
+   "container": "2021 IEEE International Conference on Image Processing (ICIP)",
+   "volume": null,
+   "issue": null,
+   "page": "999-1003",
+   "article_number": null,
+   "doi": "10.1109/icip42928.2021.9506698",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2021 IEEE International Conference on Image Processing (ICIP)",
+   "event_location": "Anchorage, AK, USA"
+  }
+ },
+ "li2025": {
+  "wanted_title": "Lightweight Dynamic Convolutional Network for Crowd Counting Based on Curriculum Reinforcement Learning",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Lightweight Dynamic Convolutional Network for Crowd Counting Based on Curriculum Reinforcement Learning",
+   "years": {
+    "published-print": 2025,
+    "published": 2025,
+    "issued": 2025
+   },
+   "authors": [
+    "Yange Li",
+    "Fan Yu",
+    "Qun Chen"
+   ],
+   "container": "IEEE Transactions on Artificial Intelligence",
+   "volume": "6",
+   "issue": "11",
+   "page": "3115-3131",
+   "article_number": null,
+   "doi": "10.1109/tai.2025.3566923",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "hu2025": {
+  "wanted_title": "Lightweight Multiscale Perception and Global Context Guidance Network for Crowd Counting in Congested Scene",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Lightweight Multiscale Perception and Global Context Guidance Network for Crowd Counting in Congested Scene",
+   "years": {
+    "published-print": 2025,
+    "published": 2025,
+    "issued": 2025
+   },
+   "authors": [
+    "Xiaojian Hu",
+    "Chenxi Lin"
+   ],
+   "container": "IEEE Transactions on Instrumentation and Measurement",
+   "volume": "74",
+   "issue": null,
+   "page": "1-16",
+   "article_number": null,
+   "doi": "10.1109/tim.2025.3588967",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "felemban2020": {
+  "wanted_title": "Digital Revolution for Hajj Crowd Management: A Technology Survey",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Digital Revolution for Hajj Crowd Management: A Technology Survey",
+   "years": {
+    "published-print": 2020,
+    "published": 2020,
+    "issued": 2020
+   },
+   "authors": [
+    "Emad A. Felemban",
+    "Faizan Ur Rehman",
+    "Sardar Asad Ali Biabani",
+    "Akhlaq Ahmad",
+    "Atif Naseer",
+    "Abdur Rahman Muhammad Abdul Majid",
+    "Omar K. Hussain",
+    "Ahmad Muaz Qamar",
+    "Rowid Falemban",
+    "Fakhri Zanjir"
+   ],
+   "container": "IEEE Access",
+   "volume": "8",
+   "issue": null,
+   "page": "208583-208609",
+   "article_number": null,
+   "doi": "10.1109/access.2020.3037396",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "bhuiyan2022peerj": {
+  "wanted_title": "A deep crowd density classification model for Hajj pilgrimage using fully convolutional neural network",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "A deep crowd density classification model for Hajj pilgrimage using fully convolutional neural network",
+   "years": {
+    "published-online": 2022,
+    "published": 2022,
+    "issued": 2022
+   },
+   "authors": [
+    "Md Roman Bhuiyan",
+    "Junaidi Abdullah",
+    "Noramiza Hashim",
+    "Fahmid Al Farid",
+    "Mohammad Ahsanul Haque",
+    "Jia Uddin",
+    "Wan Noorshahida Mohd Isa",
+    "Mohd Nizam Husen",
+    "Norra Abdullah"
+   ],
+   "container": "PeerJ Computer Science",
+   "volume": "8",
+   "issue": null,
+   "page": "e895",
+   "article_number": "e895",
+   "doi": "10.7717/peerj-cs.895",
+   "type": "journal-article",
+   "publisher": "PeerJ",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "alsabei2025": {
+  "wanted_title": "Enhancing Crowd Safety at Hajj: Real-Time Detection of Abnormal Behavior Using YOLOv9",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Enhancing Crowd Safety at Hajj: Real-Time Detection of Abnormal Behavior Using YOLOv9",
+   "years": {
+    "published-print": 2025,
+    "published": 2025,
+    "issued": 2025
+   },
+   "authors": [
+    "Amani A. Alsabei",
+    "Tahani M. Alsubait",
+    "Hosam H. Alhakami"
+   ],
+   "container": "IEEE Access",
+   "volume": "13",
+   "issue": null,
+   "page": "37748-37761",
+   "article_number": null,
+   "doi": "10.1109/access.2025.3545256",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "hussain2011": {
+  "wanted_title": "CDES: A pixel-based crowd density estimation system for Masjid al-Haram",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "CDES: A pixel-based crowd density estimation system for Masjid al-Haram",
+   "years": {
+    "published-print": 2011,
+    "published": 2011,
+    "issued": 2011
+   },
+   "authors": [
+    "Norhaida Hussain",
+    "Halimatul Saadiah Md. Yatim",
+    "Nor Liza Hussain",
+    "Jasy Liew Suet Yan",
+    "Fazilah Haron"
+   ],
+   "container": "Safety Science",
+   "volume": "49",
+   "issue": "6",
+   "page": "824-833",
+   "article_number": null,
+   "doi": "10.1016/j.ssci.2011.01.005",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "zhou2019": {
+  "wanted_title": "Edge Intelligence: Paving the Last Mile of Artificial Intelligence With Edge Computing",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Edge Intelligence: Paving the Last Mile of Artificial Intelligence With Edge Computing",
+   "years": {
+    "published-print": 2019,
+    "published": 2019,
+    "issued": 2019
+   },
+   "authors": [
+    "Zhi Zhou",
+    "Xu Chen",
+    "En Li",
+    "Liekang Zeng",
+    "Ke Luo",
+    "Junshan Zhang"
+   ],
+   "container": "Proceedings of the IEEE",
+   "volume": "107",
+   "issue": "8",
+   "page": "1738-1762",
+   "article_number": null,
+   "doi": "10.1109/jproc.2019.2918951",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "chen2019": {
+  "wanted_title": "Deep Learning With Edge Computing: A Review",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Deep Learning With Edge Computing: A Review",
+   "years": {
+    "published-print": 2019,
+    "published": 2019,
+    "issued": 2019
+   },
+   "authors": [
+    "Jiasi Chen",
+    "Xukan Ran"
+   ],
+   "container": "Proceedings of the IEEE",
+   "volume": "107",
+   "issue": "8",
+   "page": "1655-1674",
+   "article_number": null,
+   "doi": "10.1109/jproc.2019.2921977",
+   "type": "journal-article",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "han2016": {
+  "wanted_title": "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding",
+  "fetched": "2026-12-20",
+  "crossref_search": [
+   {
+    "score": 0.69,
+    "title": "OPQ: Compressing Deep Neural Networks with One-shot Pruning-Quantization",
+    "years": {
+     "published-online": 2021,
+     "published": 2021,
+     "issued": 2021
+    },
+    "authors": [
+     "Peng Hu",
+     "Xi Peng",
+     "Hongyuan Zhu",
+     "Mohamed M. Sabry Aly",
+     "Jie Lin"
+    ],
+    "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "volume": "35",
+    "issue": "9",
+    "page": "7780-7788",
+    "article_number": null,
+    "doi": "10.1609/aaai.v35i9.16950",
+    "type": "journal-article",
+    "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+    "event": null,
+    "event_location": null
+   },
+   {
+    "score": 0.58,
+    "title": "Efficient compression of pre-trained neural networks : layer selection, pruning and tensor decomposition",
+    "years": {},
+    "authors": [
+     "Nosseiba Ben Salem"
+    ],
+    "container": "",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "doi": "10.70675/77672108za146z4bd3za335za83839156bd3",
+    "type": "dissertation",
+    "publisher": "Agence Bibliographique de l'Enseignement Supérieur",
+    "event": null,
+    "event_location": null
+   }
+  ],
+  "arxiv": {
+   "id": "1510.00149",
+   "title": "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding",
+   "year": "2015",
+   "updated": "2016-02-15",
+   "authors": [
+    "Song Han",
+    "Huizi Mao",
+    "William J. Dally"
+   ],
+   "journal_ref": "",
+   "comment": "Published as a conference paper at ICLR 2016 (oral)",
+   "score": 1.0
+  }
+ },
+ "howard2017": {
+  "wanted_title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+  "fetched": "2026-12-20",
+  "crossref_search": [
+   {
+    "score": 0.82,
+    "title": "Efficient Convolutional Neural Networks for Image Processing Applications",
+    "years": {},
+    "authors": [
+     "Nicholas J. Chiapputo"
+    ],
+    "container": "",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "doi": "10.12794/metadc1986970",
+    "type": "dissertation",
+    "publisher": "University of North Texas Libraries",
+    "event": null,
+    "event_location": null
+   },
+   {
+    "score": 0.75,
+    "title": "Efficient Convolutional Neural Networks for Fire Detection in Surveillance Applications",
+    "years": {
+     "published-print": 2020,
+     "published": 2020,
+     "issued": 2020
+    },
+    "authors": [
+     "Khan Muhammad",
+     "Salman Khan",
+     "Sung Wook Baik"
+    ],
+    "container": "Deep Learning in Computer Vision",
+    "volume": null,
+    "issue": null,
+    "page": "63-88",
+    "article_number": null,
+    "doi": "10.1201/9781351003827-3",
+    "type": "book-chapter",
+    "publisher": "CRC Press",
+    "event": null,
+    "event_location": null
+   }
+  ],
+  "arxiv": {
+   "id": "1704.04861",
+   "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+   "year": "2017",
+   "updated": "2017-04-17",
+   "authors": [
+    "Andrew G. Howard",
+    "Menglong Zhu",
+    "Bo Chen",
+    "Dmitry Kalenichenko",
+    "Weijun Wang",
+    "Tobias Weyand",
+    "Marco Andreetto",
+    "Hartwig Adam"
+   ],
+   "journal_ref": "",
+   "comment": "",
+   "score": 1.0
+  }
+ },
+ "lipton2019": {
+  "wanted_title": "Troubling Trends in Machine Learning Scholarship",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Troubling Trends in Machine Learning Scholarship",
+   "years": {
+    "published-print": 2019,
+    "published-online": 2019,
+    "published": 2019,
+    "issued": 2019
+   },
+   "authors": [
+    "Zachary C. Lipton",
+    "Jacob Steinhardt"
+   ],
+   "container": "Queue",
+   "volume": "17",
+   "issue": "1",
+   "page": "45-77",
+   "article_number": null,
+   "doi": "10.1145/3317287.3328534",
+   "type": "journal-article",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "henderson2018": {
+  "wanted_title": "Deep Reinforcement Learning That Matters",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Deep Reinforcement Learning That Matters",
+   "years": {
+    "published-online": 2018,
+    "published": 2018,
+    "issued": 2018
+   },
+   "authors": [
+    "Peter Henderson",
+    "Riashat Islam",
+    "Philip Bachman",
+    "Joelle Pineau",
+    "Doina Precup",
+    "David Meger"
+   ],
+   "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "volume": "32",
+   "issue": "1",
+   "page": null,
+   "article_number": null,
+   "doi": "10.1609/aaai.v32i1.11694",
+   "type": "journal-article",
+   "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "dodge2019": {
+  "wanted_title": "Show Your Work: Improved Reporting of Experimental Results",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Show Your Work: Improved Reporting of Experimental Results",
+   "years": {
+    "published-print": 2019,
+    "published": 2019,
+    "issued": 2019
+   },
+   "authors": [
+    "Jesse Dodge",
+    "Suchin Gururangan",
+    "Dallas Card",
+    "Roy Schwartz",
+    "Noah A. Smith"
+   ],
+   "container": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+   "volume": null,
+   "issue": null,
+   "page": "2185-2194",
+   "article_number": null,
+   "doi": "10.18653/v1/d19-1224",
+   "type": "proceedings-article",
+   "publisher": "Association for Computational Linguistics",
+   "event": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+   "event_location": "Hong Kong, China"
+  }
+ },
+ "gundersen2018": {
+  "wanted_title": "State of the Art: Reproducibility in Artificial Intelligence",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "State of the Art: Reproducibility in Artificial Intelligence",
+   "years": {
+    "published-online": 2018,
+    "published": 2018,
+    "issued": 2018
+   },
+   "authors": [
+    "Odd Erik Gundersen",
+    "Sigbjørn Kjensmo"
+   ],
+   "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "volume": "32",
+   "issue": "1",
+   "page": null,
+   "article_number": null,
+   "doi": "10.1609/aaai.v32i1.11503",
+   "type": "journal-article",
+   "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "melis2018": {
+  "wanted_title": "On the State of the Art of Evaluation in Neural Language Models",
+  "fetched": "2026-12-20",
+  "crossref_search": [
+   {
+    "score": 0.5,
+    "title": "Evaluation and Adaptation of Neural Language Models for Under-Resourced Languages",
+    "years": {},
+    "authors": [
+     "",
+     "Wietse de Vries"
+    ],
+    "container": "",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "doi": "10.33612/diss.993731018",
+    "type": "dissertation",
+    "publisher": "University of Groningen Press",
+    "event": null,
+    "event_location": null
+   },
+   {
+    "score": 0.49,
+    "title": "Evaluation of the Performance of State-of-the-Art Large Language Models (LLMs) in Solving Math Word Problems",
+    "years": {
+     "published": 2024,
+     "issued": 2024
+    },
+    "authors": [
+     "Jonathan Vidal"
+    ],
+    "container": "",
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article_number": null,
+    "doi": "10.2139/ssrn.4902960",
+    "type": "posted-content",
+    "publisher": "Elsevier BV",
+    "event": null,
+    "event_location": null
+   }
+  ],
+  "arxiv": {
+   "id": "1707.05589",
+   "title": "On the State of the Art of Evaluation in Neural Language Models",
+   "year": "2017",
+   "updated": "2017-11-20",
+   "authors": [
+    "Gábor Melis",
+    "Chris Dyer",
+    "Phil Blunsom"
+   ],
+   "journal_ref": "",
+   "comment": "",
+   "score": 1.0
+  }
+ },
+ "lucic2018": {
+  "wanted_title": "Are GANs Created Equal? A Large-Scale Study",
+  "fetched": "2026-12-20",
+  "crossref_search": [
+   {
+    "score": 0.48,
+    "title": "All nurseries are not created equal: large-scale habitat use patterns in two smalltooth sawfish nurseries",
+    "years": {
+     "published-print": 2017,
+     "published": 2017,
+     "issued": 2017
+    },
+    "authors": [
+     "RM Scharer",
+     "PW Stevens",
+     "CP Shea",
+     "GR Poulakis"
+    ],
+    "container": "Endangered Species Research",
+    "volume": "34",
+    "issue": null,
+    "page": "473-492",
+    "article_number": null,
+    "doi": "10.3354/esr00871",
+    "type": "journal-article",
+    "publisher": "Inter-Research Science Center",
+    "event": null,
+    "event_location": null
+   },
+   {
+    "score": 0.44,
+    "title": "Lagrangian or Eulerian; real or Fourier? Not all approaches to large-scale structure are created equal",
+    "years": {
+     "published-online": 2014,
+     "published": 2014,
+     "issued": 2014
+    },
+    "authors": [
+     "Svetlin Tassev"
+    ],
+    "container": "Journal of Cosmology and Astroparticle Physics",
+    "volume": "2014",
+    "issue": "06",
+    "page": "008-008",
+    "article_number": null,
+    "doi": "10.1088/1475-7516/2014/06/008",
+    "type": "journal-article",
+    "publisher": "IOP Publishing",
+    "event": null,
+    "event_location": null
+   }
+  ],
+  "arxiv": {
+   "id": "1711.10337",
+   "title": "Are GANs Created Equal? A Large-Scale Study",
+   "year": "2017",
+   "updated": "2018-10-29",
+   "authors": [
+    "Mario Lucic",
+    "Karol Kurach",
+    "Marcin Michalski",
+    "Sylvain Gelly",
+    "Olivier Bousquet"
+   ],
+   "journal_ref": "",
+   "comment": "NIPS'18: Added a section on the limitations of the study and additional empirical results",
+   "score": 1.0
+  }
+ },
+ "kapoor2023": {
+  "wanted_title": "Leakage and the reproducibility crisis in machine-learning-based science",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+   "years": {
+    "published-print": 2023,
+    "published": 2023,
+    "issued": 2023
+   },
+   "authors": [
+    "Sayash Kapoor",
+    "Arvind Narayanan"
+   ],
+   "container": "Patterns",
+   "volume": "4",
+   "issue": "9",
+   "page": "100804",
+   "article_number": "100804",
+   "doi": "10.1016/j.patter.2023.100804",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "event": null,
+   "event_location": null
+  }
+ },
+ "lempitsky2010": {
+  "wanted_title": "Learning to count objects in images",
+  "fetched": "2026-12-20",
+  "proceedings": {
+   "title": "Learning To Count Objects in Images",
+   "authors": [
+    "Victor Lempitsky",
+    "Andrew Zisserman"
+   ],
+   "year": 2010,
+   "volume": "23",
+   "url": "https://papers.nips.cc/paper_files/paper/2010/hash/fe73f687e5bc5280214e0486b273a5f9-Abstract.html",
+   "venue": "NeurIPS 2010 proceedings page (citation meta tags)"
+  }
  }
 }

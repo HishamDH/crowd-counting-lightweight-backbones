@@ -287,6 +287,14 @@ def method(p, S):
     p.par('where *c*_{0} is the expected count of the background and *w*_{n} is 1 for a head inside the crop and smaller for a head '
           'cut by the border of the crop. We re-implemented the loss from the description and the public code of its authors and '
           'checked it against a direct computation.', first=False)
+    p.par('We chose this loss for three reasons. First, it is supervised by the head points and needs no ground-truth density map, '
+          'so no Gaussian kernel, fixed or geometry-adaptive as in earlier counters {cite:mcnn,csrnet}, has to be chosen for each '
+          'dataset {cite:bl}. Second, its constants, the width of the likelihood and the background term, do not depend on the '
+          'backbone, so the loss adds no setting that would have to be tuned per backbone. Third, it was published with a VGG-19 '
+          'backbone, with errors of 62.8 on Part A and 7.7 on Part B {cite:bl}, which gives our VGG-19 reference a published point '
+          'of comparison. Later losses, DM-Count with optimal transport {cite:dmcount} and the generalized loss that contains the '
+          'Bayesian loss as a special case {cite:wan2021}, report lower errors with heavy backbones. Comparing losses is outside the '
+          'scope of this study; the loss is held fixed so that the comparison isolates the backbone.')
     # ------------------------------------------------------------------ training
     p.h2('Training Setup')
     steps = next((S['main'][t][k]['steps'] for t in S['main'] for k in S['main'][t] if not k.startswith('_')), 10000)

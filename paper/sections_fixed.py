@@ -148,6 +148,13 @@ def related_work(p):
           'crowd counting, the open question is which backbone keeps its counting accuracy after these steps, which Section IV-F '
           'measures on two CPUs.')
     p.h2('Generalization and Robustness')
+    p.par('Generalization was a concern of crowd counting before lightweight models. An evaluation of regression-based counters '
+          'noted that insufficient testing across datasets made the methods difficult to compare {cite:ryan2015}, and the first '
+          'cross-scene convolutional counter reported that the performance of existing counters dropped significantly on scenes '
+          'unseen in training, which it addressed by fine-tuning on the target scene {cite:zhang2015}. Wang *et al.* built a large '
+          'synthetic dataset, pretrained a counter on it before fine-tuning on real data, and proposed a domain adaptation that '
+          'needs no annotation of the target data {cite:gcc2019}. STEERER reports its scale generalization on nine counting and '
+          'localization datasets {cite:han2023}.')
     p.par('A counter trained on one dataset loses accuracy on another. Domain generalization methods train on a single source and '
           'test on unseen datasets. DCCUS uses meta-learning over sub-domains {cite:dccus}, and MPCount, built on VGG-16 with batch '
           'normalization and trained with one fixed seed, uses a memory bank of density values and an auxiliary patch classification '
@@ -160,6 +167,11 @@ def related_work(p):
           'predict accuracy on corrupted ones {cite:crowdcc}. In CrowdCC, "each model is trained using its architecture-specific '
           'recipe", so the effect of the backbone cannot be separated from that of the rest of the model and of its training. Its '
           'text reports neither transfer between datasets nor inference on a CPU.')
+    p.par('Outside crowd counting, a study with four real-world distribution-shift datasets found that larger models and '
+          'artificial data augmentation can improve robustness, that improvements on artificial robustness benchmarks can transfer to '
+          'real shifts, and that no evaluated method improves robustness consistently, so that several shifts have to be studied '
+          'together {cite:hendrycks2021}. Our tests follow this advice on a small scale: six other datasets, nine kinds of '
+          'corruption at three severities and the weather split of JHU-CROWD++, all applied to the same trained models.')
     p.h2('Normalization and Evaluation Practice')
     p.par('Batch normalization normalizes each layer with the statistics of the mini-batch during training and with stored running '
           'statistics at test time {cite:ioffe2015}. Its error grows when the batch is small, because the batch statistics are then '

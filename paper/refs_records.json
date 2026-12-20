@@ -4345,5 +4345,111 @@
    "url": "https://papers.nips.cc/paper_files/paper/2010/hash/fe73f687e5bc5280214e0486b273a5f9-Abstract.html",
    "venue": "NeurIPS 2010 proceedings page (citation meta tags)"
   }
+ },
+ "gcc2019": {
+  "wanted_title": "Learning from synthetic data for crowd counting in the wild",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "Learning From Synthetic Data for Crowd Counting in the Wild",
+   "years": {
+    "published-print": 2019,
+    "published": 2019,
+    "issued": 2019
+   },
+   "authors": [
+    "Qi Wang",
+    "Junyu Gao",
+    "Wei Lin",
+    "Yuan Yuan"
+   ],
+   "container": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "volume": null,
+   "issue": null,
+   "page": "8190-8199",
+   "article_number": null,
+   "doi": "10.1109/cvpr.2019.00839",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "event_location": "Long Beach, CA, USA"
+  },
+  "arxiv": {
+   "id": "1903.03303",
+   "title": "Learning from Synthetic Data for Crowd Counting in the Wild",
+   "year": "2019",
+   "updated": "2019-03-08",
+   "authors": [
+    "Qi Wang",
+    "Junyu Gao",
+    "Wei Lin",
+    "Yuan Yuan"
+   ],
+   "journal_ref": "",
+   "comment": "Accepted by CVPR2019",
+   "score": 1.0
+  }
+ },
+ "hendrycks2021": {
+  "wanted_title": "The many faces of robustness: A critical analysis of out-of-distribution generalization",
+  "fetched": "2026-12-20",
+  "crossref": {
+   "score": 1.0,
+   "title": "The Many Faces of Robustness: A Critical Analysis of Out-of-Distribution Generalization",
+   "years": {
+    "published-print": 2021,
+    "published": 2021,
+    "issued": 2021
+   },
+   "authors": [
+    "Dan Hendrycks",
+    "Steven Basart",
+    "Norman Mu",
+    "Saurav Kadavath",
+    "Frank Wang",
+    "Evan Dorundo",
+    "Rahul Desai",
+    "Tyler Zhu",
+    "Samyak Parajuli",
+    "Mike Guo",
+    "Dawn Song",
+    "Jacob Steinhardt",
+    "Justin Gilmer"
+   ],
+   "container": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "volume": null,
+   "issue": null,
+   "page": "8320-8329",
+   "article_number": null,
+   "doi": "10.1109/iccv48922.2021.00823",
+   "type": "proceedings-article",
+   "publisher": "IEEE",
+   "event": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "event_location": "Montreal, QC, Canada"
+  },
+  "arxiv": {
+   "id": "2006.16241",
+   "title": "The Many Faces of Robustness: A Critical Analysis of Out-of-Distribution Generalization",
+   "year": "2020",
+   "updated": "2021-07-24",
+   "authors": [
+    "Dan Hendrycks",
+    "Steven Basart",
+    "Norman Mu",
+    "Saurav Kadavath",
+    "Frank Wang",
+    "Evan Dorundo",
+    "Rahul Desai",
+    "Tyler Zhu",
+    "Samyak Parajuli",
+    "Mike Guo",
+    "Dawn Song",
+    "Jacob Steinhardt",
+    "Justin Gilmer"
+   ],
+   "journal_ref": "",
+   "comment": "ICCV 2021; Datasets, code, and models available at https://github.com/hendrycks/imagenet-r",
+   "score": 1.0
+  }
  }
 }

@@ -98,6 +98,8 @@ CAND = {
     'hajjcount': ('HAJJv2-CrowdCount: Zero-shot benchmark for dense crowd counting', None, '2607.07322'),
     'shah2024': ('Enhancing Hajj and Umrah rituals and crowd management through AI technologies: A comprehensive survey of applications and future directions', '10.1109/ACCESS.2024.3487923', None),
     # doctor's round, 2026-12-20 (candidates in new_refs_candidates.json)
+    'gcc2019': ('Learning from synthetic data for crowd counting in the wild', '10.1109/CVPR.2019.00839', '1903.03303'),
+    'hendrycks2021': ('The many faces of robustness: A critical analysis of out-of-distribution generalization', '10.1109/ICCV48922.2021.00823', '2006.16241'),
     'helbing2007': ('Dynamics of crowd disasters: An empirical study', '10.1103/physreve.75.046109', None),
     'johansson2008': ('FROM CROWD DYNAMICS TO CROWD SAFETY: A VIDEO-BASED ANALYSIS', '10.1142/s0219525908001854', None),
     'feliciani2023': ('Trends in crowd accidents based on an analysis of press reports', '10.1016/j.ssci.2023.106174', None),

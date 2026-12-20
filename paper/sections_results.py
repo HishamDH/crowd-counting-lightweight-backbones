@@ -122,6 +122,10 @@ def introduction(p, S, H):
           'deployed counter may be neither the most accurate nor the fastest of the available options, and a run that failed during '
           'training may reach deployment unnoticed.')
     p.h2('Research Objectives')
+    p.par('*Research aim.* The aim of this study is to compare standard ImageNet-pretrained lightweight backbones as feature '
+          'extractors for crowd density estimation under one controlled protocol, and to measure how far the resulting comparison '
+          'holds beyond the training dataset and after deployment on a CPU. The aim follows from the two open questions above: its '
+          'first half answers which backbone to choose, and its second half how far the comparison can be trusted.', first=False)
     p.par('We trained eight lightweight backbones, four convolutional and four that combine convolutions with self-attention, under '
           'one decoder, one loss and one training budget on the two parts of ShanghaiTech {cite:mcnn}. Only the backbone and its '
           'learning rate changed. The study had five objectives, each tied to a research question (RQ):', first=False)
@@ -138,6 +142,8 @@ def introduction(p, S, H):
         '*O5.* Find the cause of the runs that failed silently and test a repair. RQ5: where does the failure sit, and can a short '
         'phase after training repair it?',
     ])
+    p.par('Objectives O1 and O2 answer the first open question and O3 to O5 the second. Section IV answers the research questions '
+          'in this order, and the last table of Section IV collects the answers.')
     p.h2('Contributions')
     CL = S.get('collapse', {})
     cnt = {tr: (sum(len(e['collapsed_seeds']) for k, e in CL.get(tr, {}).items() if k in H.CORE),

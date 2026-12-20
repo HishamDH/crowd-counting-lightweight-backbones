@@ -122,6 +122,8 @@ REFS = {
     'melis2018': 'G. Melis, C. Dyer, and P. Blunsom, "On the state of the art of evaluation in neural language models," 2017, *arXiv:1707.05589*.',
     'lucic2018': 'M. Lucic, K. Kurach, M. Michalski, S. Gelly, and O. Bousquet, "Are GANs created equal? A large-scale study," in *Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 31, 2018. [Online]. Available: https://arxiv.org/abs/1711.10337',
     'kapoor2023': 'S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," *Patterns*, vol. 4, no. 9, Art. no. 100804, 2023, doi: 10.1016/j.patter.2023.100804.',
+    'gcc2019': 'Q. Wang, J. Gao, W. Lin, and Y. Yuan, "Learning from synthetic data for crowd counting in the wild," in *Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)*, Long Beach, CA, USA, 2019, pp. 8190–8199, doi: 10.1109/CVPR.2019.00839.',
+    'hendrycks2021': 'D. Hendrycks *et al.*, "The many faces of robustness: A critical analysis of out-of-distribution generalization," in *Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)*, Montreal, QC, Canada, 2021, pp. 8320–8329, doi: 10.1109/ICCV48922.2021.00823.',
 }
 
 # Author rule (both styles): all authors are listed when a work has at most six; with seven or more the IEEE string gives the first
@@ -145,6 +147,7 @@ ETAL_FIRST_AUTHORS = {
     'felemban2020': ('E. A. Felemban', 'F. U. Rehman', 'S. A. A. Biabani'),
     'bhuiyan2022peerj': ('M. R. Bhuiyan', 'J. Abdullah', 'N. Hashim'),
     'howard2017': ('A. G. Howard', 'M. Zhu', 'B. Chen'),
+    'hendrycks2021': ('D. Hendrycks', 'S. Basart', 'N. Mu'),
 }
 
 # Details that are in the string above but not in a fetched record (to be confirmed by a person on the publisher page).

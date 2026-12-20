@@ -106,4 +106,6 @@ PASS gundersen2018      Crossref
 PASS melis2018          arXiv            
 PASS lucic2018          arXiv            not in record: venue NeurIPS 2018 (vol. 31) is taken from the arXiv comment and the agent check of the proceedings page
 PASS kapoor2023         Crossref         
-RESULT: 108 references, 0 with a mismatch, 14 with a detail that is not in a fetched record
+PASS gcc2019            Crossref         
+PASS hendrycks2021      Crossref         
+RESULT: 110 references, 0 with a mismatch, 14 with a detail that is not in a fetched record

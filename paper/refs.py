@@ -32,7 +32,7 @@ REFS = {
     'lcdnet': 'M. A. Khan, H. Menouar, and R. Hamila, "LCDnet: A lightweight crowd density estimation model for real-time video surveillance," *J. Real-Time Image Process.*, vol. 20, no. 2, Art. no. 29, 2023, doi: 10.1007/s11554-023-01286-8.',
     'tinycount': 'H. Lee and J. Lee, "TinyCount: An efficient crowd counting network for intelligent surveillance," *J. Real-Time Image Process.*, vol. 21, no. 4, Art. no. 153, 2024, doi: 10.1007/s11554-024-01531-8.',
     'ffnet': 'X. Gao *et al.*, "The effectiveness of a simplified model structure for crowd counting," *IEEE Trans. Instrum. Meas.*, vol. 74, pp. 1–11, 2025, doi: 10.1109/TIM.2025.3554288.',
-    'zip': 'Y. Ma, V. Sanchez, and T. Guha, "ZIP: Scalable crowd counting via zero-inflated Poisson modeling," 2025, *arXiv:2506.19955*.',
+    'zip': 'Y. Ma, V. Sanchez, and T. Guha, "ZIP: Scalable crowd counting via zero-inflated Poisson modeling," *IEEE Trans. Image Process.*, vol. 35, pp. 11982–11997, 2026, doi: 10.1109/TIP.2026.3752245.',
     'asfnet': 'Y. Chaudhuri, A. Kumar, O. C. Phukan, and A. B. Buduru, "A lightweight feature fusion architecture for resource-constrained crowd counting," 2024, *arXiv:2401.05968*.',
     'zhao2025': 'Z. Zhao, Y. Wen, S. Yang, L. Ning, Y. Liu, and J. Gao, "Real-time crowd counting for embedded systems with lightweight architecture," *Vicinagearth*, vol. 2, no. 1, Art. no. 13, 2025, doi: 10.1007/s44336-025-00025-w.',
     'khan2025': 'M. A. Khan, H. Menouar, R. Hamila, and A. Abu-Dayya, "Crowd counting at the edge using weighted knowledge distillation," *Sci. Rep.*, vol. 15, no. 1, Art. no. 11932, 2025, doi: 10.1038/s41598-025-90750-5.',
@@ -40,7 +40,7 @@ REFS = {
     'constantinou2025': 'M. Constantinou, P. Kolios, and C. Kyrkou, "A lightweight and efficient convolutional neural network for crowd counting," in *Proc. IEEE 6th Int. Conf. Image Process., Appl. Syst. (IPAS)*, Lyon, France, 2025, pp. 1–6, doi: 10.1109/IPAS63548.2025.10924561.',
     'shen2025': 'Z. Shen, G. Li, R. Xia, H. Meng, and Z. Huang, "A lightweight object counting network based on density map knowledge distillation," *IEEE Trans. Circuits Syst. Video Technol.*, vol. 35, no. 2, pp. 1492–1505, Feb. 2025, doi: 10.1109/TCSVT.2024.3469933.',
     # ---- benchmarks, protocol, generalisation, robustness
-    'crowdcc': 'S. M. Hasan and L. Peng, "CrowdCC: Jointly benchmarking corruption robustness and deployment quantization in crowd counting," 2026, *arXiv:2610.36340*.',
+    'crowdcc': 'S. M. Hasan and L. Peng, "CrowdCC: Jointly benchmarking corruption robustness and deployment quantization in crowd counting," in *Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV)*, 2027, to be published, *arXiv:2610.36340*.',
     'c3': 'J. Gao, W. Lin, B. Zhao, D. Wang, C. Gao, and J. Wen, "C^{3} Framework: An open-source PyTorch code for crowd counting," 2019, *arXiv:1907.02724*.',
     'bob': 'M. Goldblum *et al.*, "Battle of the backbones: A large-scale comparison of pretrained models across computer vision tasks," in *Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 36, New Orleans, LA, USA, 2023, pp. 29343–29371, doi: 10.52202/075280-1277.',
     'dccus': 'Z. Du, J. Deng, and M. Shi, "Domain-general crowd counting in unseen scenarios," in *Proc. AAAI Conf. Artif. Intell.*, vol. 37, no. 1, 2023, pp. 561–570, doi: 10.1609/aaai.v37i1.25131.',

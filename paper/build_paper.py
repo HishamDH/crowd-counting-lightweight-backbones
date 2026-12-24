@@ -239,7 +239,7 @@ def method(p, S):
     t_bb = p.n_tab + 1
     p.par('We compared eight lightweight backbones (Table %s). Four are convolutional networks: MobileNetV2 {cite:mnv2}, '
           'MobileNetV3-Large (MobileNetV3-L) {cite:mnv3}, EfficientNet-B0 {cite:effnet} and the recent MobileNetV4-Conv-Small '
-          '(MobileNetV4-S) {cite:mnv4}. Four combine convolutions with self-attention: MobileViT-XS and MobileViT-S {cite:mobilevit}, '
+          '(MobileNetV4-S) {cite:mnv4}. Four are hybrids of convolutional and transformer designs: MobileViT-XS and MobileViT-S {cite:mobilevit}, '
           'EfficientViT-B1 {cite:efficientvit} and FastViT-T8 {cite:fastvit}. VGG-19 {cite:vgg}, trained in the same framework, serves '
           'as a heavy reference. All weights come from the timm library {cite:timm} (identifiers in Table %s) and were pretrained on '
           'ImageNet-1k {cite:imagenet} without distillation and without additional data, so no backbone gains an advantage from its '
@@ -252,7 +252,8 @@ def method(p, S):
           'MobileNetV4 is built from a universal inverted bottleneck block searched for mobile hardware {cite:mnv4}. Among the '
           'hybrids, MobileViT processes global information with transformers used as convolutions {cite:mobilevit}, EfficientViT '
           'replaces the softmax attention by a multi-scale linear attention {cite:efficientvit}, and FastViT uses a token mixer, '
-          'RepMixer, that removes skip connections through structural reparameterization {cite:fastvit}.')
+          'RepMixer, that removes skip connections through structural reparameterization {cite:fastvit}. The FastViT-T8 variant used '
+          'here mixes tokens with RepMixer in all four stages and has no self-attention layer.')
     p.par('We excluded two candidates. EfficientFormer and EfficientFormerV2 {cite:efficientformer,efficientformerv2} use attention '
           'biases indexed by position at the pretraining resolution of 224 × 224 pixels, and their timm implementations cannot process '
           'a whole frame of another size. A counter must do exactly that. The backbones in Table %s accept any input size.' % ROMAN(t_bb))
@@ -269,7 +270,7 @@ def method(p, S):
     fr = S.get('efficiency', {}).get('frame', [768, 1024])
     p.table('Backbones, Cost of the Complete Counter, and Chosen Learning Rates', ['Backbone', 'Type', 'Year', 'Params', 'GMACs', 'Rate, Part A', 'Rate, Part B'], rows,
             [1.35, 0.6, 0.45, 0.8, 0.8, 0.95, 0.95],
-            note='Type: CNN, convolutional; Hybrid, convolutions and self-attention. Params (millions) and GMACs (10^{9} multiply-accumulate operations for one '
+            note='Type: CNN, convolutional; Hybrid, convolutional and transformer designs combined. Params (millions) and GMACs (10^{9} multiply-accumulate operations for one '
                  '%d × %d frame) refer to the complete counter in its inference form (for FastViT-T8, after its branches are merged for inference). Rate: learning rate chosen on the validation images of the '
                  'training dataset. VGG-19 is the heavy reference.' % (fr[0], fr[1]))
     # ------------------------------------------------------------------ loss

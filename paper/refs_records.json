@@ -738,6 +738,30 @@
    "journal_ref": "",
    "comment": "15 pages, 11 figures",
    "score": 1.0
+  },
+  "crossref": {
+   "score": 1.0,
+   "title": "ZIP: Scalable Crowd Counting via Zero-Inflated Poisson Modeling",
+   "years": {
+    "published": 2026,
+    "issued": 2026
+   },
+   "authors": [
+    "Yiming Ma",
+    "Victor Sanchez",
+    "Tanaya Guha"
+   ],
+   "container": "IEEE Transactions on Image Processing",
+   "volume": "35",
+   "issue": null,
+   "page": "11982-11997",
+   "article_number": null,
+   "doi": "10.1109/tip.2026.3752245",
+   "type": "journal-article",
+   "publisher": "IEEE",
+   "event": null,
+   "event_location": null,
+   "fetched": "2026-12-24"
   }
  },
  "asfnet": {

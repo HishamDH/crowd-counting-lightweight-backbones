@@ -26,6 +26,13 @@ if SPRINGER:
     TEXT_W = PAGE_W - 2 * M_SIDE
     COL_W = TEXT_W
     ROMAN = [''] + [str(i) for i in range(1, 40)]
+elif STYLE == 'ieee_a4':          # the IEEE conference template on A4 (IntelliSecAI 2027 asks for A4)
+    PAGE_W, PAGE_H = 11906, 16838                 # A4 in twips
+    M_TOP, M_BOT, M_SIDE = 1077, 2438, 812        # 19 mm, 43 mm, 14.3 mm as in the IEEE A4 template
+    GUTTER = 204                                  # 3.6 mm between columns
+    TEXT_W = PAGE_W - 2 * M_SIDE
+    COL_W = (TEXT_W - GUTTER) // 2
+    ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX']
 else:
     PAGE_W, PAGE_H = 12240, 15840                 # US Letter in twips
     M_TOP, M_BOT, M_SIDE = 1080, 1440, 900        # 0.75 in, 1 in, 0.625 in

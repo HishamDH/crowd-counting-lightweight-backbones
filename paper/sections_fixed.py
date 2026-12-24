@@ -53,7 +53,7 @@ LIT = [
      'comparable counting performance at small size and low latency; deployed on a Jetson Nano', 'one network; speed on one edge board'),
     ('ZIP {cite:zip}', 'zero-inflated Poisson head on five backbones, MobileNetV4-Small-0.5× to CLIP-ConvNeXt-Base',
      'ShanghaiTech A, B; UCF-QNRF; NWPU-Crowd', 'accuracy at each model size; frames/s on a desktop CPU and GPU',
-     'backbone size varied within one method; repeated runs for part of the experiments only'),
+     'backbone family and size vary together within one method; repeated runs for part of the experiments only'),
     ('CrowdCC {cite:crowdcc}', 'benchmark of 26 published counters', 'four datasets',
      '23 corruptions at three severities; TensorRT FP32, FP16 and INT8 on A100 and Jetson Orin NX',
      'each model trained with its own recipe; no transfer between datasets, no CPU'),
@@ -122,11 +122,11 @@ def related_work(p):
           'zero-inflated Poisson head on five backbones from MobileNetV4-Small to CLIP-ConvNeXt-Base {cite:zip}.')
     p.par('These papers establish that a compact counter can be accurate. They tell a practitioner less about which standard '
           'backbone to pick, for three reasons. Among the papers cited above, only two vary the backbone under one recipe, ASFNet on '
-          'two backbones and FFNet on three {cite:asfnet,ffnet}, and ZIP varies only the size of the backbone {cite:zip}. Speed is '
-          'reported on different hardware in each paper, for example an NVIDIA GTX 1080 GPU {cite:skt}, a GTX 1080Ti and a Jetson '
+          'two backbones and FFNet on three {cite:asfnet,ffnet}, and ZIP scales one model from three sizes of MobileNetV4 to '
+          'CLIP-ConvNeXt-Base {cite:zip}. Speed is reported on different hardware, for example an NVIDIA GTX 1080 GPU {cite:skt}, a GTX 1080Ti and a Jetson '
           'TX1 {cite:zhao2025}, or an A100 and a Jetson Orin NX {cite:crowdcc}, so the latencies cannot be compared across papers. '
           'And the two benchmarks used here, ShanghaiTech and UCF-QNRF {cite:qnrf}, have no validation split. The documentation of '
-          'the public C^{3} Framework code states that its "validation is directly on the test set" and that its results are '
+          'the public C^{3} Framework code (github.com/gjy3035/C-3-Framework) states that its "validation is directly on the test set" and that its results are '
           'therefore better than those of the corresponding paper {cite:c3}. The full texts of ASFNet and FFNet mention neither a '
           'validation set nor repeated runs {cite:asfnet,ffnet}, and ZIP reports repeated runs for part of its experiments only {cite:zip}. '
           'The later datasets NWPU-Crowd {cite:nwpu} and JHU-CROWD++ {cite:jhu} come with official validation sets.')
@@ -136,7 +136,7 @@ def related_work(p):
           '{cite:howard2017}. MobileNetV2 adds inverted residual blocks with linear bottlenecks {cite:mnv2}; MobileNetV3 was tuned to '
           'mobile phone CPUs by hardware-aware architecture search complemented by the NetAdapt algorithm, and its large version is '
           'reported 3.2% more accurate on ImageNet than MobileNetV2 at 15% lower latency {cite:mnv3}. EfficientNet scales a searched '
-          'baseline with one compound coefficient {cite:effnet}. Hybrid networks bring self-attention to the same cost range '
+          'baseline with one compound coefficient {cite:effnet}. Hybrid networks bring transformer designs to the same cost range '
           '{cite:mobilevit,efficientvit,fastvit}. Benchmarks of this kind are run on ImageNet classification; a counter uses the '
           'backbone for dense prediction at a far higher resolution, so the ranking of the classification benchmark need not carry over.')
     p.par('A second line reduces the cost of a trained network. Deep compression combines pruning, trained quantization and '
@@ -187,8 +187,8 @@ def related_work(p):
           'alone are insufficient to decide which model performs best and proposed to report the expected validation performance '
           'as a function of the computation budget {cite:dodge2019}, and Kapoor and Narayanan found data leakage in 17 fields, '
           'affecting 294 papers, and proposed a taxonomy of eight types of leakage {cite:kapoor2023}. Choosing a checkpoint or a '
-          'setting on the test set, as the crowd counting benchmarks without a validation split invite {cite:c3}, is one such '
-          'leakage. These studies motivate the protocol of Section III: a held-out validation split, several seeds, paired tests, '
+          'setting on the test set, as the crowd counting benchmarks without a validation split invite {cite:c3}, breaks the '
+          'same separation of development and test data. These studies motivate the protocol of Section III: a held-out validation split, several seeds, paired tests, '
           'and a measurement of what a choice on the test set would have changed.')
     p.h2('Crowd Analysis for Hajj and Umrah')
     p.par('Research on the crowds of the Hajj began with their dynamics. Video recordings of the crowd disaster in Mina in 2006 '

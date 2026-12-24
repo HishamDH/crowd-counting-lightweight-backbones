@@ -21,7 +21,7 @@ PASS pddnet             Crossref
 PASS lcdnet             Crossref         
 PASS tinycount          Crossref         
 PASS ffnet              Crossref         
-PASS zip                arXiv            
+PASS zip                Crossref         
 PASS asfnet             arXiv            
 PASS zhao2025           Crossref         
 PASS khan2025           Crossref         

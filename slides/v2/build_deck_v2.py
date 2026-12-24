@@ -169,6 +169,12 @@ def crowd_backgrounds(assets):
     paper.transpose(Image.FLIP_LEFT_RIGHT).save(assets / 'bg_light_rtl.jpg', quality=92)
 
 
+# ---------------------------------------------------------------- the shortened talk (2026-12-20)
+# Order of each slide in the full talk: 10 result on the checkpoint, 12 result on corruptions, 15 the repair, 17 practices,
+# 20 and 21 backup slides. The repair is folded into the slide on the silent failures.
+DROP = {10, 12, 15, 17, 20, 21}
+
+
 # ---------------------------------------------------------------- deck primitives
 class Deck:
     def __init__(self, assets, rtl):
@@ -178,6 +184,7 @@ class Deck:
         self.n = self.k = 0
         self.plan, self.notes = {}, []
         self.slide_obj = None
+        self.calls, self.dropping = 0, False      # order of the slide in the full talk; True while drawing a dropped slide
 
     def X(self, x, w):
         return W - x - w if self.rtl else x
@@ -196,6 +203,13 @@ class Deck:
     def slide(self, title, note, kicker='', dark=False, frame=True):
         """note: dict(en=..., ar=..., key_en=..., key_ar=...); the clicks in the speech must equal the click steps."""
         self.check_clicks()
+        self.calls += 1
+        self.dropping = self.calls in DROP
+        if self.dropping:          # drawn on a scratch presentation that is never saved
+            scratch = Presentation()
+            scratch.slide_width, scratch.slide_height = I(W), I(Hh)
+            self.slide_obj = scratch.slides.add_slide(scratch.slide_layouts[6])
+            return self.slide_obj
         s = self.prs.slides.add_slide(self.prs.slide_layouts[6])
         self.n += 1
         self.slide_obj = s
@@ -386,6 +400,9 @@ class Deck:
         tree = s.shapes._spTree
         first = len(tree)
         yield
+        if self.dropping:
+            self._last = []
+            return
         names = []
         for el in list(tree)[first:]:
             self.k += 1
@@ -401,6 +418,8 @@ class Deck:
 
     def emphasis(self, names, on='click', delay=0.0):
         """A pulse on shapes that are already on the slide (GrowShrink with auto-reverse)."""
+        if self.dropping:
+            return
         self.plan.setdefault(self.n, []).append(dict(names=names, effect='pulse', on=on, delay=delay, dur=0.6, dir=None, stagger=0.0))
 
     def hbars(self, s, x, y, w, rows, vmax, fmt, pitch, bar_h, label_w, value_w, size, colors, log=False, vmin=1.0):
@@ -538,11 +557,11 @@ def build(lang, S):
 
     # 3 ------------------------------------------------------------ the gap
     s = d.slide(T('The problem: papers change many things at once', 'المشكلة: الأوراق تغيّر أشياء كثيرة معاً'),
-                dict(en='Here is the problem. [CLICK] Papers change the head and the training recipe together with the backbone. '
-                        '[CLICK] They measure speed on different hardware. And some choose their settings on the test set. '
+                dict(en='Here is the problem. [CLICK] From one paper to the next, the head and the training recipe change with the backbone. '
+                        '[CLICK] They measure speed on different hardware. And one public code validates on the test set. '
                         '[CLICK] So our idea is simple. We change only the backbone. Everything else stays the same.',
-                     ar='هذه هي المشكلة. [نقرة] الأوراق تغيّر الرأس ووصفة التدريب مع الشبكة الأساسية. [نقرة] وتقيس السرعة على أجهزة '
-                        'مختلفة، وبعضها يختار إعداداته على مجموعة الاختبار. [نقرة] ففكرتنا بسيطة: نغيّر الشبكة الأساسية فقط، '
+                     ar='هذه هي المشكلة. [نقرة] من ورقة إلى أخرى يتغيّر الرأس ووصفة التدريب مع الشبكة الأساسية. [نقرة] وتقيس السرعة على أجهزة '
+                        'مختلفة، ويوجد كود منشور يتحقق على مجموعة الاختبار نفسها. [نقرة] ففكرتنا بسيطة: نغيّر الشبكة الأساسية فقط، '
                         'ويبقى كل شيء آخر كما هو.',
                      key_en='change only the backbone.', key_ar='نغيّر الشبكة الأساسية فقط.'),
                 kicker=T('The problem', 'المشكلة'))
@@ -634,10 +653,10 @@ def build(lang, S):
     # 4 ------------------------------------------------------------ eight backbones
     s = d.slide(T('Eight small backbones, one heavy reference', 'ثماني شبكات أساسية صغيرة، ومرجع ثقيل واحد'),
                 dict(en='We chose eight small backbones. A backbone is the part of the network that looks at the image. Four are '
-                        'classic CNNs. [CLICK] Four are hybrids. They mix a CNN with attention. [CLICK] We also trained one big '
+                        'classic CNNs. [CLICK] Four are hybrids. They mix a CNN with transformer ideas. [CLICK] We also trained one big '
                         'network, VGG-19, only as a reference. It has about ten times more parameters.',
                      ar='اخترنا ثماني شبكات أساسية صغيرة. الشبكة الأساسية هي الجزء الذي ينظر إلى الصورة. أربع منها شبكات CNN '
-                        'تقليدية. [نقرة] وأربع هجينة تجمع CNN مع الانتباه. [نقرة] ودرّبنا أيضاً شبكة كبيرة واحدة، VGG-19، '
+                        'تقليدية. [نقرة] وأربع هجينة تجمع CNN مع أفكار المحوّلات (Transformer). [نقرة] ودرّبنا أيضاً شبكة كبيرة واحدة، VGG-19، '
                         'مرجعاً فقط، وفيها نحو عشرة أضعاف المعاملات.',
                      key_en='4 CNN + 4 hybrid, and VGG-19 as a heavy reference.', key_ar='4 CNN و4 هجينة، و VGG-19 مرجعاً ثقيلاً.'),
                 kicker=T('What we compare', 'ما نقارنه'))
@@ -648,7 +667,7 @@ def build(lang, S):
         y = 2.2 + r * 1.65
         with d.build(s, 'fade', on='after' if r == 0 else 'click', dur=0.5):
             d.pill(s, MX, y + 0.3, 2.3, 0.5, lab, fill=col, size=16)
-            d.text(s, MX, y + 0.88, 2.3, 0.4, T('classic convolutions', 'التفافات تقليدية') if r == 0 else T('CNN + attention', 'CNN + انتباه'),
+            d.text(s, MX, y + 0.88, 2.3, 0.4, T('classic convolutions', 'التفافات تقليدية') if r == 0 else T('CNN + transformer ideas', 'CNN + أفكار المحوّلات'),
                    size=13, color=MUTED, align=PP_ALIGN.CENTER)
         for j, k in enumerate(ks):
             with d.build(s, 'zoom', on='with', delay=0.15 * (j + 1), dur=0.5):
@@ -784,15 +803,15 @@ def build(lang, S):
                size=19, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 
     # 9 ------------------------------------------------------------ result 4: transfer
-    s = d.slide(T('Result 4: a ranking does not travel well', 'النتيجة 4: الترتيب لا ينتقل جيداً'),
-                dict(en='Result four: other datasets. We tested every model on six other datasets, without any new training. '
+    s = d.slide(T('Result 3: a ranking does not travel well', 'النتيجة 3: الترتيب لا ينتقل جيداً'),
+                dict(en='Result three: other datasets. We tested every model on six other datasets, without any new training. '
                         '[CLICK] The ranking did not travel well. Only %d of %d rank correlations were significant. [CLICK] So a '
                         'model that wins on one dataset may not win on another.' % (nsig, ntgt),
-                     ar='النتيجة الرابعة: مجموعات بيانات أخرى. اختبرنا كل نموذج على ست مجموعات أخرى دون أي تدريب جديد. [نقرة] '
+                     ar='النتيجة الثالثة: مجموعات بيانات أخرى. اختبرنا كل نموذج على ست مجموعات أخرى دون أي تدريب جديد. [نقرة] '
                         'والترتيب لم ينتقل جيداً: %d فقط من %d معاملات ارتباط كانت دالة. [نقرة] فالنموذج الذي يفوز على مجموعة قد '
                         'لا يفوز على أخرى.' % (nsig, ntgt),
                      key_en='only %d of %d correlations significant.' % (nsig, ntgt), key_ar='%d فقط من %d ارتباطاً دال.' % (nsig, ntgt)),
-                kicker=T('Result 4  |  Other datasets', 'النتيجة 4  |  مجموعات أخرى'))
+                kicker=T('Result 3  |  Other datasets', 'النتيجة 3  |  مجموعات أخرى'))
     dsets = ['UCF-QNRF', 'JHU-CROWD++', 'UCF_CC_50', 'Mall', 'HAJJv2', T('The other part', 'الجزء الآخر')]
     for i, lab in enumerate(dsets):
         with d.build(s, 'zoom', on='after' if i == 0 else 'with', delay=0.12 * i, dur=0.45):
@@ -844,19 +863,19 @@ def build(lang, S):
 
     # 11 ----------------------------------------------------------- result 6: CPU
     lorder = sorted(H.CORE + [H.REF], key=lambda k: E[k]['cpu_fp32_4t']['median_ms'])
-    s = d.slide(T('Result 6: speed on a CPU', 'النتيجة 6: السرعة على المعالج'),
-                dict(en='Result six: speed on a CPU. The bars show the time for one frame. The fastest model is %s. [CLICK] It needs '
+    s = d.slide(T('Result 4: speed on a CPU', 'النتيجة 4: السرعة على المعالج'),
+                dict(en='Result four: speed on a CPU. The bars show the time for one frame. The fastest model is %s. [CLICK] It needs '
                         '%s milliseconds per frame on a desktop CPU. [CLICK] On a laptop CPU, it needs %d milliseconds. [CLICK] '
                         'But be careful with 8-bit compression. Only %d of %d models kept their accuracy.'
                         % (nm[fast], pc(E[fast]['cpu_fp32_4t']['median_ms']), round(EL[fast]['cpu_fp32_4t']['median_ms']),
                            len(F['int8_keep']), F['int8_n']),
-                     ar='النتيجة السادسة: السرعة على المعالج. الأعمدة تُظهر زمن الإطار الواحد. أسرع نموذج %s. [نقرة] يحتاج %s جزءاً من '
+                     ar='النتيجة الرابعة: السرعة على المعالج. الأعمدة تُظهر زمن الإطار الواحد. أسرع نموذج %s. [نقرة] يحتاج %s جزءاً من '
                         'الألف من الثانية للإطار على معالج مكتبي. [نقرة] وعلى معالج لابتوب يحتاج %d. [نقرة] لكن انتبهوا للضغط إلى 8 '
                         'بت: %d فقط من %d نماذج حافظ على دقته.'
                         % (nm[fast], pc(E[fast]['cpu_fp32_4t']['median_ms']), round(EL[fast]['cpu_fp32_4t']['median_ms']),
                            len(F['int8_keep']), F['int8_n']),
                      key_en='%s is fastest; 8-bit compression often breaks accuracy.' % nm[fast], key_ar='%s الأسرع؛ والضغط إلى 8 بت يكسر الدقة غالباً.' % nm[fast]),
-                kicker=T('Result 6  |  CPU speed', 'النتيجة 6  |  سرعة المعالج'))
+                kicker=T('Result 4  |  CPU speed', 'النتيجة 4  |  سرعة المعالج'))
     d.text(s, MX, 2.0, 7.6, 0.4, T('Milliseconds per 768 × 1024 frame, desktop CPU, 4 threads (log scale)',
                                    'زمن الإطار الواحد بأجزاء من الألف من الثانية، معالج مكتبي، 4 خيوط، بمقياس لوغاريتمي'), size=13, color=MUTED)
     d.hbars(s, MX, 2.45, 7.6, [(nm[k], E[k]['cpu_fp32_4t']['median_ms']) for k in lorder], 700, lambda v: ('%.1f' % v) if v < 10 else '%.0f' % v,
@@ -876,16 +895,18 @@ def build(lang, S):
             d.text(s, 9.1, y + 0.7, CW - 8.6, 0.45, lab, size=14, color=TEXT)
 
     # 12 ----------------------------------------------------------- result 7: silent failures
-    s = d.slide(T('Result 7: some runs fail silently', 'النتيجة 7: بعض التشغيلات تنهار بصمت'),
-                dict(en='Result seven is a surprise. Each dot is one training run on Part B. [CLICK] Four of the forty runs failed '
+    s = d.slide(T('Result 5: some runs fail silently, and a short phase repairs them', 'النتيجة 5: تشغيلات تنهار بصمت، ومرحلة قصيرة تصلحها'),
+                dict(en='Result five is a surprise. Each dot is one training run on Part B. [CLICK] Four of the forty runs failed '
                         'silently. On Part A, none failed. [CLICK] The training looked normal. But the test error was %.0f to %.0f '
-                        'times the usual. The good news: the validation error showed all four, before any test.'
-                        % (min(ratios), max(ratios)),
-                     ar='النتيجة السابعة مفاجأة. كل نقطة تشغيل تدريب واحد على الجزء B. [نقرة] أربعة من أربعين تشغيلاً انهارت بصمت، '
+                        'times the usual. The good news: the validation error showed all four, before any test. And a short '
+                        'repair of %s steps, with the normalization layers in test mode, fixed all four.'
+                        % (min(ratios), max(ratios), H.num(BF['shb'][H.CORE[0]]['0']['steps'])),
+                     ar='النتيجة الخامسة مفاجأة. كل نقطة تشغيل تدريب واحد على الجزء B. [نقرة] أربعة من أربعين تشغيلاً انهارت بصمت، '
                         'وعلى الجزء A لم ينهر شيء. [نقرة] التدريب بدا طبيعياً، لكن خطأ الاختبار كان من %.0f إلى %.0f أضعاف المعتاد. '
-                        'والخبر الجيد: خطأ التحقق كشف الأربعة كلها قبل أي اختبار.' % (min(ratios), max(ratios)),
+                        'والخبر الجيد: خطأ التحقق كشف الأربعة كلها قبل أي اختبار. ومرحلة إصلاح قصيرة من %s خطوة، وطبقات التطبيع '
+                        'في وضع الاختبار، أصلحت الأربعة كلها.' % (min(ratios), max(ratios), H.num(BF['shb'][H.CORE[0]]['0']['steps'])),
                      key_en='4 of 40 runs on Part B; the validation error catches them.', key_ar='4 من 40 تشغيلاً على الجزء B؛ وخطأ التحقق يكشفها.'),
-                kicker=T('Result 7  |  Silent failures', 'النتيجة 7  |  الفشل الصامت'))
+                kicker=T('Result 5  |  Silent failures', 'النتيجة 5  |  الفشل الصامت'))
     d.text(s, MX, 2.0, 6.5, 0.4, T('Part B: 8 backbones × 5 seeds = 40 runs', 'الجزء B: ثماني شبكات، خمس بذور لكل منها، 40 تشغيلاً'),
            size=14, color=MUTED)
     failed_names = []
@@ -903,13 +924,16 @@ def build(lang, S):
     facts = [('chart-line', T('Training loss looked normal', 'خسارة التدريب بدت طبيعية'), MINT_DARK),
              ('alert-octagon-outline', T('Test error %.0f to %.0f × the usual' % (min(ratios), max(ratios)),
                                          'خطأ الاختبار من %.0f إلى %.0f أضعاف المعتاد' % (min(ratios), max(ratios))), CORAL_DARK),
-             ('shield-check-outline', T('Validation error flagged all four', 'خطأ التحقق كشف الأربعة كلها'), VIOLET)]
+             ('shield-check-outline', T('Validation error flagged all four', 'خطأ التحقق كشف الأربعة كلها'), VIOLET),
+             ('wrench-outline', T('A %s-step repair fixed %s of %s' % (H.num(BF['shb'][H.CORE[0]]['0']['steps']), W8(rep), W8(len(bad))),
+                                  'إصلاح بـ %s خطوة عالج %d من %d' % (H.num(BF['shb'][H.CORE[0]]['0']['steps']), rep, len(bad))), MINT_DARK)]
+    assert rep == len(bad), 'the speech says the repair fixed all four'
     for j, (ic, lab, col) in enumerate(facts):
         with d.build(s, 'fly', on='click' if j == 0 else 'with', delay=0.3 * j, dur=0.5, direction='bottom'):
-            y = 2.45 + j * 1.3
-            d.card(s, 6.6, y, CW - 5.9, 1.1, fill=WHITE)
-            d.icon(s, ic, 6.85, y + 0.25, 0.6, col)
-            d.text(s, 7.65, y, CW - 7.1, 1.1, lab, size=18, bold=True, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+            y = 2.35 + j * 1.02
+            d.card(s, 6.6, y, CW - 5.9, 0.88, fill=WHITE)
+            d.icon(s, ic, 6.85, y + 0.16, 0.56, col)
+            d.text(s, 7.65, y, CW - 7.1, 0.88, lab, size=17, bold=True, color=INK, anchor=MSO_ANCHOR.MIDDLE)
 
     # 13 ----------------------------------------------------------- result 8: the repair
     s = d.slide(T('Result 8: a short repair works', 'النتيجة 8: إصلاح قصير ينجح'),
@@ -1085,7 +1109,7 @@ def build(lang, S):
 
 GLOSSARY = [('backbone', 'باك-بون', 'الشبكة الأساسية'), ('density map', 'دِنسِتي ماب', 'خريطة الكثافة'),
             ('protocol', 'برو-تو-كول', 'بروتوكول'), ('validation', 'فاليديشن', 'التحقق'), ('checkpoint', 'تشِك-بوينت', 'نقطة الحفظ'),
-            ('seed', 'سيد', 'بذرة'), ('hybrid', 'هاي-برِد', 'هجين'), ('attention', 'أتِنشن', 'الانتباه'),
+            ('seed', 'سيد', 'بذرة'), ('hybrid', 'هاي-برِد', 'هجين'), ('transformer', 'ترانسفورمر', 'المحوّل'),
             ('correlation', 'كورِليشن', 'ارتباط'), ('significant', 'سِغنِفِكَنت', 'دال إحصائياً'), ('corruption / damage', 'كرَبشن / دامِج', 'تلف'),
             ('milliseconds', 'مِلي-سِكَندز', 'أجزاء من الألف من الثانية'), ('quantization / 8-bit', 'كوانتي-زيشن / إيت بِت', 'التكميم'),
             ('normalization', 'نورمَلاي-زيشن', 'التطبيع'), ('parameters', 'بارامِترز', 'معاملات'), ('learning rate', 'لِرنِنغ ريت', 'معدل التعلم')]

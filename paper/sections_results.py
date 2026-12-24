@@ -109,8 +109,8 @@ def introduction(p, S, H):
           'affecting 294 papers {cite:kapoor2023}. Lipton and Steinhardt argue that such flaws can mislead the public and stymie '
           'future research {cite:lipton2019}. Crowd counting has not been examined in this way for lightweight backbones.')
     p.h2('Problem Statement')
-    p.par('Published comparisons of lightweight counters change the backbone together with the head, the training recipe and the '
-          'hardware on which speed is measured. Among the lightweight counters reviewed in Section II, two vary the backbone under '
+    p.par('From one published lightweight counter to the next, the head, the training recipe and the hardware on which speed is '
+          'measured change together with the backbone. Among the lightweight counters reviewed in Section II, two vary the backbone under '
           'one recipe, ASFNet on two backbones and FFNet on three {cite:asfnet,ffnet}. The two benchmarks used for these comparisons, '
           'ShanghaiTech and UCF-QNRF, have no validation split, so the checkpoint and the settings must be chosen either on held-out '
           'training images or on the test set; the public C^{3} Framework code chooses them on the test set {cite:c3}. As a result, '
@@ -126,7 +126,7 @@ def introduction(p, S, H):
           'extractors for crowd density estimation under one controlled protocol, and to measure how far the resulting comparison '
           'holds beyond the training dataset and after deployment on a CPU. The aim follows from the two open questions above: its '
           'first half answers which backbone to choose, and its second half how far the comparison can be trusted.', first=False)
-    p.par('We trained eight lightweight backbones, four convolutional and four that combine convolutions with self-attention, under '
+    p.par('We trained eight lightweight backbones, four convolutional and four hybrids of convolutional and transformer designs, under '
           'one decoder, one loss and one training budget on the two parts of ShanghaiTech {cite:mcnn}. Only the backbone and its '
           'learning rate changed. The study had five objectives, each tied to a research question (RQ):', first=False)
     p.bullets([
@@ -1451,7 +1451,7 @@ def abstract(S, H):
     ntgt = sum(1 for tr in TRAIN for key in S['ranks'][tr] if key.startswith('cross_'))
     nwil = sum(1 for k, v in S['tests']['sha']['sha']['vs_best'].items() if v['p_holm'] < 0.05)
     assert ntgt % 2 == 0
-    return ('Published comparisons of lightweight backbones for crowd counting change the backbone together with the head, the training recipe and the hardware. We trained eight pretrained lightweight backbones under one '
+    return ('From one published lightweight crowd counter to the next, the head, the training recipe and the hardware change together with the backbone. We trained eight pretrained lightweight backbones under one '
             'decoder, loss and budget on ShanghaiTech Parts A and B, chose the learning rate of each backbone on held-out training '
             'images, ran five seeds, and chose no checkpoint on the test set. %s has the lowest mean absolute error on both parts (%s '
             'and %s). On Part A, however, the eight backbones span %.1f people, and after Holm correction the pre-specified Wilcoxon '
